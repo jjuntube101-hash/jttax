@@ -802,7 +802,7 @@ function acqExcludedItems(a) {
   if (a.reduction && a.reduction !== 'none') out.push('감면 요건 심사 — ' + ACQ_REDUCTION_NOTE);
   if (a.context) out.push('「추가 사항」에 적어 주신 내용 — 상담 때 참고하며 세액 계산에는 들어가지 않았습니다.');
   out.push('가산세·가산금, 등기 비용, 국민주택채권 등 세금이 아닌 비용.');
-  if (a.acquisitionType === '상속') out.push(a.inheritOneHouse === 'yes'
+  if (a.acquisitionType === '상속' && a.propertyType === '주택') out.push(a.inheritOneHouse === 'yes'
     ? '상속 1가구 1주택 특례 요건(가구 구성·다른 주택 보유·고급주택 여부)의 실제 충족 여부 — 답하신 대로 계산했고, 이 계산기가 확인하지는 않습니다.'
     : '무주택 1가구 1주택 상속 특례 해당 여부 — 이 계산기가 판정하지 않습니다.');
   if (a.propertyType === '오피스텔_주거용') out.push('주거용 오피스텔이 다른 주택의 「주택 수」에 들어가는지 여부 — 이 계산기가 판정하지 않습니다.');
@@ -1508,12 +1508,12 @@ function JTReportAcquisition({ setRoute, onBack }) {
                     (농지·공매 결과에서 실제로 그랬다 — 브라우저 확인) */}
                 {acqNewTypeSelected(answers)
                   ? '금액은 검증 엔진이 낸 값입니다. 다만 물건 구분(오피스텔 용도·농지 여부)과 감면 요건은 이 계산기가 판정하지 않으니, 아래 「이 계산에 넣지 않은 것」을 함께 확인하세요.'
-                  : answers.acquisitionType === '증여'
+                  : answers.acquisitionType === '증여' && answers.propertyType === '주택'
                   /* ★ 260921 R5-F1: R3 수정 뒤로는 «입력·조회된 시가표준액»만 쓰고, 조정지역
                      증여인데 그 값이 없으면 계산 자체를 막는다. 「앞 금액으로 대신 판단했다」는
                      종전 문구는 이제 사실과 다르다 — 실제 동작에 맞춘다. */
                   ? '증여 중과(조정대상지역·시가표준액 3억원 이상이면 12%)는 앞에서 고르신 조정지역 답과 입력하신 시가표준액으로 판정했어요. 앞의 취득가액(시가)으로 대신 판단하지 않습니다. 「더 정확히 계산하기」에서 남은 항목을 채우면 더 자세히 볼 수 있어요.'
-                  : answers.acquisitionType === '상속'
+                  : answers.acquisitionType === '상속' && answers.propertyType === '주택'
                   /* 261004: 상속 주택은 1주택 특례 답(inheritOneHouse)을 빠른 계산에서 받는다 — 「yes」로 계산했으면
                      «현재는 일반 2.8% 기준»이라는 종전 문구가 사실과 다르다. 그 경우는 증여 분기의 마무리 문장만 쓴다. */
                   ? (answers.propertyType === '주택' && answers.inheritOneHouse === 'yes'
