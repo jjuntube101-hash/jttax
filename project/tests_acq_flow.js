@@ -1005,6 +1005,11 @@ console.log('\n════ ⑧-b 엔진 호출 결과 3분류 (유효 / 거부 
     적용세율: '1.67%', 중과여부: false, 중과사유: '', 주택수: 1, 감면유형: '', 감면금액: 0, 신고기한: '취득일부터 60일',
     단계별계산: [{ 항목: '1. 과세표준', 금액: 700000000 }], 경고사항: ['확인 필요'] };
   const v = M.acqCalcFromEngine({ calc: OKC, version: { engine: '7.1.0' } });
+  const stepResponse = { calc: { ...OKC, 단계별계산: [
+    { 항목: '7. 주택수 판정' }, { 항목: '8. 기본세율' }, { 항목: '11. 1세대1주택 특례' },
+  ] } };
+  eq('비주택의 단계에는 주택수나 1주택 특례를 표시하지 않음', M.acqCalcFromEngine(stepResponse, { is_housing: false }).steps.map(s => s.항목).join(), '8. 기본세율');
+  eq('주택 취득은 주택 판정 단계를 유지', M.acqCalcFromEngine(stepResponse, { is_housing: true }).steps.length, 3);
   eq('유효 응답 · precise:true', v.precise, true);
   eq('유효 응답 · totalTax 는 엔진 세액', v.totalTax, 12859000);
   eq('유효 응답 · 각 필드가 담긴다', [v.acqTax, v.eduTax, v.farmTax, v.taxBase, v.appliedRate, v.engineVer, v.steps.length, v.engineWarnings.length].join('|'),

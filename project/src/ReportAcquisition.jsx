@@ -540,7 +540,7 @@ function mapAnswersToAcquisition(rawA) {
      · 연결 실패  — 네트워크 오류·타임아웃·HTTP 5xx·calc 없음·깨진 응답 → precise:false, engineState:'down'
    ══════════════════════════════════════════════════════════════════════════ */
 const ACQ_ENGINE_REQUIRED = ['세액', '취득세', '지방교육세', '농어촌특별세', '과세표준'];
-function acqCalcFromEngine(ej) {
+function acqCalcFromEngine(ej, request) {
   const c = ej && ej.calc;
   if (!c || typeof c !== 'object' || Array.isArray(c)) return { precise: false, engineState: 'down' };
   if (c['오류'] || c['상태'] !== 'ok') return { precise: false, engineState: 'refused' };
@@ -556,7 +556,11 @@ function acqCalcFromEngine(ej) {
     farmTax: c['농어촌특별세'] || 0, taxBase: c['과세표준'], appliedRate: c['적용세율'],
     heavyApplied: c['중과여부'], heavyReason: c['중과사유'], housingNum: c['주택수'],
     reductionType: c['감면유형'], reductionAmt: c['감면금액'] || 0, deadline: c['신고기한'],
-    steps: c['단계별계산'] || [], engineWarnings: c['경고사항'] || [],
+    steps: (c['단계별계산'] || []).filter(step => {
+      if (request?.is_housing !== false) return true;
+      const label = String(step['항목'] || '').replace(/^\d+\.\s*/, '');
+      return !['주택 가액구간', '주택수 판정', '1세대1주택 특례'].includes(label);
+    }), engineWarnings: c['경고사항'] || [],
   };
 }
 /* 호출 자체가 던진 예외 — HTTP 4xx(callAcqEngine 이 status 를 달아 던진다)는 엔진의 «거부», 그 밖은 «연결 실패» */
@@ -1046,7 +1050,7 @@ function JTAcqDeclaredInputs({onBack}) {
   const change=(key,value)=>{setA(old=>key==='mode'?{mode:value,rows:[]}:{...old,[key]:value,...(['date','propertyType','owner','cause','baseRule','basis'].includes(key)?{scopeConfirmed:false,valuationConfirmed:false,wholeConfirmed:false,housingConfirmed:false,priceConfirmed:false,eligibilityConfirmed:false,shareConfirmed:false,costConfirmed:false,exclusionsConfirmed:false}: {})});setResult(null);setError('');};
   const run=async e=>{e.preventDefault();if(busy)return;setResult(null);setError('');let body;
     try{body=mapAcqDeclaredInputs(a);}catch(err){setError(err.message);return;}setBusy(true);
-    try{const response=await callAcqEngine(body);if(!alive.current)return;const calc=acqCalcFromEngine(response);
+    try{const response=await callAcqEngine(body);if(!alive.current)return;const calc=acqCalcFromEngine(response,body);
       if(calc.precise)setResult(calc);else setError('이 입력 조합은 지원 범위 밖이거나 추가 확인이 필요합니다. 세액을 표시하지 않습니다.');
     }catch(err){if(alive.current)setError('입력 조건 또는 엔진 연결을 확인해 주세요. 세액을 표시하지 않습니다.');}
     finally{if(alive.current)setBusy(false);}};
@@ -1323,7 +1327,7 @@ function JTReportAcquisition({ setRoute, onBack }) {
           if(!evidence) throw new Error('무합산 사실을 확인한 자료·검토 근거를 입력해 주세요.');
           response=await callAcqEngine({...acqRequest,fixed_exemption_facts:{ordinary_single_acquisition_confirmed:true,evidence_ref:evidence}});
         }
-        calc = acqCalcFromEngine(response);
+        calc = acqCalcFromEngine(response, acqRequest);
       } catch (e) {
         console.warn('취득세 엔진 호출 실패', e);
         calc = acqCalcFromEngineError(e);

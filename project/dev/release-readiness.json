@@ -25922,7 +25922,7 @@
   },
   "release_candidate": {
     "schema_version": "release-candidate/1",
-    "id": "rc-57c36c56ead6d88235d1",
+    "id": "rc-b82a12ffb975a9381e8c",
     "as_of_kst": "2026-11-29",
     "contract": {
       "schema_version": "calculation-contracts/1",
@@ -26424,8 +26424,8 @@
     },
     "frontend": {
       "schema_version": "frontend-build/1",
-      "build_id": "frontend-158a5b4db29ad60c9625",
-      "payload_sha256": "158a5b4db29ad60c9625c06ddca5b5cdba725549c83842f4d1b6b2989cb3f58b"
+      "build_id": "frontend-0c49be466314ce500f8b",
+      "payload_sha256": "0c49be466314ce500f8bc936931b2d59d7ff25e74f5695bc84418d30dc4ee540"
     },
     "backend_source_base_commit": "fe2b5776514058735e1d07cdf5356075c4de7995",
     "frontend_source_base_commit": "71e8984a1d54eec23bea8534aad53710d48f2d60",
