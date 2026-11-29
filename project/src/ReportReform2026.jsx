@@ -243,14 +243,14 @@ function rfProgressiveTax(base, brackets) {
 /* 구간 누진 (종부세 — 누진공제 없이 구간별 적용) */
 function rfBracketTax(base, table) {
   if (base <= 0) return 0;
-  let tax = 0, prev = 0;
+  let taxUnits = 0, prev = 0;
   for (const b of table) {
     if (base <= prev) break;
     const slice = Math.min(base, b.upTo) - prev;
-    if (slice > 0) tax += slice * b.r;
+    if (slice > 0) taxUnits += slice * Math.round(b.r * 10000);
     prev = b.upTo;
   }
-  return Math.round(tax);        // 부동소수점 누적 오차 제거 (rfCalcCGT 주석 참조)
+  return taxUnits / 10000;
 }
 
 function rfCalcCGT(input, year) {
@@ -350,7 +350,7 @@ function rfCalcCGT(input, year) {
     k: '양도소득 기본공제', v: -Math.min(basic, incomeAmt),
     note: useBigBasic ? `10년 이상 거주·양도가액 ${rfEok(bd.maxTransferPrice)} 이하 1주택 → 연 ${rfWon(bd.amount)}` : '연 250만원',
   });
-  const base = Math.max(0, Math.floor((incomeAmt - Math.min(basic, incomeAmt)) / 1000) * 1000);
+  const base = Math.max(0, Math.floor(incomeAmt - basic));
 
   /* 5. 세율 — 기본세율 + 다주택 조정지역 중과, 그리고 «단기보유 세율»과 비교과세
      ⚠️ 종전엔 단기보유 세율이 아예 없어, 보유 1년 미만도 기본세율(6~45%)로 계산했다.
@@ -369,11 +369,10 @@ function rfCalcCGT(input, year) {
     surNote = `${houses === 'three' ? '3주택 이상' : '2주택'} 조정대상지역 중과 +${(sur * 100).toFixed(0)}%p`
       + (!relaxed && year >= 2027 && year <= 2028 ? ` (보유 ${hold}년 — 2년 미만이라 한시 완화 대상 아님)` : '');
   }
-  /* ★ Math.round 선행 필수 — 0.42+0.15 가 0.5700000000000001 이 되어
-     산출세액이 …999.99994 로 떨어지면 뒤의 10원 절사가 10원을 더 깎는다(260804 실측). */
-  const taxBasic = base > 0 ? Math.max(0, Math.round(base * (br.rate + sur) - br.deduct)) : 0;
+  /* 정수 백분율을 적용해 국세와 지방세의 납부액을 끝에서 각각 절사한다. */
+  const taxBasic = base > 0 ? Math.max(0, base * Math.round((br.rate + sur) * 100) / 100 - br.deduct) : 0;
   const shortRate = hold < 1 ? C.shortTermRates.under1y : (hold < 2 ? C.shortTermRates.under2y : 0);
-  const taxShort = shortRate ? Math.round(base * shortRate) : 0;
+  const taxShort = shortRate ? base * Math.round(shortRate * 100) / 100 : 0;
   let tax = Math.max(taxBasic, taxShort);
   const usedShort = taxShort > taxBasic;
   steps.push({
@@ -414,10 +413,9 @@ function rfCalcCGT(input, year) {
      ⚠️ 단계 표시는 «절사 전» 값을, 카드 총액은 «절사 후» 값을 쓰고 있었다. 화면에 뜬
         숫자를 더하면 총액과 최대 9원이 어긋난다 — 사용자가 「숫자가 안 맞는다」고 읽는다.
         절사를 별도 단계로 드러내 두 숫자가 같은 길을 걷게 한다 (260805 R26 P3). */
-  tax = Math.round(tax);
   const taxFinal = Math.floor(tax / 10) * 10;
-  if (taxFinal !== tax) steps.push({ k: '10원 미만 절사', v: taxFinal - tax, note: `양도소득세 ${rfWon(tax)} → ${rfWon(taxFinal)}` });
-  const local = Math.floor(Math.round(tax * 0.1) / 10) * 10;
+  if (taxFinal !== Math.floor(tax)) steps.push({ k: '10원 미만 절사', v: taxFinal - Math.floor(tax), note: `양도소득세 ${rfWon(Math.floor(tax))} → ${rfWon(taxFinal)}` });
+  const local = Math.floor(tax / 100) * 10;
   const total = taxFinal + local;
   steps.push({ k: '지방소득세 (10%)', v: local, note: '지방세법 §103의3' });
 
@@ -494,7 +492,7 @@ function rfCalcCRE(input, year) {
   /* 2. 과세표준 = (공시합계 − 기본공제) × 공정시장가액비율 */
   const ratio = C.fairRatio[year][heavy ? 'heavy' : 'light'];
   const excess = Math.max(0, totalValue - deduct);
-  const base = Math.floor(excess * ratio);
+  const base = Math.floor(excess * Math.round(ratio * 100) / 100);
   steps.push({
     k: `과세표준 (공정시장가액비율 ${(ratio * 100).toFixed(0)}%)`, v: base,
     note: `(공시합계 ${rfWon(totalValue)} − 공제 ${rfWon(deduct)}) × ${(ratio * 100).toFixed(0)}%`,
@@ -533,12 +531,12 @@ function rfCalcCRE(input, year) {
     steps.push({ k: '1세대1주택 세액공제', v: -credit, note: cNote });
   }
 
-  const net = Math.round(Math.max(0, gross - credit));
+  const net = Math.max(0, gross - credit);
   /* 단계 표시와 카드 총액이 어긋나지 않도록 절사를 «보이는 단계»로 둔다 (260805 R26 P2) */
   const netFinal = Math.floor(net / 10) * 10;
-  if (netFinal !== net) steps.push({ k: '10원 미만 절사', v: netFinal - net, note: `종부세액 ${rfWon(net)} → ${rfWon(netFinal)}` });
+  if (netFinal !== Math.floor(net)) steps.push({ k: '10원 미만 절사', v: netFinal - Math.floor(net), note: `종부세액 ${rfWon(Math.floor(net))} → ${rfWon(netFinal)}` });
   /* 5. 농어촌특별세 */
-  const rural = Math.floor(Math.round(net * C.ruralSurtaxRate) / 10) * 10;
+  const rural = Math.floor(netFinal * Math.round(C.ruralSurtaxRate * 100) / 1000) * 10;
   steps.push({ k: '농어촌특별세 (20%)', v: rural, note: '농어촌특별세법 §5①' });
 
   return {
@@ -1625,7 +1623,7 @@ function JTReportReformCRE({ setRoute, setSubRoute, onBack }) {
         <section className="jt-report-result__section" style={{ background: '#fff7ea', borderLeft: '4px solid #d08b00', padding: '14px 17px', borderRadius: 8 }}>
           <strong style={{ display: 'block', marginBottom: 6 }}>이 계산에 반영하지 않은 것</strong>
           <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.7 }}>
-            <strong>재산세 중복분 공제</strong>(종부세 과세표준에 이미 부과된 재산세를 빼 주는 제도)와 <strong>세부담 상한</strong>은 직전연도 보유세를 알아야 계산되므로 반영하지 않았습니다 — 실제 고지세액은 여기 금액보다 낮게 나옵니다.
+            <strong>재산세 중복분 공제</strong>에는 해당 연도의 재산세 내역이, <strong>세부담 상한</strong>에는 직전 연도 세부담 등 추가 자료가 필요합니다. 표에는 두 항목을 반영하지 않아 실제 고지세액과 차이가 날 수 있습니다.
             <strong>공동명의·세대원 별도 소유 주택</strong>은 이 계산기의 지원 범위 밖입니다. 9월 1일 수정 정부안에서 부부 공동명의 1주택을 특례 신청 없이 각자 과세할 때 비거주 공제는 각 6억원(거주 각 9억원)으로 바뀌었으므로, 소유 지분과 특례 신청 여부를 상담에서 확인해야 합니다.
             합산배제 임대주택·사원용 주택, 지방 저가주택·세컨드홈 특례도 반영하지 않았습니다.
             재산세 공제까지 반영한 현행법 기준 금액은 <a href="#/report/comprehensive" style={{ textDecoration: 'underline', fontWeight: 700 }}>종합부동산세 계산기</a>에서 확인하세요.

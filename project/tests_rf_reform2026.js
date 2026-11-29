@@ -329,9 +329,9 @@ console.log('\n════ CASE 20b: 결론문은 «세 해 전부»를 봐야 
       Codex R35 가 보유 5년 반례를 제시해 정정 — 「0건」은 스캔 범위의 답이지 사실이 아니었다. */
 const t20e = { totalValue: '1914285714', houses: 'one', isResident: 'yes', age: '1', holdYears: '5', resYears: '0', adjusted: 'no' };
 const y20 = [2026, 2027, 2028].map((y) => CRE(SHIFT(t20e, y, 2026), y));
-chk('C20b 2026 총부담', y20[0].total, 2304000);
-chk('C20b 2027 총부담 (보유 6년 → 공제 10%)', y20[1].total, 2073600);
-chk('C20b 2028 총부담 (거주 0년 → 공제 0)', y20[2].total, 2304000);
+chk('C20b 2026 총부담', y20[0].total, 2303980);
+chk('C20b 2027 총부담 (보유 6년 → 공제 10%)', y20[1].total, 2073580);
+chk('C20b 2028 총부담 (거주 0년 → 공제 0)', y20[2].total, 2303980);
 eq('C20b 2026 === 2028 (첫·끝만 보면 «변동 없음»으로 보인다)', y20[0].total === y20[2].total, true);
 /* ★ 세액만 고정하면 «결론 로직»이 diff===0 으로 퇴행해도 전부 통과한다 — 고친 그 로직을
    직접 검사해야 한다 (260805 R36 P2, 「게이트를 만든 것 ≠ 작동하는 것」). */
@@ -340,7 +340,7 @@ const v20 = VD(y20);
 eq('C20b 결론 판정 = changed (변동 없음이 아니다)', v20.kind, 'changed');
 eq('C20b 2027 이 다르다는 것을 판정이 안다', v20.midDiffers, true);
 chk('C20b diff 는 0 이지만(첫·끝 동일) 그것만으로 판정하지 않는다', v20.diff, 0);
-chk('C20b 2027 금액을 결론이 들고 있다', v20.mid, 2073600);
+chk('C20b 2027 금액을 결론이 들고 있다', v20.mid, 2073580);
 /* 판정 함수의 나머지 갈래도 고정 */
 const mk = (arr) => arr.map((t, i) => ({ year: 2026 + i, total: t, notTaxable: t === 0 }));
 eq('C20b 전 연도 0원 → none', VD(mk([0, 0, 0])).kind, 'none');
@@ -398,5 +398,13 @@ console.log('\n════ CASE 23: 종부세 결과 표 이름 = «공제 전 
   chk('C23 공통 안내문에 «총 세부담» 없음', n23 > 0 && !notice23.includes('총 세부담') ? 1 : 0, 1, 0);
   chk('C23 양도세 표 «총 세부담»은 유지', src23.includes("['총 세부담', (r) => rfEok(r.total)]") ? 1 : 0, 1, 0);
 }
+const fairRatioBoundary = { ...t20e, totalValue: '1735600000' };
+const creBoundary = CRE(SHIFT(fairRatioBoundary, 2028, 2026), 2028);
+chk('70% 공정시장가액비율 과세표준', creBoundary.base, 234920000, 0);
+chk('70% 공정시장가액비율 종부세·농특세 합계', creBoundary.total, 1409520, 0);
+const wonBoundary = CGT({ ...c1, transferPrice: '1240000000', acqPrice: '740000000',
+  expenses: '40000000', holdYears: '16', resYears: '11' }, 2026);
+chk('고가 1주택 원 단위 과세표준', wonBoundary.base, 467741, 0);
+chk('고가 1주택 국세와 지방세 합계', wonBoundary.total, 30860, 0);
 console.log(`\n════════════════════\n실패 ${fails}건`);
 process.exit(fails ? 1 : 0);

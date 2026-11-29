@@ -571,7 +571,7 @@ function inhEngineVerdict(c) {
   if (!window.jtValidCalc(c, INH_ENGINE_REQUIRED)) return 'down';
   return 'ok';
 }
-function inhCalcFromEngine(ej) {
+function inhCalcFromEngine(ej, deathDate) {
   const c = ej && ej.calc;
   const verdict = inhEngineVerdict(c);
   if (verdict === 'refused') {
@@ -584,7 +584,13 @@ function inhCalcFromEngine(ej) {
     precise: true, engineVer: ej.version && ej.version.engine, engineVersion: ej.version || null, calculationReview: ej.review || null,
     taxBase: c['과세표준'], calcTax: c['산출세액'], totalTax: c['세액'],
     deductions: mj,
-    steps: c['단계별계산'] || [],
+    steps: (c['단계별계산'] || []).map(step => {
+      if (!deathDate || deathDate < '2016-01-01') return step;
+      const article = fmtArticle(step['조문']);
+      if (step['항목'] === '본래상속재산' && article === '§7') return { ...step, 조문: '상증법 제2조제3호·제3조' };
+      if (step['항목'] === '= 총상속재산가액' && article === '§7~§15') return { ...step, 조문: '' };
+      return step;
+    }),
     engineWarnings: c['경고사항'] || [],   // 엔진이 알리는 가정·경고([확인 필요] 등) — 결과 화면에 그대로 보인다
     nonTaxableMsg: c['세액'] === 0 ? '공제 범위 내로 납부할 상속세가 없습니다.' : null,
   };
@@ -686,7 +692,7 @@ function JTReportInheritance({ setRoute, onBack }) {
         calc = { precise: false, engineState: 'refused', engineMessage: '' };
       } else {
         try {
-          calc = inhCalcFromEngine(await callInhEngine(reqBody));
+          calc = inhCalcFromEngine(await callInhEngine(reqBody), answers.deathDate);
         } catch (e) {
           console.warn('상속 엔진 호출 실패', e);
           calc = inhCalcFromEngineError(e);
@@ -706,20 +712,21 @@ function JTReportInheritance({ setRoute, onBack }) {
       let commentary;
       try {
         if (!(window.claude && window.claude.complete)) throw new Error('claude 미가용');
-        const prompt = `너는 한국 세무사다. 아래 상속 계산을 보고 JSON으로만 답하라.\n총상속재산:${formatWon(estate)} 배우자:${answers.hasSpouse} 자녀:${answers.numChildren} 총세액:${formatWon(calc.totalTax)}\n{"headline":"한줄요약","cautions":[{"title":"","detail":""}],"saving_ideas":[{"title":"","detail":""}],"followup":["필요자료"]}`;
+        const prompt = `너는 한국 세무사다. 아래 상속 계산을 보고 JSON으로만 답하라. 배우자가 없으면 배우자공제와 분할 조언을 제외하라.\n총상속재산:${formatWon(estate)} 배우자:${answers.hasSpouse} 자녀:${answers.numChildren} 총세액:${formatWon(calc.totalTax)}\n{"headline":"한줄요약","cautions":[{"title":"","detail":""}],"saving_ideas":[{"title":"","detail":""}],"followup":["필요자료"]}`;
         const txt = await window.claude.complete(prompt);
         commentary = JSON.parse(txt.match(/\{[\s\S]*\}/)[0]);
+        if (answers.hasSpouse !== 'yes' && /배우자/.test(JSON.stringify(commentary))) throw new Error('상속인 구성과 일치하지 않는 안내');
       } catch (cErr) {
         commentary = {
-          headline: '상속세는 배우자·일괄공제와 10년 내 사전증여 합산이 핵심입니다.',
+          headline: '상속재산과 공제 내역, 사전증여 합산 여부를 확인하세요.',
           cautions: [
             { title: '신고기한 6개월', detail: '상속개시일(사망일)이 속한 달의 말일부터 6개월 이내에 신고·납부해야 합니다. 늦으면 가산세가 붙습니다(상증법 §67).' },
             { title: '사전증여 합산', detail: '상속 전 10년(상속인) 이내 증여한 재산은 상속재산에 합산됩니다(§13). 누락하면 추징·가산세 위험이 큽니다.' },
-            { title: '배우자상속공제', detail: '배우자가 실제 상속받는 금액(최대 30억)까지 공제되어 절세 효과가 큽니다(§19). 표시 세액은 입력하신 배우자 상속 방식을 기준으로 한 값이라, 실제 분할이 달라지면 세액이 달라질 수 있습니다.' },
+            ...(answers.hasSpouse === 'yes' ? [{ title: '배우자상속공제', detail: '배우자가 실제 상속받는 금액(최대 30억)까지 공제되어 절세 효과가 큽니다(§19). 표시 세액은 입력하신 배우자 상속 방식을 기준으로 한 값이라, 실제 분할이 달라지면 세액이 달라질 수 있습니다.' }] : []),
           ],
           saving_ideas: [
-            { title: '배우자 상속분 조정', detail: '배우자상속공제 한도(법정상속분·30억) 내에서 배우자 상속분을 늘리면 1차 상속세를 줄일 수 있습니다(단, 2차 상속까지 함께 설계해야 합니다).' },
-            { title: '연부연납·물납', detail: '상속세가 크면 연부연납(분할납부)·물납으로 자금 부담을 나눌 수 있습니다(§71).' },
+            ...(answers.hasSpouse === 'yes' ? [{ title: '배우자 상속분 조정', detail: '배우자상속공제 한도(법정상속분·30억) 내에서 배우자 상속분을 늘리면 1차 상속세를 줄일 수 있습니다(단, 2차 상속까지 함께 설계해야 합니다).' }] : []),
+            { title: '연부연납·물납', detail: '각각의 요건을 충족하면 연부연납(상증법 제71조) 또는 물납(제73조)을 신청할 수 있습니다.' },
           ],
           followup: ['고인 재산 목록(부동산·금융)', '채무·장례비 증빙', '가족관계증명서', '10년 내 증여 신고서(있으면)'],
         };

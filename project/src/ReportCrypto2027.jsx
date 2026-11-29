@@ -148,7 +148,7 @@ function crCalc(input) {
   /* ④ 결정세액 §64의3② — (소득금액 − 250만원) × 20% */
   const taxBase = Math.max(0, income - C.basicDeduct);
   const tax = Math.floor(taxBase * C.rate / 10) * 10;
-  const local = Math.floor(Math.round(tax * C.localRateOfTax) / 10) * 10;
+  const local = Math.floor(taxBase * Math.round(C.rate * C.localRateOfTax * 100) / 1000) * 10;
   const total = belowMinimum ? 0 : tax + local;
 
   return {
@@ -442,7 +442,7 @@ function JTReportCrypto({ setRoute, setSubRoute, onBack }) {
                   ? `산 가격 증빙 불가 → 판 금액 ${crWon(l.sale)}의 50% 추계 (${C.articles.estimate}) · 수수료는 산입하지 않음`
                   : l.useDeemed
                   ? `2026.12.31 시가 ${crWon(l.mkt2026)} > 실제 취득가액 ${crWon(l.acq)} → 큰 금액 적용 (${C.articles.deemed})`
-                  : (l.held ? `실제 취득가액이 2026년 말 시가보다 커서 실제 취득가액 적용 (${C.articles.deemed})`
+                  : (l.held ? `실제 취득가액이 2026년 말 시가 이상이어서 실제 취득가액 적용 (${C.articles.deemed})`
                             : `2027년 이후 취득 — 실제 취득가액 (${C.articles.expense})`))
                   + (l.fee ? ` + 수수료 ${crWon(l.fee)}` : ''),
               })),
@@ -451,7 +451,9 @@ function JTReportCrypto({ setRoute, setSubRoute, onBack }) {
                   ? (r.deemedApplies
                       ? `코인별로 의제취득가액(§37⑤)과 50% 추계(${C.articles.estimate})를 «각각» 적용한 뒤 합산`
                       : `증빙 불가분은 판 금액의 50%를 필요경비로 적용 (${C.articles.estimate})`)
-                  : '코인별 의제취득가액을 «각각» 적용한 뒤 합산 (§37⑤)' },
+                  : r.deemedApplies
+                    ? '종목별 취득가액과 수수료를 합산했습니다. 2026년 말 시가가 더 높은 해당 종목에는 의제취득가액을 적용했습니다(§37⑤).'
+                    : '종목별 실제 취득가액과 수수료를 합산했습니다.' },
               { k: '가상자산소득금액', v: r.income, note: '양도가액 − 필요경비 (그 해 전체 합산 — 손실 거래 포함)' },
               { k: '기본공제', v: -Math.min(C.basicDeduct, Math.max(0, r.income)), note: `연 250만원 (${C.articles.tax})` },
               { k: '과세표준', v: r.taxBase, note: r.belowMinimum ? `250만원 이하 → 과세 제외 (${C.articles.minimum})` : '' },
