@@ -560,6 +560,15 @@ function acqCalcFromEngine(ej, request) {
       if (request?.is_housing !== false) return true;
       const label = String(step['항목'] || '').replace(/^\d+\.\s*/, '');
       return !['주택 가액구간', '주택수 판정', '1세대1주택 특례'].includes(label);
+    }).map(step => {
+      if (!request?.acquisition_date || request.acquisition_date < '2023-01-01') return step;
+      const label = String(step['항목'] || '').replace(/^\d+\.\s*/, '');
+      const inherited = request.acquisition_type === '상속';
+      if (!inherited && request.acquisition_type !== '유상취득') return step;
+      if (label === '시가표준액') return { ...step, 조문: '지§4' };
+      if (label !== '취득가액' && label !== '과세표준') return step;
+      if (inherited) return { ...step, 조문: '지§10의2②1호', 비고: '상속으로 취득한 부동산의 시가표준액' };
+      return { ...step, 조문: '지§10, §10의3' };
     }), engineWarnings: c['경고사항'] || [],
   };
 }
@@ -680,11 +689,10 @@ const ACQ_NEW_TYPE_COMMENTARY = {
   headline: '이번 계산은 검증 엔진이 낸 금액이며, 요건 확인이 필요한 항목이 남아 있습니다.',
   cautions: [
     { title: '신고·납부 기한', detail: '유상취득(매매·공매)은 취득일부터 60일, 증여 등 무상취득은 취득일이 속한 달 말일부터 3개월, 상속은 상속개시일이 속한 달 말일부터 6개월(외국에 주소를 둔 상속인이 있으면 9개월) 이내에 신고·납부해야 합니다. 기한 말일이 토요일·공휴일·대체공휴일이면 그 다음 날까지입니다(지방세법 §20①, 지방세기본법 §24).' },
-    { title: '요건은 이 계산기가 확인하지 않습니다', detail: ACQ_REDUCTION_NOTE },
     { title: '물건 구분은 대장이 기준입니다', detail: '오피스텔의 주거용·업무용, 토지의 농지 여부는 건축물대장·토지대장(지목)과 실제 사용 현황으로 판정합니다. 대장과 실제가 다르면 세액도 달라질 수 있으니 등기사항증명서·대장을 들고 상담에서 확인하세요.' },
   ],
   saving_ideas: [],
-  followup: ['매매·낙찰·재산분할 등 취득 원인을 알 수 있는 계약서 또는 판결문', '등기사항증명서', '건축물대장·토지대장', '시가표준액(공시가격)'],
+  followup: ['취득 원인과 가액을 확인할 수 있는 증빙', '등기사항증명서', '건축물대장·토지대장', '시가표준액(공시가격)'],
 };
 
 function buildAcqDetail(answers, calc, commentary) {
@@ -1351,7 +1359,7 @@ function JTReportAcquisition({ setRoute, onBack }) {
             것은 «기존 유형용» 폴백 문구다 — 그래서 농지·공매 결과에 「생애최초·신혼부부
             감면」·「다주택 중과」가 그대로 붙었다(260921 브라우저 실행으로 발견. 구문 검사는
             못 잡는다). 신규 유형은 catch 를 거치지 않고 «미리» 고정 문구를 넣는다. */
-      const acqNewType = acqNewTypeSelected(answers);
+      const acqNewType = acqNewTypeSelected(answers) || acqRequest.is_housing !== true || !acqIsPaid(answers);
       let commentary = acqNewType ? ACQ_NEW_TYPE_COMMENTARY : null;
       try {
         if (acqNewType) throw new Error('신규 유형 — 자동 해설 미사용');
@@ -1379,6 +1387,9 @@ function JTReportAcquisition({ setRoute, onBack }) {
         };
       }
 
+      if (acqNewType && calc.reductionAmt > 0) {
+        commentary = { ...commentary, cautions: [...commentary.cautions, { title: '적용된 감면의 요건', detail: ACQ_REDUCTION_NOTE }] };
+      }
       const rep = { calc, commentary, quick: phase === 'quick' };
       setReport(rep);
       if (phase === 'quick') setQuickReport(rep);

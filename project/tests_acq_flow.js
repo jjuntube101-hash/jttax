@@ -284,7 +284,9 @@ console.log('\n════ ②-b 새 유형에 자동 해설·기존 절세 문
   const shown = literals.join('\n');
   eq('기존 유형 폴백의 절세 여지는 「생애최초 주택 구입 감면」(§36의3)이다',
      literals.includes('생애최초 주택 구입 감면') && literals.some((s) => /최대 200만/.test(s) && /§36의3/.test(s)) && shown.length > 0, true);
-  eq('그 문구에 감면 요건 미검증 안내가 들어 있다', fixed.includes('이 계산기가 확인하지 않습니다'), true);
+  eq('감면 미적용 기본 문구에는 감면 적격 가정이 없다', fixed.includes('이 계산기가 확인하지 않습니다'), false);
+  eq('실제로 감면한 금액이 있을 때 적격 확인을 안내한다', /acqNewType && calc\.reductionAmt > 0[\s\S]{0,160}ACQ_REDUCTION_NOTE/.test(raSrc), true);
+  eq('비주택·무상취득은 주택 매매용 절세 문구를 배제한다', raSrc.includes('acqRequest.is_housing !== true || !acqIsPaid(answers)'), true);
   /* 신규 유형이 «기존 폴백 문구로 떨어지지 않는지»를 배선으로 본다 */
   const ra = code.slice(code.indexOf('const runAnalysis'), code.indexOf('const goDetail'));
   eq('runAnalysis 가 신규 유형에 고정 문구를 «미리» 넣는다',
