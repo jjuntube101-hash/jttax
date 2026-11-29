@@ -54,7 +54,7 @@ const GIFT_QS = [
     tier: 'quick',
     section: '부동산 정보',
     q: '부동산 주소를 선택해 주세요.',
-    sub: '주소를 검색해 선택하고, 공동주택은 아래에서 동·호를 따로 입력하세요. 시가(최근 실거래가·감정가)를 알고 계시면 「평가액」 칸에 직접 입력하셔도 됩니다.',
+    sub: '주소를 검색해 선택하고, 공동주택·상가·오피스텔은 해당 동·호를 입력하세요. 시가(최근 실거래가·감정가)를 알고 계시면 「평가액」 칸에 직접 입력하셔도 됩니다.',
     showIf: (a) => a.assetType === 'realestate',
     freeform: true,
     optional: true,
@@ -765,7 +765,8 @@ function JTReportGift({ setRoute, onBack }) {
   const [lookupState, setLookupState] = useGiftState({ loading: false, result: null, err: null });
   const lookupSeq = React.useRef(0);
   const lookupKey = React.useRef('');
-  lookupKey.current = [answers.reAddress, answers.reDong, answers.reHo, answers.reYear, answers.giftDate, answers.reType].join('|');
+  const unitLookupKey = (dong, ho) => JSON.stringify([answers.reAddress, dong || '', ho || '', answers.reYear, answers.giftDate, answers.reType]);
+  lookupKey.current = unitLookupKey(answers.reDong, answers.reHo);
   const changeLookup = (id, value) => { lookupSeq.current += 1; setLookupState({ loading: false, result: null, err: null }); setAns(id, value); };
   // 빠른 계산 먼저: 'quick'(필수 5문항→즉시 예상세액) → '더 정확히' → 'detail'(사전증여·부담부·세대생략 등)
   const [phase, setPhase] = useGiftState('quick');
@@ -817,11 +818,14 @@ function JTReportGift({ setRoute, onBack }) {
     return !!answers[cur.id];
   };
 
-  const doLookup = async () => {
+  const doLookup = async (picked) => {
     if (!answers.reAddress) return;
-    const seq = ++lookupSeq.current, key = lookupKey.current;
+    const { dong, ho } = picked || { dong: answers.reDong, ho: answers.reHo };
+    if (picked) setAnswers(a => giftApplyAnswer(giftApplyAnswer(a, 'reDong', dong), 'reHo', ho));
+    const seq = ++lookupSeq.current, key = unitLookupKey(dong, ho);
+    lookupKey.current = key;
     const stale = () => seq !== lookupSeq.current || key !== lookupKey.current;
-    const unit = { dong: answers.reDong, ho: answers.reHo, year: answers.reYear || (answers.giftDate || '').slice(0, 4) || new Date().getFullYear() };
+    const unit = { dong, ho, year: answers.reYear || (answers.giftDate || '').slice(0, 4) || new Date().getFullYear() };
     setLookupState({ loading: true, result: null, err: null });
     try {
       let r = answers.reType === '공동주택'
@@ -1239,7 +1243,7 @@ function JTReportGift({ setRoute, onBack }) {
             return (
             <div style={{ marginTop: 12, padding: '12px 14px', background: 'var(--bg-1,#f7f5f0)', borderRadius: 8 }}>
               <button className="jt-btn jt-btn--ghost" disabled={!answers.reAddress || lookupState.loading}
-                onClick={doLookup}>{lookupState.loading
+                onClick={() => doLookup()}>{lookupState.loading
                   ? (R && R.status === 'pending' ? '국내 자료 수집 중… 잠시 뒤 자동으로 다시 조회합니다' : '조회 중… (최초 10~30초 소요)')
                   : '주소로 시가·공시가격 조회'}</button>
 
@@ -1279,16 +1283,16 @@ function JTReportGift({ setRoute, onBack }) {
               {R && !R.success && !(R.valuations && R.valuations.length) && (
                 <div style={{ marginTop: 10, fontSize: 13 }}>
                   <p style={{ color: '#b97d2a', margin: 0 }}>{R.error || R.note || '조회 결과를 확인하지 못했습니다. 평가액을 직접 입력해 주세요.'}</p>
-                  {R.status !== 'pending' && <p style={{ fontSize: 12, opacity: 0.7, marginTop: 6 }}>
+                  {R.status !== 'pending' && !R.needs_unit_selection && <p style={{ fontSize: 12, opacity: 0.7, marginTop: 6 }}>
                     공시자료 조회 실패만으로 시가가 없다고 판단할 수 없습니다. 유사매매·감정가 등 적용 가능한 자료와 평가기준일을 담당 세무사가 확인해야 합니다. 유사매매 후보는 홈택스 조회 결과와도 대조해 주세요.
                   </p>}
                 </div>
               )}
               {R && R.valuations && R.valuations.map((v, i) => <p key={i}>{v.valuation_type} ({v.as_of_year}년): {formatWon(v.amount)}{answers.reType === '토지' ? ' / ㎡' : ''}</p>)}
-              {R && R.reference_only && <p style={{ fontSize: 12, color: '#b97d2a' }}>{R.note} 확인 후 평가액을 직접 입력해 주세요.</p>}
+              {R && R.reference_only && R.valuations?.length > 0 && <p style={{ fontSize: 12, color: '#b97d2a' }}>{R.note} 확인 후 평가액을 직접 입력해 주세요.</p>}
               {R && R.needs_unit_selection && window.JTUnitAsk && <window.JTUnitAsk
-                key={answers.reAddress} info={{ unitCount: R.unit_count || 0, complex: R.matched_complex || '', priceMin: R.price_min, priceMax: R.price_max }}
-                busy={lookupState.loading} onPick={u => { changeLookup('reDong', u.dong); setAns('reHo', u.ho); }} />}
+                key={answers.reAddress} commercial={answers.reType === '상가'} info={{ unitCount: R.unit_count || 0, complex: R.matched_complex || '', priceMin: R.price_min, priceMax: R.price_max }}
+                busy={lookupState.loading} onPick={doLookup} />}
 
               {lookupState.err && <p style={{ fontSize: 13, color: '#d14e3a', marginTop: 8 }}>{lookupState.err}</p>}
             </div>

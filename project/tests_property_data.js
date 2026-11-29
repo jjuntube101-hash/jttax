@@ -21,6 +21,15 @@ let checks = 0;
   const gift = fs.readFileSync('project/src/ReportGift.jsx','utf8');
   assert.ok(gift.includes('official_year:') && gift.includes('dong: unit') && gift.includes('ho: unit')); checks++;
   assert.ok(!gift.includes('이 금액 사용')); checks++;
+  assert.ok(gift.includes('onPick={doLookup}')); checks++;
+  const lookup = gift.match(/const doLookup = async[\s\S]*?\n  };/)[0];
+  const calls = [], states = [];
+  const selection = {answers:{reAddress:'양정동 370-3',reType:'상가',reYear:'2026'},lookupSeq:{current:0},lookupKey:{current:''},
+    unitLookupKey:(dong,ho)=>JSON.stringify([dong,ho]),setAnswers:()=>{},setLookupState:s=>states.push(s),
+    window:{jtLookupPublicPrice:async (address,kind,unit)=>{calls.push([address,kind,unit.ho,unit.year]);return {status:'ok'};}}};
+  await vm.runInNewContext(lookup + '\ndoLookup({dong:"",ho:"807"})',selection);
+  assert.deepEqual(calls,[['양정동 370-3','상가','807','2026']]); checks++;
+  assert.equal(states.at(-1).result.status,'ok'); checks++;
   const transfer = {window: {jtUnitSame: (a,b) => String(a) === String(b)}};
   vm.runInNewContext(priceInput, transfer);
   const parameters = {pnu:'1129013300110150000',stdrYear:'2026',dongNm:'104',hoNm:'1908'};

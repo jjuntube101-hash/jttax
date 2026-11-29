@@ -600,7 +600,7 @@ window.JTAddressPick = function JTAddressPick({ onPick, disabled }) {
    반환했다(트리마제 기준 5.16억짜리 집에 75.03억 — 70억 오차).
    금액을 추측해 채우느니 한 번 더 묻는다. */
 if (typeof window !== 'undefined' && !window.JTUnitAsk) {
-  window.JTUnitAsk = function JTUnitAsk({ info, busy, onPick }) {
+  window.JTUnitAsk = function JTUnitAsk({ info, busy, onPick, commercial = false }) {
     const [d, setD] = React.useState('');
     const [h, setH] = React.useState('');
     if (!info) return null;
@@ -620,15 +620,15 @@ if (typeof window !== 'undefined' && !window.JTUnitAsk) {
         border: '1px solid #C9A227', borderRadius: 8,
       }}>
         <div style={{ fontWeight: 700, fontSize: 15, marginBottom: 6 }}>
-          어느 집인지 알려주세요
+          {commercial ? '조회할 호를 입력해 주세요' : '어느 집인지 알려주세요'}
         </div>
         <p style={{ margin: '0 0 12px', fontSize: 13.5, color: '#5a5a5a', lineHeight: 1.65 }}>
-          {info.complex ? <strong>{info.complex}</strong> : '이 주소'}에 세대가{' '}
+          {info.complex ? <strong>{info.complex}</strong> : '이 주소'}에 {commercial ? '고시된 호가' : '세대가'}{' '}
           <strong>{info.unitCount.toLocaleString('ko-KR')}곳</strong> 있습니다
           {info.priceMin > 0 && info.priceMax > 0 && (
             <> — 공시가격이 {won(info.priceMin)}부터 {won(info.priceMax)}까지 다릅니다</>
           )}.
-          <br />동·호를 넣으시면 <strong>그 집의 공시가격</strong>을 정확히 찾아 드립니다.
+          <br />{commercial ? '동·호를 입력하면 해당 호의 기준시가 참고액을 조회합니다.' : <>동·호를 넣으시면 <strong>그 집의 공시가격</strong>을 정확히 찾아 드립니다.</>}
         </p>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <div style={{ flex: '1 1 110px', minWidth: 100 }}>
@@ -647,10 +647,10 @@ if (typeof window !== 'undefined' && !window.JTUnitAsk) {
         <div style={{ marginTop: 10, display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
           <button className="jt-btn jt-btn--primary" style={{ borderRadius: 0 }}
             disabled={busy || !(d.trim() || h.trim())} onClick={submit}>
-            {busy ? '찾는 중…' : '이 세대로 조회'}
+            {busy ? '찾는 중…' : commercial ? '이 호로 조회' : '이 세대로 조회'}
           </button>
           <span style={{ fontSize: 12, color: '#888' }}>
-            '101동'·'0101'처럼 적으셔도 됩니다. 모르시면 공시가격을 직접 입력하셔도 돼요.
+            {commercial ? '동이 없으면 호만 입력하세요.' : "'101동'·'0101'처럼 적으셔도 됩니다. 모르시면 공시가격을 직접 입력하셔도 돼요."}
           </span>
         </div>
       </div>
