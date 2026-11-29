@@ -654,6 +654,7 @@ function RfSteps({ steps, title }) {
   return (
     <section className="jt-report-result__section">
       <h3 style={{ fontSize: 16, marginBottom: 10 }}>{title}</h3>
+      {steps.some(step => !Number.isInteger(step.v)) && <p>중간 금액은 원 단위로 반올림해 표시합니다. 납부액은 반올림 전 금액으로 계산한 뒤 세목별로 10원 미만을 버립니다.</p>}
       <div style={{ border: '1px solid #e5e1d9', borderRadius: 8, overflow: 'hidden' }}>
         {steps.map((s, i) => (
           <div key={i} style={{

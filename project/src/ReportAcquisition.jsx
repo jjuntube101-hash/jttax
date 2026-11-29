@@ -1496,7 +1496,7 @@ function JTReportAcquisition({ setRoute, onBack }) {
 
           {answers.propertyType === '토지' && (
             <div style={{ background: '#fff7ea', borderLeft: '4px solid #d08b00', padding: '12px 16px', marginBottom: 16, borderRadius: 8, lineHeight: 1.6 }}>
-              현재 계산은 <strong>일반 토지 본세 4%</strong>(지방교육세를 더해 실효 4.6%) 기준입니다. <strong>농지(전·답·과수원)</strong>는 세율이 달라 별도 항목으로 계산합니다 — 농지라면 「무엇을 취득」 문항에서 <strong>농지</strong>를 고르세요(지방세법 §11①1호·7호).
+              <strong>농지(전·답·과수원)</strong>는 일반 토지와 별도로 계산합니다. 농지라면 「무엇을 취득」 문항에서 <strong>농지</strong>를 고르세요(지방세법 §11①1호·7호).
             </div>
           )}
 

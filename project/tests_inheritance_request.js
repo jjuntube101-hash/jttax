@@ -307,6 +307,11 @@ console.log('════ inhFallbackGaps — ①입력 불확정 · ②엔진 �
   eq(G({ ...BASE, spouseActual: undefined }, OK).length, 1, '배우자 있음인데 상속 방식 미응답 → 차단');
   eq(G({ ...BASE, spouseActual: 'amount' }, OK).length, 1, '직접 입력인데 금액 없음 → 차단');
   eq(G({ ...BASE, spouseActual: 'amount', spouseInheritanceAmount: '1000000000' }, OK).length, 0, '직접 입력 + 금액 → 통과');
+  const over = { ...BASE, estateValue: '788000000', spouseActual: 'amount', spouseInheritanceAmount: '1500000000' };
+  ok(isNull(over) && G(over, OK).some(gap => gap.includes('상속재산 합계보다')), '재산을 초과하는 실제 분할 금액은 계산 전에 수정');
+  const includingInsurance = { ...over, insuranceAmount: '712000000' };
+  eq(body(includingInsurance).spouse_inheritance, 1500000000, '별도 입력한 보험금을 포함한 상한과 같으면 처리');
+  eq(G(includingInsurance, OK).length, 0, '같은 상한을 결과 화면에도 적용');
   eq(G({ ...BASE, spouseActual: 'none' }, OK).length, 0, '받지 않음 → 통과');
   eq(G({ ...BASE, hasSpouse: 'no', spouseActual: 'unsure' }, OK).length, 0, '배우자 없음이면 낡은 모름 답은 막지 않는다');
   eq(G({ ...BASE, numChildren: 'many' }, OK).length, 1, '자녀 7명 이상인데 정확 인원 없음 → 차단');

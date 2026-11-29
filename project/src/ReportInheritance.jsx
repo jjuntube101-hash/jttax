@@ -330,6 +330,8 @@ function mapAnswersToInheritance(a) {
   const spouseYes = a.hasSpouse === 'yes';
   const spouse = {};
   if (spouseYes) {
+    const availableEstate = Number(a.estateValue || 0) + Number(a.insuranceAmount || 0) + Number(a.retirementPay || 0);
+    if (a.spouseActual === 'amount' && Number(a.spouseInheritanceAmount) > availableEstate) return null;
     if (a.spouseActual === 'legal') spouse.spouse_legal_share = true;
     else if (a.spouseActual === 'amount' && Number(a.spouseInheritanceAmount) > 0) spouse.spouse_inheritance = Number(a.spouseInheritanceAmount);
     else if (a.spouseActual === 'none') spouse.spouse_no_inheritance = true;
@@ -444,6 +446,9 @@ function inhFallbackGaps(answers, calc) {
     { when: past && (ages.length !== childCount || ages.some(x=>!/^\d{1,3}$/.test(x))), why: '자녀 수에 맞춰 상속개시일 현재 만 나이를 쉼표로 구분해 입력해 주세요.' },
     { when: nonResident,
       why: '고인의 거주자 여부가 «거주자»로 확인되지 않았습니다 — 비거주자는 국내 재산만 과세되고 일괄공제·배우자상속공제가 배제됩니다. 계산 엔진이 아직 거주자 기준만 지원해 금액을 표시하지 않습니다(상담에서 정확히 안내해 드립니다).' },
+    { when: spouseYes && sp === 'amount' && Number(answers.spouseInheritanceAmount) >
+        Number(answers.estateValue || 0) + Number(answers.insuranceAmount || 0) + Number(answers.retirementPay || 0),
+      why: '배우자가 받을 금액이 입력한 상속재산 합계보다 큽니다. 재산·분할 금액을 확인하고, 따로 받는 사망보험금이나 퇴직금이 있으면 추가 입력해 주세요.' },
     { when: spouseYes && sp === 'unsure',
       why: '배우자가 실제로 상속받을 금액에 따라 세액이 크게 달라집니다 — 「모름」으로는 금액을 계산할 수 없습니다. 「← 이전」으로 돌아가 「법정상속분대로」·「직접 입력」·「상속받지 않음」 중 하나를 골라 주세요(상속인들이 아직 나누지 않았다면 상담에서 시나리오별로 안내해 드립니다).' },
     { when: spouseYes && sp !== 'unsure' && !spouseResolved,
@@ -712,7 +717,7 @@ function JTReportInheritance({ setRoute, onBack }) {
       let commentary;
       try {
         if (!(window.claude && window.claude.complete)) throw new Error('claude 미가용');
-        const prompt = `너는 한국 세무사다. 아래 상속 계산을 보고 JSON으로만 답하라. 배우자가 없으면 배우자공제와 분할 조언을 제외하라.\n총상속재산:${formatWon(estate)} 배우자:${answers.hasSpouse} 자녀:${answers.numChildren} 총세액:${formatWon(calc.totalTax)}\n{"headline":"한줄요약","cautions":[{"title":"","detail":""}],"saving_ideas":[{"title":"","detail":""}],"followup":["필요자료"]}`;
+        const prompt = `너는 한국 세무사다. 아래 상속 계산을 보고 JSON으로만 답하라. 배우자가 없으면 배우자공제와 분할 조언을 제외하라. 납부세액이 0원이면 추가 절세를 권하지 마라.\n총상속재산:${formatWon(estate)} 배우자:${answers.hasSpouse} 자녀:${answers.numChildren} 총세액:${formatWon(calc.totalTax)}\n{"headline":"한줄요약","cautions":[{"title":"","detail":""}],"saving_ideas":[{"title":"","detail":""}],"followup":["필요자료"]}`;
         const txt = await window.claude.complete(prompt);
         commentary = JSON.parse(txt.match(/\{[\s\S]*\}/)[0]);
         if (answers.hasSpouse !== 'yes' && /배우자/.test(JSON.stringify(commentary))) throw new Error('상속인 구성과 일치하지 않는 안내');
@@ -725,13 +730,14 @@ function JTReportInheritance({ setRoute, onBack }) {
             ...(answers.hasSpouse === 'yes' ? [{ title: '배우자상속공제', detail: '배우자가 실제 상속받는 금액(최대 30억)까지 공제되어 절세 효과가 큽니다(§19). 표시 세액은 입력하신 배우자 상속 방식을 기준으로 한 값이라, 실제 분할이 달라지면 세액이 달라질 수 있습니다.' }] : []),
           ],
           saving_ideas: [
-            ...(answers.hasSpouse === 'yes' ? [{ title: '배우자 상속분 조정', detail: '배우자상속공제 한도(법정상속분·30억) 내에서 배우자 상속분을 늘리면 1차 상속세를 줄일 수 있습니다(단, 2차 상속까지 함께 설계해야 합니다).' }] : []),
+            ...(answers.hasSpouse === 'yes' && calc.totalTax > 0 ? [{ title: '배우자 상속분 조정', detail: '배우자상속공제 한도(법정상속분·30억) 내에서 배우자 상속분을 늘리면 1차 상속세를 줄일 수 있습니다(단, 2차 상속까지 함께 설계해야 합니다).' }] : []),
             { title: '연부연납·물납', detail: '각각의 요건을 충족하면 연부연납(상증법 제71조) 또는 물납(제73조)을 신청할 수 있습니다.' },
           ],
           followup: ['고인 재산 목록(부동산·금융)', '채무·장례비 증빙', '가족관계증명서', '10년 내 증여 신고서(있으면)'],
         };
       }
 
+      if (calc.totalTax === 0) commentary.saving_ideas = [];
       const rep = { calc, commentary, quick: phase === 'quick' };
       setReport(rep);
       if (phase === 'quick') setQuickReport(rep);
@@ -779,6 +785,8 @@ function JTReportInheritance({ setRoute, onBack }) {
           <button className="jt-btn jt-btn--ghost" onClick={() => { setReport(null); setQuickReport(null); setPhase('quick'); setStep(0); }}>입력 수정·재계산</button>
             {/* 'down' 은 패널 본문이 사유를 이미 말한다 — 같은 뜻의 사유 목록을 한 번 더 내지 않는다.
                 'input'·'refused' 는 무엇을 채워야 하는지(엔진이 준 문구 포함)를 목록으로 보인다 */}
+            {report.quick && answers.hasSpouse === 'yes' && answers.spouseActual === 'amount' && answers.isResident === 'yes' &&
+              <button className="jt-btn jt-btn--ghost" onClick={goDetail}>사망보험금·퇴직금 추가 입력</button>}
             <JTFallbackBlocked gaps={inhBlockReason === 'down' ? [] : inhGaps} onRetry={runAnalysis} reason={inhBlockReason} />
             <div className="jt-report-q__nav" style={{ marginTop: 16 }}>
               <button className="jt-btn jt-btn--ghost" onClick={() => { setReport(null); setPhase('quick'); setStep(0); setAnswers({}); }}>처음부터 다시</button>
