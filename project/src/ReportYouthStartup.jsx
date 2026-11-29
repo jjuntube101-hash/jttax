@@ -654,13 +654,14 @@ function JTReportYouthStartup({ setRoute, onBack }) {
               )
             ) : !isInelig ? (
               <div>
-                <div style={{ fontSize: 14, opacity: 0.75, marginBottom: 2 }}>{calc.status === 'conditional' ? '요건 충족 시 예상 감면율 (확인 필요)' : '예상 감면율 (창업 후 5년)'}</div>
+                <div style={{ fontSize: 14, opacity: 0.75, marginBottom: 2 }}>{calc.status === 'conditional' ? '요건 충족 시 예상 감면율 (확인 필요)' : '예상 기본 감면율'}</div>
                 <div style={{ fontSize: 44, fontWeight: 800, color: meta.color, lineHeight: 1.1 }}>{(calc.status === 'conditional' && calc.best_if_confirmed != null) ? calc.best_if_confirmed : calc.reduction_rate}%</div>
                 <div style={{ fontSize: 13.5, opacity: 0.8, marginTop: 4 }}>
                   {calc.is_youth ? '청년창업중소기업' : (calc.small_scale_applied ? '소규모 창업 특례(§6⑥)' : '일반 창업중소기업')} · {calc.area}
+                  {answers.foundingDate?.startsWith('2025-') && calc.area === '수도권' && regionInfo && !regionInfo.overcrowding_uncertain && !regionInfo.is_overcrowding && ' (과밀억제권역 밖)'}
                 </div>
                 {!calc.is_youth && !calc.small_scale_applied && (
-                  <div style={{ fontSize: 12.5, opacity: 0.75, marginTop: 6, lineHeight: 1.5 }}>※ 청년이 아니면 일반율입니다. <strong>연 수입금액 1억 4백만원 이하 소규모</strong>로 창업하면 청년과 같은 높은 율(§6⑥)을 받을 수 있어요 — 정밀 단계에서 매출을 넣어 확인하세요.</div>
+                  <div style={{ fontSize: 12.5, opacity: 0.75, marginTop: 6, lineHeight: 1.5 }}>해당 과세연도 수입금액이 소규모 창업 특례 기준에 해당하면 감면율이 달라질 수 있습니다. 정밀 단계에서 매출을 입력해 주세요.</div>
                 )}
                 {calc.estimated_annual_reduction != null && (
                   <div style={{ marginTop: 10, fontSize: 15 }}>예상 감면액(연) <strong style={{ color: meta.color }}>{formatWon(calc.estimated_annual_reduction)}</strong>{calc.cap_applied ? ' (5억 한도)' : ''}</div>
@@ -673,7 +674,7 @@ function JTReportYouthStartup({ setRoute, onBack }) {
 
           {report.quick && !isInelig && !isProspective && (
             <div className="jt-report-result__section" style={{ background: 'var(--bg-1,#f7f5f0)', borderLeft: '4px solid var(--accent,#2a6d4f)', padding: '14px 18px', marginBottom: 16 }}>
-              <p style={{ margin: '0 0 12px', lineHeight: 1.65 }}><strong>기본 정보로 낸 빠른 판정이에요.</strong> 창업유형(법인전환·폐업후재개·업종추가)·병역·연매출·직원수를 넣으면 배제사유와 예상 감면액까지 더 정확히 진단합니다.</p>
+              <p style={{ margin: '0 0 12px', lineHeight: 1.65 }}><strong>기본 정보로 낸 빠른 판정이에요.</strong> 창업 형태와 수입금액, 산출세액을 입력하면 창업 제외 사유와 예상 감면액을 확인할 수 있습니다.</p>
               <button className="jt-btn jt-btn--primary" onClick={goDetail}>정밀 진단하기 →</button>
             </div>
           )}
@@ -754,7 +755,7 @@ function JTReportYouthStartup({ setRoute, onBack }) {
                 ? '창업 전에 감면 구조를 함께 설계하면 5년간 세금을 크게 아낄 수 있습니다. 업종 선택·창업 지역·시기·사업자등록 방식을 어떻게 잡아야 감면을 최대로 받는지, 세무사가 처음부터 잡아드립니다. 지금 상담하세요.'
                 : isInelig
                 ? '지금 기준으로는 이 감면 대상이 아니지만, 창업 시기·업종 구성·사업자등록 방식을 조정하면 받을 수 있는 경우가 많고, 다른 창업·중소기업 세제 혜택이 있을 수 있습니다. 포기하기 전에 상담으로 확인하세요.'
-                : '감면 대상이어도 실제로 받으려면 과세표준 신고 때 세액감면신청서를 제출해야 하고(§6⑫), 청년요건·업종·고용 등 사후요건을 유지해야 합니다. 신청 실수나 요건 이탈로 감면을 놓치지 않도록, 신청·사후관리를 상담으로 챙기세요.'}
+                : '감면을 신청하려면 과세표준을 신고할 때 세액감면신청서를 함께 제출하세요. 감면기간 중 대표자나 사업장이 달라진 경우에는 해당 연도의 적용 요건을 다시 확인하세요.'}
             </p>
           </section>
 
@@ -766,6 +767,7 @@ function JTReportYouthStartup({ setRoute, onBack }) {
                 <div key={i} style={{ borderLeft: '3px solid #c9a25e', padding: '8px 12px', marginBottom: 8, background: '#faf7f0', borderRadius: 6 }}>
                   <div style={{ fontSize: 12.5, marginBottom: 3 }}>
                     <strong>{p.case_no}</strong> {p.court ? '· ' + p.court : ''} {p.date ? '· ' + p.date : ''}
+                    {p.case_no === '조심2012지0108' && ' · 당시 취득세 감면 사건'}
                     {p.conclusion ? <span style={{ marginLeft: 6, fontWeight: 700, color: p.conclusion === '부적격' ? '#c0392b' : p.conclusion === '적격' ? '#2a6d4f' : '#666' }}>[{p.conclusion}]</span> : null}
                   </div>
                   <div style={{ fontSize: 13, lineHeight: 1.55 }}>{p.summary}</div>
@@ -983,7 +985,8 @@ function JTReportYouthStartup({ setRoute, onBack }) {
               {isLast ? (phase === 'quick' ? '빠른 진단 보기 →' : '정밀 결과 보기 →') : '다음 →'}
             </button>
           </div>
-          {cur.optional && canNext() && <div style={{ textAlign: 'center', marginTop: 8 }}><button className="jt-btn jt-btn--ghost" style={{ fontSize: 13 }} onClick={goNext}>건너뛰기</button></div>}
+          {cur.optional && canNext() && !answers[cur.id] && !(cur.id === 'military' && (answers.enlistDate || answers.dischargeDate)) &&
+            <div style={{ textAlign: 'center', marginTop: 8 }}><button className="jt-btn jt-btn--ghost" style={{ fontSize: 13 }} onClick={goNext}>건너뛰기</button></div>}
         </div>
       </JTReportShell>
     </div>
