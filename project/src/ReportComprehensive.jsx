@@ -54,15 +54,15 @@ const COMP_QS = [
   },
   {id:'historicalHousingValues',tier:'quick',section:'물건별 공시가격',q:'본인 소유 지분에 해당하는 주택별 공시가격을 원 단위로 입력하세요.',sub:'쉼표로 구분합니다. 예: 800000000, 700000000. 앞에서 입력한 합계와 같아야 합니다.',freeform:true,showIf:a=>a.taxYear && Number(a.taxYear)<2026 && a.ownerType==='person' && ['two','three'].includes(a.housingCount)},
   /* 2채일 때만 묻는다. 「아니요」가 아니면 아래 secondValue 로 특례 대상 주택의 공시가격을 따로 받는다(합계 − 그 금액 = 주된 주택).
-     「모름」은 차단(①층) — 공제 12억/9억과 세액공제가 이 답에 따라 갈리므로 짐작으로 채우지 않는다. */
+     「모름」은 차단(①층) — 해당 연도의 공제액과 세액공제가 이 답에 따라 갈리므로 짐작으로 채우지 않는다. */
   {
     id: 'deemedOneHouse',
     section: '1세대 1주택 특례(의제)',
     q: '두 번째 주택 때문에 2주택이 됐지만 1세대 1주택자로 보는 경우인가요?',
-    sub: '일시적 2주택, 상속주택, 지방 저가주택, 다른 주택의 부속토지만 가진 경우에는 2채여도 1세대 1주택자로 보아 공제(12억)와 세액공제를 적용합니다(종부세법 §8④). 어느 경우인지에 따라 세액이 크게 갈리므로, 모르시면 「모름」을 골라 주세요 — 금액 대신 세무사 확인을 안내합니다.',
+    sub: '일시적 2주택, 상속주택, 지방 저가주택, 다른 주택의 부속토지만 가진 경우에는 2채여도 1세대 1주택자로 보아 해당 연도의 1세대 1주택 공제와 세액공제를 적용합니다(종부세법 §8④). 어느 경우인지에 따라 세액이 크게 갈리므로, 모르시면 「모름」을 골라 주세요 — 금액 대신 세무사 확인을 안내합니다.',
     showIf: (a) => a.ownerType !== 'corporate' && (a.housingCount === 'two'),
     opts: [
-      ['no', '아니요 — 일반 2주택', '공제 9억 · 세액공제 없음'],
+      ['no', '아니요 — 일반 2주택', '해당 연도 기본공제 · 세액공제 없음'],
       ['temp', '일시적 2주택', '이사하려고 새 집을 산 뒤 3년 안'],
       ['inherit', '상속받은 주택', '상속 5년 안, 지분 40% 이하, 지분 공시가격 6억(수도권 밖 3억) 이하 중 하나'],
       ['rural', '지방 저가주택', '공시가격 4억 이하이고 수도권·광역시 밖 등'],
@@ -124,7 +124,7 @@ const COMP_QS = [
     id: 'priorYearTotalTax',
     section: '세부담 상한 (직전 연도 세액)',
     q: '선택 연도의 직전 연도 총세액상당액은 얼마인가요? (재산세 본세+종부세, 원)',
-    sub: '세부담 상한(종부세법 §10, 직전 연도의 150%)을 계산하려면 필요합니다. 같은 재산에 대해 법정 방식으로 계산한 직전 연도 총세액상당액을 입력하세요. 단순히 이전 고지서를 더한 값과 다를 수 있습니다. 과거연도 계산에서 모르면 금액 없이 추가 입력을 안내합니다.',
+    sub: '세부담 상한(종부세법 §10, 주택 수와 과세연도별 상한율 적용)을 계산하려면 필요합니다. 같은 재산에 대해 법정 방식으로 계산한 직전 연도 총세액상당액을 입력하세요. 단순히 이전 고지서를 더한 값과 다를 수 있습니다. 과거연도 계산에서 모르면 금액 없이 추가 입력을 안내합니다.',
     numeric: true, money: true, optional: true,
     placeholder: '예: 3,000,000',
   },
@@ -185,7 +185,7 @@ function compFallbackGaps(answers, calc) {
             && !(share > 0 && share < 100),
       why: '부부 공동명의인데 본인 지분율이 없습니다 — 지분에 따라 세액이 크게 갈립니다(실측: 50%면 65만원, 30%면 159만원). 등기부등본의 「지분」란에서 확인해 입력해 주세요.' },
     { when: dmAsked && !dmKnown,
-      why: '1세대 1주택 의제 여부에 따라 공제 12억/9억과 세액공제가 갈립니다 — 일시적 2주택·상속주택·지방 저가주택·부속토지(종부세법 §8④)에 해당하는지는 세무사 확인이 필요해, 짐작으로 금액을 내지 않습니다.' },
+      why: '1세대 1주택 의제 여부에 따라 해당 연도의 공제액과 세액공제가 갈립니다 — 일시적 2주택·상속주택·지방 저가주택·부속토지(종부세법 §8④)에 해당하는지는 세무사 확인이 필요해, 짐작으로 금액을 내지 않습니다.' },
     { when: dmKnown && answers.ownership === 'joint',
       why: '2주택 특례(의제) 주택이 부부 공동명의인 경우는 이 계산기가 지원하지 않습니다 — 세무사 확인이 필요해, 짐작으로 금액을 내지 않습니다.' },
     { when: dmKnown && !(second > 0),
@@ -308,7 +308,7 @@ function compEngineVerdict(c) {
   if (lim && typeof lim === 'object' && !Array.isArray(lim) && lim['적용'] === true && !(typeof lim['상한액'] === 'number' && Number.isFinite(lim['상한액']) && lim['상한액'] >= 0)) return 'down';
   return 'ok';
 }
-function compCalcFromEngine(ej) {
+function compCalcFromEngine(ej, taxYear) {
   const c = ej && ej.calc;
   const verdict = compEngineVerdict(c);
   if (verdict === 'down') return { precise: false, engineState: 'down' };
@@ -333,7 +333,9 @@ function compCalcFromEngine(ej) {
     ageCreditRate: cr['연령'], holdingCreditRate: cr['보유'], combinedCreditRate: cr['합산'],
     payPeriod: typeof c['납부기간'] === 'string' ? c['납부기간'] : '',
     installmentOk: c['분납가능'] === true, installmentMax: num(c['분납가능액']),
-    steps: Array.isArray(c['단계별계산']) ? c['단계별계산'] : [],
+    steps: (Array.isArray(c['단계별계산']) ? c['단계별계산'] : []).map(step =>
+      Number(taxYear) === 2022 && step['항목'] === '(-) 주택 공제금액' && /^종부§8①[1-3]호$/.test(step['조문'])
+        ? { ...step, 조문: '종부§8①' } : step),
     engineWarnings: Array.isArray(c['경고사항']) ? c['경고사항'] : [],   // 엔진이 알리는 가정·경고(모름 처리·재산세 추정·세부담 상한 미적용 등) — 결과 화면에 그대로 보인다
     joint: j['적용'] === true ? j : null,   // 부부 공동명의 비교(선택경로·양 경로 세액)
   };
@@ -367,7 +369,7 @@ function compAnswerLines(answers, prefix, skipId) {
 function buildCompDetail(answers, calc, commentary) {
   const L = ['■ 고객 입력 정보'].concat(compAnswerLines(answers, '  · ', null));
   L.push('', '■ 계산 결과 (검증 엔진)');
-  L.push('  · 주택분 과세표준: ' + formatWon(calc.taxBase) + ' (공시합계 − 공제 × 공정비율 60%)');
+  L.push('  · 주택분 과세표준: ' + formatWon(calc.taxBase) + ' ((공시가격 합계 − 공제액) × 공정시장가액비율)');
   L.push('  · 주택분 산출세액: ' + formatWon(calc.grossTax));
   if (calc.propTaxCredit > 0) L.push('  · 재산세 공제(§9③ 이중과세 조정): −' + formatWon(calc.propTaxCredit));
   if (calc.taxCredit > 0) L.push('  · 세액공제(연령+보유): −' + formatWon(calc.taxCredit) + ' (합산 ' + (calc.combinedCreditRate || '') + ')');
@@ -381,8 +383,8 @@ function buildCompDetail(answers, calc, commentary) {
     const j = calc.joint;
     const selfPct = Math.round((j['본인지분'] || 0.5) * 100);
     L.push('', '■ 부부 공동명의 비교 (본인 ' + selfPct + '% · 배우자 ' + (100 - selfPct) + '%)');
-    L.push('  · ① 지분별 과세(각 9억 · §8①): ' + formatWon(j['지분별과세_8조1항']));
-    L.push('  · ② 공동명의 특례(12억+세액공제 · §10의2): ' + formatWon(j['공동명의특례_10조의2']));
+    L.push('  · ① 지분별 과세(각자 기본공제 · §8①): ' + formatWon(j['지분별과세_8조1항']));
+    L.push('  · ② 공동명의 특례(1주택 공제 및 세액공제 · §10의2): ' + formatWon(j['공동명의특례_10조의2']));
     L.push('  · 적용 결과(유리한 쪽): ' + (j['선택경로'] || '') + ' = ' + formatWon(calc.totalTax));
   }
   const ew = calc.engineWarnings || [];
@@ -571,7 +573,7 @@ function JTReportComprehensive({ setRoute, onBack }) {
         calc = { precise: false, engineState: 'refused', engineMessage: '' };
       } else {
         try {
-          calc = compCalcFromEngine(await callCompEngine(reqBody));
+          calc = compCalcFromEngine(await callCompEngine(reqBody), reqBody.tax_year);
         } catch (e) {
           console.warn('종부세 엔진 호출 실패', e);
           calc = compCalcFromEngineError(e);
@@ -601,7 +603,7 @@ function JTReportComprehensive({ setRoute, onBack }) {
           headline: '종합부동산세는 매년 6월 1일 기준, 납세자 본인 소유 지분의 주택 공시가격 합계에서 공제를 뺀 금액에 부과됩니다.',
           cautions: [
             { title: '과세기준일 6월 1일', detail: '6월 1일 현재 보유한 주택으로 그 해 종부세가 정해집니다. 직전 매도·직후 매수가 그 해 부담 면에서 유리합니다(종부세법 §3).' },
-            { title: '부부 공동명의', detail: '부부가 각자 공제(각 9억, 합 18억)를 받을 수 있어 1주택 공동명의가 단독명의(12억)보다 유리할 수 있습니다. 단 1세대1주택 세액공제(연령·보유)는 단독명의가 유리할 수 있어 비교가 필요합니다.' },
+            { title: '부부 공동명의', detail: '부부 공동명의 1주택은 배우자별 지분에 각각 공제를 적용한 세액과 공동명의 특례를 적용한 세액을 비교할 수 있습니다. 특례의 1세대 1주택 공제액과 연령·보유기간 세액공제는 해당 과세연도를 기준으로 봅니다.' },
             { title: '세부담 상한·합산배제', detail: '세부담 상한(§10)은 직전 연도 금액을 입력한 경우에만 반영됩니다. 합산배제 임대주택(§8②)과 토지분은 본 계산에 반영되지 않았습니다 — 해당되면 상담으로 확인하세요.' },
           ],
           saving_ideas: [
@@ -703,12 +705,12 @@ function JTReportComprehensive({ setRoute, onBack }) {
             <h3>세금 구성 (주택분)</h3>
             <table className="jt-report-calc">
               <tbody>
-                <tr><th>주택분 과세표준 (공시합계 − 공제 × 공정비율 60%)</th><td>{formatWon(calc.taxBase)}</td></tr>
+                <tr><th>주택분 과세표준 ((공시가격 합계 − 공제액) × 공정시장가액비율)</th><td>{formatWon(calc.taxBase)}</td></tr>
                 <tr><th>주택분 산출세액</th><td>{formatWon(calc.grossTax)}</td></tr>
                 {calc.propTaxCredit > 0 && <tr><th>(−) 재산세 공제 (이중과세 조정 · 종부세법 §9③)</th><td>−{formatWon(calc.propTaxCredit)}</td></tr>}
                 {calc.taxCredit > 0 && <tr><th>(−) 세액공제 (연령+보유, 합산 {calc.combinedCreditRate})</th><td>−{formatWon(calc.taxCredit)}</td></tr>}
                 {calc.creditExcluded > 0 && <tr><th>세액공제 제외분 (의제 주택분 몫의 세액 — 세액공제 대상에서 뺌 · §9⑦·⑨)</th><td>{formatWon(calc.creditExcluded)}</td></tr>}
-                {calc.limitApplied && <tr><th>세부담 상한 적용 (직전 연도 총세액상당액의 150% 한도 · 종부세법 §10) — 상한 전 {formatWon(calc.beforeLimit)} → 상한액</th><td>{formatWon(calc.limitAmount)}</td></tr>}
+                {calc.limitApplied && <tr><th>세부담 상한 적용 (직전 연도 총세액상당액에 해당 연도 상한율 적용 · 종부세법 §10) — 상한 전 {formatWon(calc.beforeLimit)} → 상한액</th><td>{formatWon(calc.limitAmount)}</td></tr>}
                 <tr><th>종합부동산세</th><td>{formatWon(calc.netTax)}</td></tr>
                 <tr><th>농어촌특별세 (종부세의 20%)</th><td>{formatWon(calc.ruralTax)}</td></tr>
                 <tr><th><strong>연간 총 납부세액</strong></th><td><strong>{formatWon(calc.totalTax)}</strong></td></tr>
@@ -718,7 +720,7 @@ function JTReportComprehensive({ setRoute, onBack }) {
             {calc.netTax === 0 && !calc.joint && (
               <div style={{ background: '#f0f7f3', padding: '10px 16px', marginTop: 10, borderRadius: 8, fontSize: 14 }}>
                 {calc.taxBase === 0
-                  ? <React.Fragment>공시가격 합계가 공제({hasCredit ? '1세대1주택 12억' : '9억'})보다 작거나 같아 <strong>종부세가 부과되지 않습니다</strong>(종부세법 §8).</React.Fragment>
+                  ? <React.Fragment>공시가격 합계가 해당 연도의 적용 공제액보다 작거나 같아 <strong>종부세가 부과되지 않습니다</strong>(종부세법 §8).</React.Fragment>
                   : <React.Fragment>공제·상한 적용 후 <strong>납부할 종합부동산세가 없습니다</strong>.</React.Fragment>}
               </div>
             )}
@@ -733,12 +735,12 @@ function JTReportComprehensive({ setRoute, onBack }) {
               <section className="jt-report-result__section" style={{ background: '#f0f7f3', borderLeft: '4px solid #2a6d4f', padding: '14px 18px', borderRadius: 8 }}>
                 <h3 style={{ marginTop: 0 }}>부부 공동명의 비교 (본인 {selfPct}% · 배우자 {100 - selfPct}%)</h3>
                 <p style={{ margin: '0 0 10px', fontSize: 14, lineHeight: 1.6 }}>
-                  부부 공동명의 1주택은 ① <strong>지분별 과세</strong>(각자 9억 공제 · 종부세법 §8①)와 ② <strong>공동명의 1주택자 특례</strong>(1세대1주택자로 보아 12억 공제 + 연령·보유 세액공제 · §10의2 신청) 중 <strong>유리한 쪽</strong>으로 계산했습니다.
+                  부부 공동명의 1주택은 ① <strong>지분별 과세</strong>(각자 해당 연도 기본공제 · 종부세법 §8①)와 ② <strong>공동명의 1주택자 특례</strong>(1세대1주택자로 보아 해당 연도 공제 + 연령·보유 세액공제 · §10의2 신청) 중 <strong>유리한 쪽</strong>으로 계산했습니다.
                 </p>
                 <table className="jt-report-calc">
                   <tbody>
-                    <tr style={rowSel(pickShare)}><th>① 지분별 과세 (각 9억 · §8①){pickShare ? ' ✓ 선택' : ''}</th><td>{formatWon(j['지분별과세_8조1항'])}</td></tr>
-                    <tr style={rowSel(!pickShare)}><th>② 공동명의 특례 (12억+세액공제 · §10의2){!pickShare ? ' ✓ 선택' : ''}</th><td>{formatWon(j['공동명의특례_10조의2'])}</td></tr>
+                    <tr style={rowSel(pickShare)}><th>① 지분별 과세 (각자 기본공제 · §8①){pickShare ? ' ✓ 선택' : ''}</th><td>{formatWon(j['지분별과세_8조1항'])}</td></tr>
+                    <tr style={rowSel(!pickShare)}><th>② 공동명의 특례 (1주택 공제 및 세액공제 · §10의2){!pickShare ? ' ✓ 선택' : ''}</th><td>{formatWon(j['공동명의특례_10조의2'])}</td></tr>
                     <tr><th><strong>적용 결과 (유리한 쪽, 농특세 포함)</strong></th><td><strong>{formatWon(calc.totalTax)}</strong></td></tr>
                   </tbody>
                 </table>

@@ -417,8 +417,8 @@ function JTReportCrypto({ setRoute, setSubRoute, onBack }) {
           <strong style={{ display: 'block', marginBottom: 6 }}>한 줄 결론</strong>
           <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.7 }}>
             {r.belowMinimum
-              ? <>그 해 가상자산 소득금액이 <strong>{crEok(r.income)}</strong>으로 과세최저한(연 250만원) 이하라 <strong>세금이 없습니다</strong>(소득세법 §84 3호). 다만 같은 해에 다른 코인을 더 팔아 합산 소득이 250만원을 넘으면 과세됩니다.</>
-              : <>2027년 이후 매도 시 <strong>{crWon(r.total)}</strong>을 내게 됩니다 — 소득금액 {crEok(r.income)}에서 250만원을 뺀 {crEok(r.taxBase)}에 20%(지방소득세 포함 22%)를 적용한 금액입니다.</>}
+              ? <>그 해 가상자산 소득금액이 <strong>{crWon(r.income)}</strong>으로 과세최저한(연 250만원) 이하라 <strong>세금이 없습니다</strong>(소득세법 §84 3호). 다만 같은 해에 다른 코인을 더 팔아 합산 소득이 250만원을 넘으면 과세됩니다.</>
+              : <>2027년 이후 매도 시 <strong>{crWon(r.total)}</strong>을 내게 됩니다 — 소득금액 {crWon(r.income)}에서 250만원을 뺀 {crWon(r.taxBase)}에 20%(지방소득세 포함 22%)를 적용한 금액입니다.</>}
             {r.deemedApplies && <> 2026년 말까지 오른 <strong>{crEok(r.shielded)}</strong>은 의제취득가액 덕분에 <strong>과세 대상에서 빠집니다</strong>(소득세법 §37⑤).</>}
             {/* ⚠️ 결과 객체엔 heldBefore 가 없다(행 단위로 갈림) — lines 로 판정한다.
                    종전엔 !r.heldBefore 가 항상 참이라 「2027년 이후 취득」 문구가

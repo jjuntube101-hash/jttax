@@ -93,7 +93,7 @@ window.JT_REFORM_2026 = {
     highValueThreshold: 1200000000,
 
     /* 단기보유 세율 (소득세법 §104①2호·3호) — 개편 대상 아님, 현행.
-       주택·조합원입주권 기준. 둘 이상 해당 시 큰 세액(§104⑤). */
+       주택·조합원입주권 기준. 둘 이상 해당 시 큰 세액(§104① 후단). */
     shortTermRates: { under1y: 0.70, under2y: 0.60 },
 
     /* 장기보유특별공제 → 「장기거주소득공제」 개편 (개조식 p19)
@@ -346,8 +346,9 @@ function rfCalcCGT(input, year) {
   const bd = C.basicDeductLongRes;
   const useBigBasic = isOne && year >= bd.from && res >= bd.minResYears && price <= bd.maxTransferPrice;
   const basic = useBigBasic ? bd.amount : C.basicDeduct;
+  const basicApplied = Math.min(basic, incomeAmt);
   steps.push({
-    k: '양도소득 기본공제', v: -Math.min(basic, incomeAmt),
+    k: '양도소득 기본공제', v: -basicApplied,
     note: useBigBasic ? `10년 이상 거주·양도가액 ${rfEok(bd.maxTransferPrice)} 이하 1주택 → 연 ${rfWon(bd.amount)}` : '연 250만원',
   });
   const base = Math.max(0, Math.floor(incomeAmt - basic));
@@ -356,7 +357,7 @@ function rfCalcCGT(input, year) {
      ⚠️ 종전엔 단기보유 세율이 아예 없어, 보유 1년 미만도 기본세율(6~45%)로 계산했다.
         1.5년을 넣으면(위 P0-a 수정 전) 15년으로 읽혀 비과세까지 나왔다 (260805 Codex P0).
      소득세법 §104①2호·3호: 주택·조합원입주권은 1년 미만 70%, 1년 이상 2년 미만 60%.
-     같은 조 ⑤: 둘 이상 해당하면 «큰 세액». 중과와 단기 중 큰 쪽을 취한다. */
+     같은 조 제1항 후단: 둘 이상 해당하면 «큰 세액». 중과와 단기 중 큰 쪽을 취한다. */
   const br = rfProgressiveTax(base, R.incomeBrackets);
   let sur = 0, surNote = '';
   if (!isOne && adjusted) {
@@ -378,7 +379,7 @@ function rfCalcCGT(input, year) {
   steps.push({
     k: '산출세액', v: tax,
     note: usedShort
-      ? `보유 ${hold}년 — 단기보유 세율 ${(shortRate * 100).toFixed(0)}% 적용 (소득세법 §104①, 비교과세 §104⑤). 과세표준 ${rfWon(base)} × ${(shortRate * 100).toFixed(0)}%`
+      ? `보유 ${hold}년 — 단기보유 세율 ${(shortRate * 100).toFixed(0)}% 적용 (소득세법 §104①, 비교과세 §104① 후단). 과세표준 ${rfWon(base)} × ${(shortRate * 100).toFixed(0)}%`
       : `과세표준 ${rfWon(base)} × ${((br.rate + sur) * 100).toFixed(0)}% − 누진공제 ${rfWon(br.deduct)}${surNote ? ' · ' + surNote : ''}`
         + (shortRate ? ` (단기보유 ${(shortRate * 100).toFixed(0)}%보다 큼)` : ''),
   });
@@ -421,7 +422,7 @@ function rfCalcCGT(input, year) {
 
   return {
     year, total, tax: taxFinal, local, base, ltdRate, ltdAmount, holdYears: hold, resYears: res, age,
-    surcharge: sur, relief, basicDeduct: basic, taxableGain, gain, steps,
+    surcharge: sur, relief, basicDeduct: basic, basicApplied, taxableGain, gain, steps,
     effRate: gain > 0 ? total / gain : 0,
   };
 }
@@ -1330,14 +1331,15 @@ function JTReportReformCGT({ setRoute, setSubRoute, onBack }) {
               : <>세부담이 가장 낮은 시점은 <strong>{best.label}</strong>({rfEok(best.total)})이고, 가장 높은 시점은 <strong>{worst.label}</strong>({rfEok(worst.total)})입니다.
                   두 시점의 차이는 <strong>{rfEok(worst.total - best.total)}</strong>입니다.</>}
             {(() => {
-              const rY = rfNum(answers.resYears), hY = rfNum(answers.holdYears);
+              if (result.filter(r => r.year >= 2028).every(r => r.total === 0)) return '';
+              const rY = rfNum(answers.resYears);
               const isOne = (answers.houses || 'one') === 'one';
               const capY = isOne ? 10 : 15;
               if (answers.houses !== 'one' && answers.adjusted === 'yes')
-                return ' 다주택자가 조정대상지역 주택을 팔면 장기보유특별공제가 아예 배제되므로, 이 경우 세금을 가르는 것은 오직 중과세율입니다 — 중과가 가장 낮은 2027년이 유리합니다.';
+                return ' 다주택자가 조정대상지역 주택을 팔면 장기보유특별공제가 아예 배제되므로, 연도별 중과세율과 보유기간을 함께 확인하세요.';
               if (rY >= capY)
                 return ` 거주 ${rY}년으로 공제가 이미 상한(${isOne ? '80' : '30'}%)에 도달해 있어, 개편안이 시행돼도 공제율은 줄지 않습니다. 남는 변수는 중과세율과 기본공제입니다.`;
-              return ` 거주기간을 ${rY}년으로 입력하셨는데, 개편안은 «보유»가 아니라 «거주»에 공제를 몰아줍니다 — 지금 조건이라면 ${capY}년까지 거주를 채울수록 2028년 이후 세금이 크게 줄어듭니다.`;
+              return ` 거주기간을 ${rY}년으로 입력하셨는데, 개편안은 «보유»가 아니라 «거주»에 공제를 몰아줍니다 — 입력한 거주기간과 연도별 공제 적용액을 아래 표에서 확인하세요.`;
             })()}
           </p>
         </div>
@@ -1358,7 +1360,7 @@ function JTReportReformCGT({ setRoute, setSubRoute, onBack }) {
                   ['거주기간 (그 해 기준)', (r) => r.resYears + '년'],
                   ['장기보유특별공제율', (r) => (r.ltdRate * 100).toFixed(0) + '%'],
                   ['장기보유특별공제액', (r) => rfEok(r.ltdAmount)],
-                  ['양도소득 기본공제', (r) => rfWon(r.basicDeduct)],
+                  ['양도소득 기본공제 적용액', (r) => rfWon(r.basicApplied)],
                   ['다주택 중과 가산', (r) => (r.surcharge ? '+' + (r.surcharge * 100).toFixed(0) + '%p' : '—')],
                   ['고령 1주택 감면', (r) => (r.relief ? '−' + rfEok(r.relief) : '—')],
                   ['과세표준', (r) => rfEok(r.base)],

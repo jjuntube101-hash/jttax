@@ -352,6 +352,12 @@ for (const [c, st, msg] of [
   eq([r.precise, r.engineState, 'totalTax' in r], [false, 'refused', false], '상태 없는 200 응답 → refused, 금액 없음');
   ok(r.engineMessage.includes('엔진 응답 형식이 맞지 않습니다(상태 없음)'), '… 형식 오류 문구');
 }
+{
+  const step = { 항목: '(-) 주택 공제금액', 금액: 1100000000, 조문: '종부§8①1호' };
+  const ej = { calc: { ...OKCALC, 단계별계산: [step] } };
+  eq(F.compCalcFromEngine(ej, 2022).steps[0]['조문'], '종부§8①', '2022년 공제 근거');
+  eq(F.compCalcFromEngine(ej, 2023).steps[0]['조문'], '종부§8①1호', '2023년 공제 근거');
+}
 for (const ej of [{ calc: { ...OKCALC, 상태: 'error', 오류: '내부' } }, { calc: null }, {}, null, undefined, { calc: { ...OKCALC, 세액: NaN } }, { calc: [] }]) {
   const r = plain(F.compCalcFromEngine(ej));
   eq([r.precise, r.engineState, 'totalTax' in r, 'engineMessage' in r], [false, 'down', false, false], '깨진 응답·내부 오류 → down, 금액 필드 없음: ' + JSON.stringify(ej));
@@ -436,7 +442,7 @@ console.log('════ 문항 구조 ════');
   /* 선택 문항 */
   for (const q of [pyt, ptp]) eq([q.numeric, q.money, q.optional, q.showIf], [true, true, true, undefined], q.id + ': 금액·선택·항상 묻는다');
   ok(pyt.q.includes('재산세 본세') && pyt.q.includes('종부세') && pyt.q.includes('직전 연도 총세액상당액'), '직전 연도 총세액상당액 문항');
-  ok(pyt.sub.includes('§10') && pyt.sub.includes('150%') && pyt.sub.includes('법정 방식') && pyt.sub.includes('추가 입력'), '과거연도 상한 자료 미확정은 추가 입력 안내');
+  ok(pyt.sub.includes('§10') && pyt.sub.includes('주택 수와 과세연도별 상한율') && pyt.sub.includes('법정 방식') && pyt.sub.includes('추가 입력'), '과거연도 상한 자료 미확정은 추가 입력 안내');
   ok(ptp.q.includes('7·9월') && ptp.q.includes('재산세 본세') && ptp.sub.includes('도시지역분·지방교육세') && ptp.sub.includes('§9③'), '올해 재산세 문항 문구');
   eq(ids.indexOf('priorYearTotalTax') + 1, ids.indexOf('propertyTaxPaid'), '직전 연도 세액 → 올해 재산세 순서');
   eq(plain(ids.slice(-3)), ['priorYearTotalTax', 'propertyTaxPaid', 'context'], '선택 문항은 자유 입력 앞');

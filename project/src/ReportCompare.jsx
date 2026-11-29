@@ -53,7 +53,7 @@ const CMP_QS = [
   },
   {
     id: 'standardValue', section: '대상 부동산',
-    q: '그 부동산의 공시가격(시가표준액)을 아시면 넣어 주세요. (선택, 원)',
+    q: '그 부동산 전체의 공시가격(시가표준액)을 아시면 넣어 주세요. (선택, 원)',
     sub: '상속 취득세는 시세가 아니라 공시가격을 기준으로 계산하고, 조정대상지역 주택의 증여 취득세 중과도 공시가격으로 판정합니다. 모르면 비워 두세요 — 시세로 계산하고, 결과 화면에서 그 전제를 알려 드립니다(이 경우 상속 쪽 세금이 실제보다 크게 나올 수 있습니다).',
     numeric: true, money: true, optional: true, placeholder: '예: 900,000,000 (모르면 비움)',
   },
@@ -272,7 +272,7 @@ function cmpEngineVerdict(c) {
       && scv[m]['총세부담'] === scv[m]['증여세'] + scv[m]['양도세'] + scv[m]['상속세'] + scv[m]['취득세']);
   return allValid ? 'ok' : 'down';
 }
-function cmpCalcFromEngine(ej) {
+function cmpCalcFromEngine(ej, request = {}) {
   const c = ej && ej.calc;
   const verdict = cmpEngineVerdict(c);
   if (verdict === 'down') return { precise: false, engineErr: true, engineState: 'down' };
@@ -281,11 +281,21 @@ function cmpCalcFromEngine(ej) {
     const msg = [c['오류'], c.error].find(x => typeof x === 'string' && x.trim());
     return { precise: false, blocked: true, engineState: verdict, engineMessage: msg ? msg.trim() : '' };
   }
+  const warnings = (Array.isArray(c['경고사항']) ? c['경고사항'] : []).map(w => {
+    if (typeof w !== 'string') return w;
+    if (request.standard_value > 0 && w.includes('전체 주택의 시가표준액이 입력되지 않아')) {
+      return request.standard_value > 200000000
+        ? '[매매] 입력한 전체 주택 시가표준액은 2억원을 초과해 저가주택에 대한 취득세 중과 제외 기준을 넘습니다.'
+        : '[매매] 입력한 전체 주택 시가표준액으로는 소재지와 정비구역 등 저가주택 중과 제외 요건을 모두 판정할 수 없습니다. 표시한 취득세는 중과세율을 적용한 금액이며, 제외 요건을 충족하면 매매 세액이 줄어듭니다.';
+    }
+    return w.replace('배우자공제를 그 금액으로 계산했으며', '배우자공제는 법정상속분과 최소공제 요건을 반영했으며')
+      .replace('사전증여·채무·장례비는 반영하지 않았다.', '사전증여·채무는 개별 입력하지 않았고 장례비는 기본 500만원을 반영했다.');
+  });
   // ★ c['최적방법']·c['절세액'] 은 의도적으로 사용하지 않음(판단 라벨 억제)
   return {
     precise: true, engineVer: ej.version && ej.version.engine,
     scenarios: c['시나리오별'],   // {증여, 매매, 상속}
-    engineWarnings: Array.isArray(c['경고사항']) ? c['경고사항'] : [],
+    engineWarnings: warnings,
   };
 }
 /* 호출 자체가 던진 예외 — HTTP 4xx(callCompareEng 이 status 를 달아 던진다)는 엔진의 «거부», 그 밖은 «연결 실패».
@@ -392,7 +402,7 @@ function JTReportCompare({ setRoute, onBack }) {
       /* ★ 금액은 엔진이 `상태: ok` 로 준 값뿐이다 — 자체 계산식으로 메우지 않는다(cmpEngineVerdict 주석). */
       let calc;
       try {
-        calc = cmpCalcFromEngine(await callCompareEng(body));
+        calc = cmpCalcFromEngine(await callCompareEng(body), body);
       } catch (e) {
         console.warn('처분비교 엔진 호출 실패', e);
         calc = cmpCalcFromEngineError(e);

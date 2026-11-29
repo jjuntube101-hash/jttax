@@ -557,6 +557,8 @@ function acqCalcFromEngine(ej, request) {
     heavyApplied: c['중과여부'], heavyReason: c['중과사유'], housingNum: c['주택수'],
     reductionType: c['감면유형'], reductionAmt: c['감면금액'] || 0, deadline: c['신고기한'],
     steps: (c['단계별계산'] || []).filter(step => {
+      if (request?.acquisition_type === '유상취득' && request.is_housing && c['주택수'] === 1 &&
+          c['중과여부'] === false && /^\d+\.\s*1세대1주택 특례$/.test(step['항목']) && step['비고'] === '1주택') return false;
       if (request?.is_housing !== false) return true;
       const label = String(step['항목'] || '').replace(/^\d+\.\s*/, '');
       return !['주택 가액구간', '주택수 판정', '1세대1주택 특례'].includes(label);

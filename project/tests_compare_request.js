@@ -180,6 +180,13 @@ for (const bad of [null, undefined, [], 'x', 3]) eq(F.cmpEngineVerdict(bad), 'do
   eq(r.scenarios, GOOD['시나리오별'], 'ok → 엔진 시나리오 값을 그대로 옮긴다');
   ok(!('blocked' in r) && !('engineErr' in r), 'ok 에는 차단·연결 실패 표지가 없다');
 }
+{
+  const warning = '[매매] 전체 주택의 시가표준액이 입력되지 않아 이 제외를 판정하지 않고 중과세율을 적용했습니다.';
+  const ej = { calc: { ...GOOD, 경고사항: [warning] } };
+  eq(F.cmpCalcFromEngine(ej).engineWarnings[0], warning, '미입력 경고 유지');
+  ok(F.cmpCalcFromEngine(ej, {standard_value: 200000000}).engineWarnings[0].includes('정비구역'), '2억원은 소재지·제외 요건 확인');
+  ok(F.cmpCalcFromEngine(ej, {standard_value: 200000001}).engineWarnings[0].includes('기준을 넘습니다'), '2억원 초과');
+}
 for (const [st, msg] of [['needs_input', '취득 당시 조정대상지역 여부와 거주 여부 확인 필요'], ['unsupported', '이 조합은 지원하지 않습니다']]) {
   const r = plain(F.cmpCalcFromEngine({ calc: { ...GOOD, 상태: st, 오류: '  ' + msg + ' ' } }));
   eq([r.precise, r.blocked, r.engineState, r.engineMessage], [false, true, st, msg], st + ' → 차단 + 엔진 안내 문구(공백 정리)');
@@ -212,7 +219,7 @@ console.log('════ cmpCalcFromEngineError ════');
 // ───────────────────────── 화면 배선 ─────────────────────────
 console.log('════ 화면 배선 ════');
 assert.match(code, /if \(built\.blocked\) \{ setReport\(\{ calc: \{ precise: false, blocked: true, blockReasons: built\.blockReasons/); checks++;
-assert.match(code, /calc = cmpCalcFromEngine\(await callCompareEng\(body\)\);/); checks++;
+assert.match(code, /calc = cmpCalcFromEngine\(await callCompareEng\(body\), body\);/); checks++;
 assert.match(code, /calc = cmpCalcFromEngineError\(e\);/); checks++;
 assert.match(code, /const setAns = \(id, v\) => setAnswers\(a => cmpApplyAnswer\(a, id, v\)\);/); checks++;
 assert.match(code, /calc\.blocked \?/); checks++;

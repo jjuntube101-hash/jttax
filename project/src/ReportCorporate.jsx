@@ -133,7 +133,7 @@ function buildCorpDetail(answers, calc, commentary) {
   if (calc.precise) {
     L.push('', '■ 비교 결과 (검증 엔진)');
     L.push('  · [개인사업자] 종합소득세 총부담: ' + formatWon(calc.indivTotal));
-    L.push('  · [법인] 법인세: ' + formatWon(calc.corpTax) + ' + 대표급여 근로소득세: ' + formatWon(calc.salaryTax) + ' = ' + formatWon(calc.corpTotal));
+    L.push('  · [법인] 법인세·법인지방소득세 합계: ' + formatWon(calc.corpTax) + ' + 대표급여 근로소득세: ' + formatWon(calc.salaryTax) + ' = ' + formatWon(calc.corpTotal));
     L.push('  · 차이: ' + formatWon(Math.abs(calc.indivTotal - calc.corpTotal)) + ' (' + (calc.corpTotal < calc.indivTotal ? '법인 유리' : '개인 유리') + ')');
     L.push('  · 법인 잔여이익(사내유보): ' + formatWon(calc.retained) + (answers.dividend === 'dividend' ? ' → 배당 시 배당소득세 별도' : ' (유보 시 추가세 없음)'));
   }
@@ -353,7 +353,7 @@ function JTReportCorporate({ setRoute, onBack }) {
           headline: '법인 전환은 「세율 차이」만이 아니라 잔여이익 활용·4대보험·전환비용까지 함께 봐야 합니다.',
           cautions: [
             { title: '잔여이익 배당', detail: '법인세를 낸 뒤 남는 이익을 대표가 가져가려면 배당이 필요하고 배당소득세(15.4%~)가 추가됩니다. 회사에 재투자(유보)하면 법인이 크게 유리합니다.' },
-            { title: '4대보험·성실신고', detail: '대표 급여에는 4대보험이 붙고, 일정 매출 이상 법인은 성실신고확인 대상이 됩니다. 본 계산에는 미반영입니다.' },
+            { title: '4대보험·성실신고', detail: '대표 급여에는 4대보험이 붙고, 부동산임대업 등 법정 요건을 충족하는 법인이나 성실신고확인대상 개인사업자가 법인으로 전환한 경우 등은 성실신고확인 대상이 될 수 있습니다. 본 계산에는 미반영입니다.' },
             { title: '전환 비용', detail: '개인 사업용 부동산을 법인에 넘기면 양도세·취득세가 발생할 수 있습니다(현물출자·포괄양수도 특례 검토 필요).' },
           ],
           saving_ideas: [
@@ -421,16 +421,16 @@ function JTReportCorporate({ setRoute, onBack }) {
               <div className="jt-report-result__grade jt-grade-mid">
                 <div className="jt-report-result__grade-label">{favorable ? '법인 전환 시 「세금만」 연간 절감(추정)' : '「세금만」 비교 — 개인 유지가 유리(추정)'}</div>
                 <div className="jt-report-result__grade-val">{formatWon(Math.abs(calc.indivTotal - calc.corpTotal))}</div>
-                <div style={{ marginTop: 8, fontSize: 13, lineHeight: 1.55, opacity: 0.85 }}>※ 종합소득세·법인세·근로소득세만 비교한 숫자입니다. <strong>4대보험·전환비용·유보 제약은 빠져 있어</strong>, 법인 전환의 실제 유·불리는 이 비용들까지 따져야 합니다(아래 참조).</div>
+                <div style={{ marginTop: 8, fontSize: 13, lineHeight: 1.55, opacity: 0.85 }}>※ 종합소득세·법인세·근로소득세와 각각의 지방소득세를 합한 금액입니다. <strong>4대보험·전환비용·유보 제약은 빠져 있어</strong>, 법인 전환의 실제 유·불리는 이 비용들까지 따져야 합니다(아래 참조).</div>
               </div>
 
               <section className="jt-report-result__section">
                 <h3>개인 vs 법인 비교</h3>
                 <table className="jt-report-calc">
                   <tbody>
-                    <tr><th>[개인] 종합소득세 총부담 {calc.indivRate ? `(${calc.indivRate})` : ''}</th><td>{formatWon(calc.indivTotal)}</td></tr>
-                    <tr><th>[법인] 법인세 {calc.corpRate ? `(${calc.corpRate})` : ''}</th><td>{formatWon(calc.corpTax)}</td></tr>
-                    <tr><th>[법인] 대표 급여 근로소득세</th><td>{formatWon(calc.salaryTax)}</td></tr>
+                    <tr><th>[개인] 종합소득세·지방소득세 총부담 {calc.indivRate ? `(${calc.indivRate})` : ''}</th><td>{formatWon(calc.indivTotal)}</td></tr>
+                    <tr><th>[법인] 법인세·법인지방소득세 합계 {calc.corpRate ? `(법인세 한계세율 ${calc.corpRate})` : ''}</th><td>{formatWon(calc.corpTax)}</td></tr>
+                    <tr><th>[법인] 대표 급여 소득세·지방소득세</th><td>{formatWon(calc.salaryTax)}</td></tr>
                     <tr><th><strong>[법인] 합계 (법인세 + 대표급여세)</strong></th><td><strong>{formatWon(calc.corpTotal)}</strong></td></tr>
                     <tr style={{ background: favorable ? '#f0f7f3' : '#fff7ea' }}><th><strong>{favorable ? '법인 전환 시 절감액' : '개인 유지 시 절감액'}</strong></th><td><strong>{formatWon(Math.abs(calc.indivTotal - calc.corpTotal))}</strong></td></tr>
                   </tbody>
@@ -442,7 +442,7 @@ function JTReportCorporate({ setRoute, onBack }) {
                 <ul style={{ margin: 0, paddingLeft: 18, lineHeight: 1.7, fontSize: 14 }}>
                   <li><strong>4대보험</strong>: 법인 대표가 되면 건강보험·국민연금이 급여 기준으로 새로 부과돼, 개인 지역가입 때보다 <strong>연 수백만원 이상 늘 수 있습니다</strong>(대표 연봉이 클수록 커짐). 이익 1~2억 구간에선 위 세금 절감액의 상당 부분을 깎을 수 있습니다.</li>
                   <li><strong>법인 돈은 「내 돈」이 아닙니다</strong>: 회사에 쌓인 돈을 대표가 사적으로 쓰면 「가지급금」으로 보아 이자를 물리고 상여로 과세됩니다. 결국 급여·배당으로 꺼낼 때 세금이 다시 붙습니다.</li>
-                  <li><strong>전환·유지 비용</strong>: 사업용 부동산을 법인에 넘기면 양도세·취득세, 법인 전환 후 일정 기간 성실신고확인(세무대리 비용), 법인을 접을 때 잔여재산 과세가 더 듭니다.</li>
+                  <li><strong>전환·유지 비용</strong>: 사업용 부동산을 법인에 넘기면 양도세·취득세, 성실신고확인 대상인 경우 확인 비용, 법인을 접을 때 잔여재산 과세가 더 듭니다.</li>
                   <li>대표 연봉을 바꾸면 이 비교도 달라집니다. 위 숫자는 입력하신 연봉 <strong>한 경우</strong>일 뿐, 최적 연봉·전환 여부는 상담에서 종합 판단합니다.</li>
                 </ul>
               </section>
