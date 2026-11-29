@@ -50,7 +50,7 @@ const YS_QS = [
     id: 'entityType', tier: 'quick', section: '사업 형태',
     q: '개인사업자인가요, 법인인가요?',
     sub: '개인은 소득세, 법인은 법인세를 감면받습니다. 법인은 대표자가 지배주주이면서 최대주주(최대출자자)여야 「청년창업」으로 인정됩니다(시행령 §5①2호) — 정밀 단계에서 확인합니다.',
-    opts: [['개인', '개인사업자', '소득세 감면'], ['법인', '법인', '법인세 감면']],
+    opts: [['개인', '개인사업자 · 단독사업', '소득세 감면'], ['공동사업', '개인 공동사업', '동업자와 함께 운영'], ['법인', '법인 · 단독대표', '법인세 감면'], ['공동대표', '법인 공동·각자대표', '대표자가 둘 이상']],
   },
   {
     id: 'foundingDate', tier: 'quick', section: '창업 시기', dateInput: true,
@@ -110,7 +110,7 @@ const YS_QS = [
     // 직원 피드백 #1·#2: 병역을 1차(quick)로 이동(청년판정에 직접 영향) + 입대일·전역일로 개월 자동계산
     id: 'military', tier: 'quick', section: '병역', custom: 'military', optional: true, optionalP: true,
     q: '병역을 이행하셨나요? (선택)',
-    sub: '군 복무 등 병역 이행기간(최대 6년)은 창업 당시 나이에서 빼고 청년 여부를 판정합니다(시행령 §5①1호). 입대일·전역일을 넣으면 개월 단위로 정확히 계산합니다. 예를 들어 만 36세에 창업했어도 병역 2년을 마쳤다면 34세로 보아 청년으로 인정됩니다. 병역 미해당이면 건너뛰세요. 산업기능요원 등은 제외될 수 있으니(조심2021중6680) 상담에서 확인하세요.',
+    sub: '인정되는 병역 이행기간은 창업 당시 나이에서 최대 6년까지 뺍니다. 병역을 반영하려면 입대일과 전역일을 입력하세요. 복무 중 창업했거나 며칠 차이로 청년 여부가 달라질 수 있으면 병적증명서로 확인합니다.',
   },
   {
     id: 'existingBusinessAdd', tier: 'detail', section: '기존 사업자 여부',
@@ -174,6 +174,21 @@ const YS_STATUS_META = {
 
 function ysHistorical(a) { return !!a.foundingDate && a.foundingDate < '2025-01-01'; }
 
+function ysApplyAnswer(a, id, value) {
+  if (a[id] === value) return a;
+  const updated = {...a, [id]: value};
+  if (['foundingDate', 'entityType', 'mode'].includes(id)) {
+    for (const q of YS_QS) if (q.tier !== 'quick') delete updated[q.id];
+  } else if (id === 'historyTaxYear') {
+    for (const key of ['annualRevenue', 'expectedTax', 'employeeCount', 'historyGrowth']) delete updated[key];
+  } else if (id === 'foundingRegion') {
+    delete updated.historyArea;
+  } else if (id === 'industryCode') {
+    delete updated.historyGrowth;
+  }
+  return updated;
+}
+
 function ysValidDate(s) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(s || '')) return false;
   const p = s.split('-').map(Number);
@@ -188,6 +203,17 @@ function ysMonthsBetween(a, b) {
   let m = (by - ay) * 12 + (bm - am);
   if (bd < ad) m -= 1;
   return Math.max(0, m);
+}
+
+function ysMilitaryReview({foundingDate, birthDate, enlistDate, dischargeDate}) {
+  if (!foundingDate || !enlistDate || !dischargeDate) return false;
+  if (dischargeDate > foundingDate) return true;
+  const months = ysMonthsBetween(enlistDate, dischargeDate);
+  if (months >= 72 || !birthDate) return false;
+  // 일 단위 복무기간이 연령 경계의 결론을 바꿀 수 있는 경우 월 단위 엔진에 넘기지 않는다.
+  const ageMonths = ysMonthsBetween(birthDate, foundingDate) - months;
+  const upperMonths = (foundingDate < '2018-05-29' ? 30 : 35) * 12;
+  return [15 * 12, upperMonths].some(boundary => Math.abs(ageMonths - boundary) <= 1);
 }
 
 async function callYouthEngine(body) {
@@ -213,7 +239,11 @@ async function callYouthEngine(body) {
   throw lastErr;
 }
 
-function mapAnswersToYouth(a, industryMatch, region) {
+function mapAnswersToYouth(answers, industryMatch, region, phase = 'detail') {
+  const a = {...answers};
+  if (phase === 'quick') {
+    for (const q of YS_QS) if (q.tier !== 'quick') delete a[q.id];
+  }
   const body = {
     entity_type: a.entityType || '개인',
     business_type_founding: a.businessType || '신규창업',
@@ -256,7 +286,7 @@ function mapAnswersToYouth(a, industryMatch, region) {
     if (a.historyTaxYear) body.tax_year = Number(a.historyTaxYear);
     if (a.historyFirst === '0') body.no_income_first_five_years = true;
     else if (a.historyFirst) body.first_income_year = Number(a.historyFirst);
-    if (a.entityType === '법인') body.calendar_tax_period = a.historyCalendar === 'yes';
+    if (a.entityType === '법인' && a.historyCalendar) body.calendar_tax_period = a.historyCalendar === 'yes';
     if (['yes','no'].includes(a.historyArea)) body.historical_overcrowding = a.historyArea === 'yes';
     if (a.foundingDate >= '2018-01-01' && ['yes','no'].includes(a.historyGrowth)) body.historical_growth_business = a.historyGrowth === 'yes';
   }
@@ -388,7 +418,13 @@ function JTReportYouthStartup({ setRoute, onBack }) {
     if (labels[cur.id]) cur = {...cur, q:labels[cur.id][0], sub:labels[cur.id][1]};
   }
   const isLast = safeStep === total - 1;
-  const setAns = (id, v) => setAnswers(a => ({ ...a, [id]: v }));
+  const setAns = (id, v) => {
+    if (['foundingDate', 'entityType', 'mode'].includes(id) && answers[id] !== v) {
+      priorLookup.cancel();
+      setPriorKw(''); setPriorMatch(null); setPriorCands(null);
+    }
+    setAnswers(a => ysApplyAnswer(a, id, v));
+  };
 
   const prospective = answers.mode === 'prospective';
 
@@ -405,14 +441,17 @@ function JTReportYouthStartup({ setRoute, onBack }) {
     if (cur.custom === 'military') {
       const { enlistDate, dischargeDate } = answers;
       return (!enlistDate && !dischargeDate) ||
-        (ysValidDate(enlistDate) && ysValidDate(dischargeDate) && enlistDate <= dischargeDate);
+        (ysValidDate(enlistDate) && ysValidDate(dischargeDate) && enlistDate <= dischargeDate &&
+          (!answers.birthDate || enlistDate >= answers.birthDate) &&
+          (!answers.foundingDate || enlistDate <= answers.foundingDate));
     }
     if (cur.id === 'employeeCount' && answers.employeeCount) return /^\d+$/.test(answers.employeeCount) && Number.isSafeInteger(Number(answers.employeeCount));
     if (cur.id === 'ownershipPct' && answers.ownershipPct) return /^(?:\d+(?:\.\d*)?|\.\d+)$/.test(answers.ownershipPct) && Number(answers.ownershipPct) <= 100;
     if (cur.freeform || cur.optional) return true;
     if (prospective && cur.optionalP && !answers[cur.id]) return true;
     if (cur.numeric) { const v = Number(answers[cur.id]); return !isNaN(v) && v > 0; }
-    if (cur.dateInput) return ysValidDate(answers[cur.id]);
+    if (cur.dateInput) return ysValidDate(answers[cur.id]) &&
+      (cur.id !== 'birthDate' || !answers.foundingDate || answers.birthDate <= answers.foundingDate);
     return !!answers[cur.id];
   };
 
@@ -458,6 +497,7 @@ function JTReportYouthStartup({ setRoute, onBack }) {
 
   const changeRegion = value => {
     rLookup.cancel();
+    setAns('foundingRegion', value);
     setRaddr(value);
     setRegionInfo(null);
     setRinfo(null);
@@ -486,7 +526,7 @@ function JTReportYouthStartup({ setRoute, onBack }) {
   const runAnalysis = async () => {
     setLoading(true); setErr(null);
     try {
-      const body = mapAnswersToYouth(answers, industryMatch, regionInfo);
+      const body = mapAnswersToYouth(answers, industryMatch, regionInfo, phase);
       const ej = await callYouthEngine(body);
       const calc = ej && ej.calc;
       if (calc && calc.status === 'unsupported') {
@@ -514,7 +554,22 @@ function JTReportYouthStartup({ setRoute, onBack }) {
   };
 
   const goDetail = () => { setReport(null); setPhase('detail'); setStep(0); };
-  const goNext = () => { if (!canNext()) return; if (isLast) runAnalysis(); else setStep(s => s + 1); };
+  const goNext = () => {
+    if (!canNext()) return;
+    if (cur.id === 'entityType' && ['공동사업', '공동대표'].includes(answers.entityType)) {
+      const message = answers.entityType === '공동사업'
+        ? '개인 공동사업은 창업 당시의 동업계약서와 손익분배비율을 확인해야 합니다. 대표자 한 사람의 정보만으로는 청년창업 감면율을 계산하기 어렵습니다.'
+        : '대표자가 여러 명인 법인은 창업 당시 등기사항과 주주명부, 대표자 변경 이력을 함께 확인해야 합니다. 대표자 한 사람의 정보만으로는 청년창업 감면율을 계산하기 어렵습니다.';
+      setReport({scopeMessage: message, scopeStep: cur.id});
+      return;
+    }
+    if (cur.id === 'military' && ysMilitaryReview(answers)) {
+      setReport({scopeMessage: '창업 당시까지 인정되는 복무기간을 병적증명서로 확인해야 합니다. 입력한 날짜만으로는 청년창업 감면율을 확정하기 어렵습니다.', scopeStep: cur.id});
+      return;
+    }
+    if (isLast) runAnalysis();
+    else setStep(s => s + 1);
+  };
   const goPrev = () => {
     if (safeStep > 0) { setStep(s => s - 1); return; }
     if (phase === 'detail') { setPhase('quick'); setStep(0); setReport(quickReport); return; }
@@ -535,7 +590,7 @@ function JTReportYouthStartup({ setRoute, onBack }) {
     const editInputs = () => {
       setReport(null);
       setPhase('quick');
-      setStep(allVisible.filter(q => q.tier === 'quick').findIndex(q => q.id === 'foundingDate'));
+      setStep(allVisible.filter(q => q.tier === 'quick').findIndex(q => q.id === (report.scopeStep || 'foundingDate')));
     };
     return <div className="jt-container">
       <JTReportShell title="청년창업 감면 자동 진단 범위" subtitle="입력하신 조건의 지원 범위를 확인해 주세요." stepIdx={total} stepTotal={total} onBack={editInputs} tag="NEW">
@@ -782,6 +837,8 @@ function JTReportYouthStartup({ setRoute, onBack }) {
                   {/^\d{4}-\d{2}-\d{2}$/.test(answers[cur.id]) ? '존재하지 않는 날짜예요. 연·월·일을 다시 확인해 주세요.' : '연·월·일 8자리를 모두 입력해 주세요 (예: 19960501 → 1996-05-01).'}
                 </div>
               )}
+              {cur.id === 'birthDate' && ysValidDate(answers.birthDate) && answers.foundingDate && answers.birthDate > answers.foundingDate &&
+                <p role="alert">대표자 생년월일이 창업일보다 늦습니다. 두 날짜를 확인해 주세요.</p>}
             </div>
           )}
 
@@ -887,8 +944,8 @@ function JTReportYouthStartup({ setRoute, onBack }) {
                   </div>
                 ))}
               </div>
-              {!canNext() && <p role="alert">입대일과 전역일을 모두 확인해 주세요. 전역일은 입대일과 같거나 늦어야 합니다. 병역을 제외하려면 두 칸을 비워 주세요.</p>}
-              {answers.enlistDate && answers.dischargeDate && canNext() && (() => {
+              {!canNext() && <p role="alert">입대일과 전역일을 확인해 주세요. 입대일은 출생일부터 창업일 사이여야 하며, 전역일은 입대일보다 빠를 수 없습니다. 반영할 병역이 없으면 두 칸을 비워 주세요.</p>}
+              {answers.enlistDate && answers.dischargeDate && canNext() && !ysMilitaryReview(answers) && (() => {
                 const mm = ysMonthsBetween(answers.enlistDate, answers.dischargeDate);
                 const y = Math.floor(mm / 12);
                 return (

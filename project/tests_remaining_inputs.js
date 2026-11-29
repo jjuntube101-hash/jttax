@@ -52,7 +52,37 @@ test('reinherit off discards stale date',()=>assert.equal(inh.mapAnswersToInheri
 for(let year=2020;year<=2025;year++)test('historical reinheritance date '+year,()=>{const b=inh.mapAnswersToInheritance({...ia,deathDate:year+'-10-10',historicalChildAges:'30,35',priorInheritanceDate:(year-1)+'-10-10',burialFacilityExpenses:'0'});assert.equal(b.prior_inheritance_date,(year-1)+'-10-10');assert.equal(b.short_term_re_inheritance,true);});
 test('historical reinheritance requires exact prior date',()=>assert.throws(()=>inh.mapAnswersToInheritance({...ia,deathDate:'2020-10-10',historicalChildAges:'30,35',priorInheritanceDate:''})));
 
-const youth = load('YouthStartup', ['mapAnswersToYouth']);
+const youth = load('YouthStartup', ['mapAnswersToYouth', 'ysApplyAnswer', 'ysMilitaryReview']);
+const historyAnswers = {foundingDate:'2017-06-01', entityType:'개인', birthDate:'1994-04-17',
+  historyTaxYear:'2017', historyFirst:'2017', annualRevenue:'200000000', expectedTax:'600000000',
+  industryCode:'722000', historyArea:'yes', historyGrowth:'yes'};
+test('startup date edit clears filing facts and preserves founder and industry', () => {
+  const a = youth.ysApplyAnswer(historyAnswers, 'foundingDate', '2024-06-01');
+  for (const key of ['historyTaxYear','historyFirst','annualRevenue','expectedTax','historyArea','historyGrowth']) assert.equal(a[key], undefined);
+  assert.equal(a.birthDate, historyAnswers.birthDate);
+  assert.equal(a.industryCode, historyAnswers.industryCode);
+  assert.equal(youth.ysApplyAnswer(historyAnswers,'foundingDate',historyAnswers.foundingDate), historyAnswers);
+});
+test('startup quick calculation never submits hidden detail answers', () => {
+  for (const foundingDate of ['2024-06-01','2025-06-01']) {
+    const b = youth.mapAnswersToYouth({...historyAnswers,foundingDate}, undefined, undefined, 'quick');
+    for (const key of ['tax_year','first_income_year','expected_annual_tax','annual_revenue','historical_overcrowding']) assert.equal(b[key], undefined);
+  }
+});
+test('startup filing-year edit retains first income but clears that year’s tax', () => {
+  const a = youth.ysApplyAnswer(historyAnswers,'historyTaxYear','2020');
+  assert.equal(a.historyFirst,'2017');
+  assert.equal(a.annualRevenue,undefined);
+  assert.equal(a.expectedTax,undefined);
+  assert.equal(a.historyGrowth,undefined);
+});
+test('startup military service overlapping founding or close to age cutoff requires records', () => {
+  const a = {foundingDate:'2024-06-01',birthDate:'1987-06-01',enlistDate:'2005-03-01',dischargeDate:'2007-03-02'};
+  assert(youth.ysMilitaryReview(a));
+  assert(youth.ysMilitaryReview({...a,dischargeDate:'2025-01-01'}));
+  assert(!youth.ysMilitaryReview({...a,birthDate:'1990-06-01'}));
+  assert(!youth.ysMilitaryReview({...a,enlistDate:'',dischargeDate:''}));
+});
 test('youth request distinguishes zero revenue and tax from blank fields', () => {
   const paid = youth.mapAnswersToYouth({annualRevenue: '0', expectedTax: '0'});
   assert.equal(paid.annual_revenue, 0);

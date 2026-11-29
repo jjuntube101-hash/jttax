@@ -3,7 +3,7 @@
    소스: project/src/*.jsx (63개, ORDER 순서)
    ⛔ 이 파일을 손으로 고치면 다음 빌드에 덮어써집니다. 소스를 고치고 다시 빌드하세요.
    ⛔ 커밋에서 빠뜨리면 라이브가 «옛 코드»로 돕니다 — tests_build_fresh.js 가 막습니다. */
-window.JT_FRONTEND_BUILD = Object.freeze({"schema_version":"frontend-build/1","build_id":"frontend-0c040b950b430b0ba108","payload_sha256":"0c040b950b430b0ba10884a9096af5f057ac8891899ddd30b66dd95436712fcd"});
+window.JT_FRONTEND_BUILD = Object.freeze({"schema_version":"frontend-build/1","build_id":"frontend-1619edf0618ef53eccd7","payload_sha256":"1619edf0618ef53eccd7a231000712295bdaa8cf2bb0e1bcba01b78f1fc0a168"});
 
 /* ────────── project/data/ordinance-cards.json (읽기 전용 원문 안내 · 세액 미반영) ────────── */
 window.JT_ORDINANCE_CARDS = {"_note":"법제처 자치법규 API 스냅샷. 세액 계산에 반영하지 않는다(원문 안내 전용). 재생성: python project/scripts/build-ordinance-cards.py","generatedAt":"2026-11-15","cards":{"서울특별시":{"region":"서울특별시","ordinanceName":"서울특별시 시세 감면 조례","ordinanceSerial":"2001341","ordinanceId":"2000202","effectiveDate":"20250101","promulgationDate":"20250101","promulgationNo":"9413","revisionInfo":"일부개정","articleLabel":"제13조","articleTitle":"산업단지 등에 대한 감면","articleText":"제13조(산업단지 등에 대한 감면) 법 제78조제8항에 따른 \"조례로 정하는 율\"은 다음 각 호와 같다.\n  1. 법 제78조제4항제2호가목의 경감률에 추가하는 경감률은 100분의 25로 한다.\n  2. 법 제78조제4항제2호나목의 경감률에 추가하는 경감률은 100분의 15로 한다.","upstream":"지방세특례제한법 제78조","fetchedAt":"2026-11-15","sourceUrl":"https://www.law.go.kr/LSW/ordinInfoP.do?ordinSeq=2001341","apiUrl":"https://www.law.go.kr/DRF/lawService.do?target=ordin&MST=2001341&type=XML","appliedToCalculation":false},"부산광역시":{"region":"부산광역시","ordinanceName":"부산광역시 시세 감면 조례","ordinanceSerial":"2130441","ordinanceId":"2064493","effectiveDate":"20260520","promulgationDate":"20260520","promulgationNo":"7946","revisionInfo":"일부개정","articleLabel":"제6조","articleTitle":"산업단지 등에 대한 감면","articleText":"제6조(산업단지 등에 대한 감면) 법 제78조제8항에 따른 “조례로 정하는 율”은 다음 각 호와 같다.<개정 2017. 5. 31>\n1. 법 제78조제4항제2호가목의 경감률에 추가하는 경감률은 100분의 25로 한다.<개정 2017. 5. 31>\n2. 법 제78조제4항제2호나목의 경감률에 추가하는 경감률은 100분의 15로 한다.","upstream":"지방세특례제한법 제78조","fetchedAt":"2026-11-15","sourceUrl":"https://www.law.go.kr/LSW/ordinInfoP.do?ordinSeq=2130441","apiUrl":"https://www.law.go.kr/DRF/lawService.do?target=ordin&MST=2130441&type=XML","appliedToCalculation":false},"대구광역시":{"region":"대구광역시","ordinanceName":"대구광역시 시세 감면 조례","ordinanceSerial":"2117797","ordinanceId":"2050073","effectiveDate":"20260330","promulgationDate":"20260330","promulgationNo":"6472","revisionInfo":"일부개정","articleLabel":"제6조","articleTitle":"산업단지 등에 대한 감면","articleText":"제6조(산업단지 등에 대한 감면) 법 제78조제6항에 따른 “조례로 정하는 율”은 다음과 같다. <개정 2026.3.30.>\n1. 법 제78조제5항제2호가목2)의 경감률에 추가하는 경감률은 100분의 25로 한다. <개정 2017.5.10., 2026.3.30.>\n2. 법 제78조제5항제2호가목3)의 경감률에 추가하는 경감률은 100분의 25로 한다. <신설 2026.3.30.>\n3. 법 제78조제5항제2호다목의 경감률에 추가하는 경감률은 100분의 15로 한다. <개정 2026.3.30.>","upstream":"지방세특례제한법 제78조","fetchedAt":"2026-11-15","sourceUrl":"https://www.law.go.kr/LSW/ordinInfoP.do?ordinSeq=2117797","apiUrl":"https://www.law.go.kr/DRF/lawService.do?target=ordin&MST=2117797&type=XML","appliedToCalculation":false},"인천광역시":{"region":"인천광역시","ordinanceName":"인천광역시 시세 감면 조례","ordinanceSerial":"2084875","ordinanceId":"2110737","effectiveDate":"20251112","promulgationDate":"20251112","promulgationNo":"7618","revisionInfo":"일부개정","articleLabel":"제6조의2","articleTitle":"산업단지 등에 대한 감면","articleText":"제6조의2(산업단지 등에 대한 감면) 법 제78조제8항에 따라 추가로 경감하는 율은 다음 각 호의 구분에 따른다.\n1. 법 제78조제4항제2호가목의 경감률에 추가하는 경감률: 100분의 25\n2. 법 제78조제4항제2호나목의 경감률에 추가하는 경감률: 100분의 15\n\n[본조신설 2025.9.29.]","upstream":"지방세특례제한법 제78조","fetchedAt":"2026-11-15","sourceUrl":"https://www.law.go.kr/LSW/ordinInfoP.do?ordinSeq=2084875","apiUrl":"https://www.law.go.kr/DRF/lawService.do?target=ordin&MST=2084875&type=XML","appliedToCalculation":false},"광주광역시":{"region":"광주광역시","ordinanceName":"전남광주통합특별시 시세 감면 조례","ordinanceSerial":"2137635","ordinanceId":"2263510","effectiveDate":"20260701","promulgationDate":"20260701","promulgationNo":"75","revisionInfo":"제정","articleLabel":"제8조","articleTitle":"산업단지 등에 대한 감면","articleText":"제8조(산업단지 등에 대한 감면) \n① 법 제78조제6항에 따른 “조례로 정하는 율”은 다음 각 호와 같다.\n1. 법 제78조제5항제2호가목2) 및 3)의 경감률에 추가하는 경감률은 100분의 25로 한다.\n2. 법 제78조제5항제2호다목의 경감률에 추가하는 경감률은 100분의 15로 한다.\n② 제1항에 대한 감면을 적용할 때 다음 각 호의 어느 하나에 해당하는 경우 그 해당 부분에 대해서는 감면된 취득세를 추징한다.\n1. 정당한 사유 없이 그 취득일부터 3년이 경과할 때까지 해당 용도로 직접 사용하지 아니하는 경우\n2. 해당 용도로 직접 사용한 기간이 2년 미만인 상태에서 매각(해당 산업단지관리기관 또는 산업기술단지관리기관이 환매하는 경우는 제외한다), 증여하거나 다른 용도로 사용하는 경우","upstream":"지방세특례제한법 제78조","fetchedAt":"2026-11-15","sourceUrl":"https://www.law.go.kr/LSW/ordinInfoP.do?ordinSeq=2137635","apiUrl":"https://www.law.go.kr/DRF/lawService.do?target=ordin&MST=2137635&type=XML","appliedToCalculation":false,"successorSource":{"note":"종전 소재지로 찾은 조회일 현재의 후속 조례입니다. 취득일과 납세지에 적용되는 규정은 제2조와 제정 부칙의 적용례·경과조치를 함께 확인하세요.","scopeText":"제2조(다른 법령과의 관계) \n① 이 조례에 따라 전남광주통합특별시 시세(이하 “시세”라고 한다)를 감면하는 경우 「전남광주통합특별시 설치를 위한 특별법」 제11조제8항에서 규정한 지방세 세목 기준을 준용한다.\n② 이 조례에서 사용하는 용어의 뜻은 별도의 규정이 없으면 「지방세특례제한법」(이하 “법”이라 한다), 「지방세특례제한법 시행령」(이하 “영”이라 한다) 및 「지방세특례제한법 시행규칙」(이하 “규칙”이라 한다)에서 정하는 바에 따른다.","addendumText":"제2조(다른 조례의 폐지) 이 조례 시행과 동시에 다음 각 호의 조례는 폐지한다.\n1. 전라남도 도세 감면 조례\n2. 광주광역시 시세 감면 조례\n제3조(지방세 감면에 관한 적용례) 이 조례의 규정은 2026년 7월 1일 이후 납세의무가 성립하는 경우부터 적용한다.\n제4조(법 조항이동에 따른 감면의 적용례) 제6조제1항 및 제8조제1항의 규정은 2026년 1월 1일 취득분부터 적용한다.\n제5조(감면에 대한 일반적 경과조치) 이 조례 시행 전에 종전의 「광주광역시 시세 감면 조례」 및 「전라남도 도세 감면 조례」에 따라 부과 또는 감면하였거나 부과 또는 감면하여야 할 시세에 대해서는 종전의 규정에 따른다.","repealSourceUrl":"https://www.law.go.kr/LSW/ordinInfoP.do?ordinSeq=2137635"}},"대전광역시":{"region":"대전광역시","ordinanceName":"대전광역시 시세 감면 조례","ordinanceSerial":"2158509","ordinanceId":"2052383","effectiveDate":"20260807","promulgationDate":"20260807","promulgationNo":"6637","revisionInfo":"일부개정","articleLabel":"제4조","articleTitle":"산업단지에 대한 추가감경","articleText":"제4조(산업단지에 대한 추가감경) 법 제78조제6항에서 “조례로 정하는 율”이란 취득세의 100분의 25를 말한다. 다만, 법 제78조제5항제2호다목의 경우에는 100분의 15로 한다. <개정 2017.4.28., 2026. 8. 7.>\n\n[제목개정 2017.4.28.]","upstream":"지방세특례제한법 제78조","fetchedAt":"2026-11-15","sourceUrl":"https://www.law.go.kr/LSW/ordinInfoP.do?ordinSeq=2158509","apiUrl":"https://www.law.go.kr/DRF/lawService.do?target=ordin&MST=2158509&type=XML","appliedToCalculation":false},"울산광역시":{"region":"울산광역시","ordinanceName":"울산광역시 시세 감면 조례","ordinanceSerial":"2120851","ordinanceId":"2101740","effectiveDate":"20260409","promulgationDate":"20260409","promulgationNo":"3263","revisionInfo":"일부개정","articleLabel":"제7조","articleTitle":"산업단지 등에 대한 감면","articleText":"제7조(산업단지 등에 대한 감면) 법 제78조제6항에 따른 “조례로 정하는 율“은 다음 각 호와 같다. <개정 2018.5.17., 2022. 4. 7., 2026. 4. 9.>\n1. 법 제78조제5항제2호가목2의 경감률에 추가하는 경감률은 100분의 25로 한다.\n2. 법 제78조제5항제2호가목3)의 경감률에 추가하는 경감률은 100분의 25로 한다.\n3. 법 제78조제5항제2호다목의 경감률에 추가하는 경감률은 100분의 15로 한다.","upstream":"지방세특례제한법 제78조","fetchedAt":"2026-11-15","sourceUrl":"https://www.law.go.kr/LSW/ordinInfoP.do?ordinSeq=2120851","apiUrl":"https://www.law.go.kr/DRF/lawService.do?target=ordin&MST=2120851&type=XML","appliedToCalculation":false},"세종특별자치시":{"region":"세종특별자치시","ordinanceName":"세종특별자치시 시세 감면 조례","ordinanceSerial":"2122007","ordinanceId":"2144277","effectiveDate":"20260410","promulgationDate":"20260410","promulgationNo":"3003","revisionInfo":"일부개정","articleLabel":"제8조의3","articleTitle":"산업단지 등에 대한 추가감면","articleText":"제8조의3(산업단지 등에 대한 추가감면) 법 제78조제6항에서 “조례로 정하는 율”이란 다음 각 호와 같다.<개정, 2026. 4. 10.>\n1. 법 제78조제5항제2호가목의 경감률에 추가하는 경감률: 100분의 25<개정, 2026. 4. 10.>\n2. 법 제78조제5항제2호다목의 경감률에 추가하는 경감률: 100분의 15[전문개정, 2019. 12. 16.]<개정, 2026. 4. 10.>","upstream":"지방세특례제한법 제78조","fetchedAt":"2026-11-15","sourceUrl":"https://www.law.go.kr/LSW/ordinInfoP.do?ordinSeq=2122007","apiUrl":"https://www.law.go.kr/DRF/lawService.do?target=ordin&MST=2122007&type=XML","appliedToCalculation":false},"경기도":{"region":"경기도","ordinanceName":"경기도 도세 감면 조례","ordinanceSerial":"2114419","ordinanceId":"2023930","effectiveDate":"20260304","promulgationDate":"20260304","promulgationNo":"8852","revisionInfo":"일부개정","articleLabel":"제6조","articleTitle":"산업단지 등에 대한 감면","articleText":"제6조(산업단지 등에 대한 감면) \n① 법 제78조제6항에 따라 추가로 경감하는 율은 다음 각 호의 구분에 따른다. <개정 2025.12.31., 2026.3.4.>\n1. 법 제78조제5항제2호가목의 경감률에 추가하는 경감률: 100분의 25 <개정 2017.5.4., 2026.3.4.>\n2. 법 제78조제5항제2호다목의 경감률에 추가하는 경감률: 100분의 15 <개정 2026.3.4.>\n② 제1항에 따라 취득세를 경감받은 자가 법 제78조제7항에 따라 추징대상이 되는 경우에는 경감된 취득세를 추징한다. [신설 2025.12.31.] <개정 2026.3.4.>","upstream":"지방세특례제한법 제78조","fetchedAt":"2026-11-15","sourceUrl":"https://www.law.go.kr/LSW/ordinInfoP.do?ordinSeq=2114419","apiUrl":"https://www.law.go.kr/DRF/lawService.do?target=ordin&MST=2114419&type=XML","appliedToCalculation":false},"강원특별자치도":{"region":"강원특별자치도","ordinanceName":"강원특별자치도 도세 감면 조례","ordinanceSerial":"2124179","ordinanceId":"2230535","effectiveDate":"20260417","promulgationDate":"20260417","promulgationNo":"5789","revisionInfo":"일부개정","articleLabel":"제8조","articleTitle":"산업단지 등에 대한 감면","articleText":"제8조(산업단지 등에 대한 감면) 법 제78조제6항에서 “조례로 정하는 율”은 다음 각 호와 같다.\n1. 법 제78조제5항제2호가목에 따라 경감하는 경우에는 취득세의 100분의 25를 경감\n2. 법 제78조제5항제2호다목에 따라 경감하는 경우에는 취득세의 100분의 15를 경감\n\n[전문개정 2026. 4. 17.]","upstream":"지방세특례제한법 제78조","fetchedAt":"2026-11-15","sourceUrl":"https://www.law.go.kr/LSW/ordinInfoP.do?ordinSeq=2124179","apiUrl":"https://www.law.go.kr/DRF/lawService.do?target=ordin&MST=2124179&type=XML","appliedToCalculation":false},"충청북도":{"region":"충청북도","ordinanceName":"충청북도 도세 감면조례","ordinanceSerial":"2143331","ordinanceId":"2129413","effectiveDate":"20260703","promulgationDate":"20260703","promulgationNo":"5587","revisionInfo":"일부개정","articleLabel":"제11조","articleTitle":"산업단지 등에 대한 감면","articleText":"제11조(산업단지 등에 대한 감면) 법 제78조제6항에 따른 “조례로 정하는 율”은 다음 각 호와 같다.\n1. 법 제78조제5항제2호가목의 경감률에 추가하는 경감률은 100분의 25로 한다.\n2. 법 제78조제5항제2호다목의 경감률에 추가하는 경감률은 100분의 15로 한다.\n\n[전문개정 2026.7.3.]","upstream":"지방세특례제한법 제78조","fetchedAt":"2026-11-15","sourceUrl":"https://www.law.go.kr/LSW/ordinInfoP.do?ordinSeq=2143331","apiUrl":"https://www.law.go.kr/DRF/lawService.do?target=ordin&MST=2143331&type=XML","appliedToCalculation":false},"전북특별자치도":{"region":"전북특별자치도","ordinanceName":"전북특별자치도 도세 감면 조례","ordinanceSerial":"2148733","ordinanceId":"2153475","effectiveDate":"20260710","promulgationDate":"20260710","promulgationNo":"6005","revisionInfo":"일부개정","articleLabel":"제11조","articleTitle":"산업단지 등에 대한 감면","articleText":"제11조(산업단지 등에 대한 감면) 법 제78조제6항에 따른 “조례로 정하는 율”은 다음과 같다. <개정 2017. 12. 29., 2024. 3. 29.,2026. 7. 10.>\n1. 법 제78조제5항제2호가목의 경감율에 추가하는 경감율: 100분의 25\n2. 법 제78조제5항제2호다목의 경감율에 추가하는 경감율: 100분의 15","upstream":"지방세특례제한법 제78조","fetchedAt":"2026-11-15","sourceUrl":"https://www.law.go.kr/LSW/ordinInfoP.do?ordinSeq=2148733","apiUrl":"https://www.law.go.kr/DRF/lawService.do?target=ordin&MST=2148733&type=XML","appliedToCalculation":false},"전라남도":{"region":"전라남도","ordinanceName":"전남광주통합특별시 시세 감면 조례","ordinanceSerial":"2137635","ordinanceId":"2263510","effectiveDate":"20260701","promulgationDate":"20260701","promulgationNo":"75","revisionInfo":"제정","articleLabel":"제8조","articleTitle":"산업단지 등에 대한 감면","articleText":"제8조(산업단지 등에 대한 감면) \n① 법 제78조제6항에 따른 “조례로 정하는 율”은 다음 각 호와 같다.\n1. 법 제78조제5항제2호가목2) 및 3)의 경감률에 추가하는 경감률은 100분의 25로 한다.\n2. 법 제78조제5항제2호다목의 경감률에 추가하는 경감률은 100분의 15로 한다.\n② 제1항에 대한 감면을 적용할 때 다음 각 호의 어느 하나에 해당하는 경우 그 해당 부분에 대해서는 감면된 취득세를 추징한다.\n1. 정당한 사유 없이 그 취득일부터 3년이 경과할 때까지 해당 용도로 직접 사용하지 아니하는 경우\n2. 해당 용도로 직접 사용한 기간이 2년 미만인 상태에서 매각(해당 산업단지관리기관 또는 산업기술단지관리기관이 환매하는 경우는 제외한다), 증여하거나 다른 용도로 사용하는 경우","upstream":"지방세특례제한법 제78조","fetchedAt":"2026-11-15","sourceUrl":"https://www.law.go.kr/LSW/ordinInfoP.do?ordinSeq=2137635","apiUrl":"https://www.law.go.kr/DRF/lawService.do?target=ordin&MST=2137635&type=XML","appliedToCalculation":false,"successorSource":{"note":"종전 소재지로 찾은 조회일 현재의 후속 조례입니다. 취득일과 납세지에 적용되는 규정은 제2조와 제정 부칙의 적용례·경과조치를 함께 확인하세요.","scopeText":"제2조(다른 법령과의 관계) \n① 이 조례에 따라 전남광주통합특별시 시세(이하 “시세”라고 한다)를 감면하는 경우 「전남광주통합특별시 설치를 위한 특별법」 제11조제8항에서 규정한 지방세 세목 기준을 준용한다.\n② 이 조례에서 사용하는 용어의 뜻은 별도의 규정이 없으면 「지방세특례제한법」(이하 “법”이라 한다), 「지방세특례제한법 시행령」(이하 “영”이라 한다) 및 「지방세특례제한법 시행규칙」(이하 “규칙”이라 한다)에서 정하는 바에 따른다.","addendumText":"제2조(다른 조례의 폐지) 이 조례 시행과 동시에 다음 각 호의 조례는 폐지한다.\n1. 전라남도 도세 감면 조례\n2. 광주광역시 시세 감면 조례\n제3조(지방세 감면에 관한 적용례) 이 조례의 규정은 2026년 7월 1일 이후 납세의무가 성립하는 경우부터 적용한다.\n제4조(법 조항이동에 따른 감면의 적용례) 제6조제1항 및 제8조제1항의 규정은 2026년 1월 1일 취득분부터 적용한다.\n제5조(감면에 대한 일반적 경과조치) 이 조례 시행 전에 종전의 「광주광역시 시세 감면 조례」 및 「전라남도 도세 감면 조례」에 따라 부과 또는 감면하였거나 부과 또는 감면하여야 할 시세에 대해서는 종전의 규정에 따른다.","repealSourceUrl":"https://www.law.go.kr/LSW/ordinInfoP.do?ordinSeq=2137635"}},"경상북도":{"region":"경상북도","ordinanceName":"경상북도 도세 감면 조례","ordinanceSerial":"2169769","ordinanceId":"2027008","effectiveDate":"20260921","promulgationDate":"20260921","promulgationNo":"5519","revisionInfo":"일부개정","articleLabel":"제10조","articleTitle":"산업단지 등에 대한 감면","articleText":"제10조(산업단지 등에 대한 감면) 법 제78조제6항에 따른 “조례로 정하는 율”은 다음 각 호와 같다. <개정 2026. 4. 20.>\n1. 법 제78조제5항제2호가목의 경감률에 추가하는 경감율은 100분의 25로 한다. <개정 2026. 4. 20.>\n2. 법 제78조제5항제2호다목의 경감률에 추가하는 경감율은 100분의 15로 한다. <개정 2026. 4. 20.>","upstream":"지방세특례제한법 제78조","fetchedAt":"2026-11-15","sourceUrl":"https://www.law.go.kr/LSW/ordinInfoP.do?ordinSeq=2169769","apiUrl":"https://www.law.go.kr/DRF/lawService.do?target=ordin&MST=2169769&type=XML","appliedToCalculation":false},"경상남도":{"region":"경상남도","ordinanceName":"경상남도 도세 감면 조례","ordinanceSerial":"2139293","ordinanceId":"2025984","effectiveDate":"20260702","promulgationDate":"20260702","promulgationNo":"6136","revisionInfo":"일부개정","articleLabel":"제7조의2","articleTitle":"산업단지 등에 대한 감면","articleText":"제7조의2(산업단지 등에 대한 감면  <본조신설 2019.9.26.>) 법 제78조제6항에 따른 “조례로 정하는 율”은 다음 각 호와 같다. <개정 2026.7.2.>\n1. 법 제78조제5항제2호가목의 경감률에 추가하는 경감률 : 100분의 25\n2. 법 제78조제5항제2호다목의 경감률에 추가하는 경감률 : 100분의 15","upstream":"지방세특례제한법 제78조","fetchedAt":"2026-11-15","sourceUrl":"https://www.law.go.kr/LSW/ordinInfoP.do?ordinSeq=2139293","apiUrl":"https://www.law.go.kr/DRF/lawService.do?target=ordin&MST=2139293&type=XML","appliedToCalculation":false},"제주특별자치도":{"region":"제주특별자치도","ordinanceName":"제주특별자치도세 감면 조례","ordinanceSerial":"2142179","ordinanceId":"2117578","effectiveDate":"20260630","promulgationDate":"20260630","promulgationNo":"4309","revisionInfo":"일부개정","articleLabel":"제5조의2","articleTitle":"산업단지 등에 대한 감면","articleText":"제5조의2(산업단지 등에 대한 감면) 「지방세특례제한법」 제78조제6항에서 “조례로 정하는 율“이란 다음 각 호의 구분과 같다.\n<개정 2026.4.8.>\n1. 「지방세특례제한법」 제78조제5항제2호가목의 경감률에 추가하는 경감률: 100분의 25\n2. 「지방세특례제한법」 제78조제5항제2호다목의 경감률에 추가하는 경감률: 100분의 15\n\n[본조신설 2022.12.30.]","upstream":"지방세특례제한법 제78조","fetchedAt":"2026-11-15","sourceUrl":"https://www.law.go.kr/LSW/ordinInfoP.do?ordinSeq=2142179","apiUrl":"https://www.law.go.kr/DRF/lawService.do?target=ordin&MST=2142179&type=XML","appliedToCalculation":false}},"unavailable":{"충청남도":"법제처에서 조회한 제6197호의 부칙 원문을 확인하지 못해 카드를 보류했습니다."}};
@@ -23612,7 +23612,7 @@ const YS_QS = [
     section: "\uC0AC\uC5C5 \uD615\uD0DC",
     q: "\uAC1C\uC778\uC0AC\uC5C5\uC790\uC778\uAC00\uC694, \uBC95\uC778\uC778\uAC00\uC694?",
     sub: "\uAC1C\uC778\uC740 \uC18C\uB4DD\uC138, \uBC95\uC778\uC740 \uBC95\uC778\uC138\uB97C \uAC10\uBA74\uBC1B\uC2B5\uB2C8\uB2E4. \uBC95\uC778\uC740 \uB300\uD45C\uC790\uAC00 \uC9C0\uBC30\uC8FC\uC8FC\uC774\uBA74\uC11C \uCD5C\uB300\uC8FC\uC8FC(\uCD5C\uB300\uCD9C\uC790\uC790)\uC5EC\uC57C \u300C\uCCAD\uB144\uCC3D\uC5C5\u300D\uC73C\uB85C \uC778\uC815\uB429\uB2C8\uB2E4(\uC2DC\uD589\uB839 \xA75\u24602\uD638) \u2014 \uC815\uBC00 \uB2E8\uACC4\uC5D0\uC11C \uD655\uC778\uD569\uB2C8\uB2E4.",
-    opts: [["\uAC1C\uC778", "\uAC1C\uC778\uC0AC\uC5C5\uC790", "\uC18C\uB4DD\uC138 \uAC10\uBA74"], ["\uBC95\uC778", "\uBC95\uC778", "\uBC95\uC778\uC138 \uAC10\uBA74"]]
+    opts: [["\uAC1C\uC778", "\uAC1C\uC778\uC0AC\uC5C5\uC790 \xB7 \uB2E8\uB3C5\uC0AC\uC5C5", "\uC18C\uB4DD\uC138 \uAC10\uBA74"], ["\uACF5\uB3D9\uC0AC\uC5C5", "\uAC1C\uC778 \uACF5\uB3D9\uC0AC\uC5C5", "\uB3D9\uC5C5\uC790\uC640 \uD568\uAED8 \uC6B4\uC601"], ["\uBC95\uC778", "\uBC95\uC778 \xB7 \uB2E8\uB3C5\uB300\uD45C", "\uBC95\uC778\uC138 \uAC10\uBA74"], ["\uACF5\uB3D9\uB300\uD45C", "\uBC95\uC778 \uACF5\uB3D9\xB7\uAC01\uC790\uB300\uD45C", "\uB300\uD45C\uC790\uAC00 \uB458 \uC774\uC0C1"]]
   },
   {
     id: "foundingDate",
@@ -23726,7 +23726,7 @@ const YS_QS = [
     optional: true,
     optionalP: true,
     q: "\uBCD1\uC5ED\uC744 \uC774\uD589\uD558\uC168\uB098\uC694? (\uC120\uD0DD)",
-    sub: "\uAD70 \uBCF5\uBB34 \uB4F1 \uBCD1\uC5ED \uC774\uD589\uAE30\uAC04(\uCD5C\uB300 6\uB144)\uC740 \uCC3D\uC5C5 \uB2F9\uC2DC \uB098\uC774\uC5D0\uC11C \uBE7C\uACE0 \uCCAD\uB144 \uC5EC\uBD80\uB97C \uD310\uC815\uD569\uB2C8\uB2E4(\uC2DC\uD589\uB839 \xA75\u24601\uD638). \uC785\uB300\uC77C\xB7\uC804\uC5ED\uC77C\uC744 \uB123\uC73C\uBA74 \uAC1C\uC6D4 \uB2E8\uC704\uB85C \uC815\uD655\uD788 \uACC4\uC0B0\uD569\uB2C8\uB2E4. \uC608\uB97C \uB4E4\uC5B4 \uB9CC 36\uC138\uC5D0 \uCC3D\uC5C5\uD588\uC5B4\uB3C4 \uBCD1\uC5ED 2\uB144\uC744 \uB9C8\uCCE4\uB2E4\uBA74 34\uC138\uB85C \uBCF4\uC544 \uCCAD\uB144\uC73C\uB85C \uC778\uC815\uB429\uB2C8\uB2E4. \uBCD1\uC5ED \uBBF8\uD574\uB2F9\uC774\uBA74 \uAC74\uB108\uB6F0\uC138\uC694. \uC0B0\uC5C5\uAE30\uB2A5\uC694\uC6D0 \uB4F1\uC740 \uC81C\uC678\uB420 \uC218 \uC788\uC73C\uB2C8(\uC870\uC2EC2021\uC9116680) \uC0C1\uB2F4\uC5D0\uC11C \uD655\uC778\uD558\uC138\uC694."
+    sub: "\uC778\uC815\uB418\uB294 \uBCD1\uC5ED \uC774\uD589\uAE30\uAC04\uC740 \uCC3D\uC5C5 \uB2F9\uC2DC \uB098\uC774\uC5D0\uC11C \uCD5C\uB300 6\uB144\uAE4C\uC9C0 \uBE8D\uB2C8\uB2E4. \uBCD1\uC5ED\uC744 \uBC18\uC601\uD558\uB824\uBA74 \uC785\uB300\uC77C\uACFC \uC804\uC5ED\uC77C\uC744 \uC785\uB825\uD558\uC138\uC694. \uBCF5\uBB34 \uC911 \uCC3D\uC5C5\uD588\uAC70\uB098 \uBA70\uCE60 \uCC28\uC774\uB85C \uCCAD\uB144 \uC5EC\uBD80\uAC00 \uB2EC\uB77C\uC9C8 \uC218 \uC788\uC73C\uBA74 \uBCD1\uC801\uC99D\uBA85\uC11C\uB85C \uD655\uC778\uD569\uB2C8\uB2E4."
   },
   {
     id: "existingBusinessAdd",
@@ -23814,6 +23814,20 @@ const YS_STATUS_META = {
 function ysHistorical(a) {
   return !!a.foundingDate && a.foundingDate < "2025-01-01";
 }
+function ysApplyAnswer(a, id, value) {
+  if (a[id] === value) return a;
+  const updated = __spreadProps(__spreadValues({}, a), { [id]: value });
+  if (["foundingDate", "entityType", "mode"].includes(id)) {
+    for (const q of YS_QS) if (q.tier !== "quick") delete updated[q.id];
+  } else if (id === "historyTaxYear") {
+    for (const key of ["annualRevenue", "expectedTax", "employeeCount", "historyGrowth"]) delete updated[key];
+  } else if (id === "foundingRegion") {
+    delete updated.historyArea;
+  } else if (id === "industryCode") {
+    delete updated.historyGrowth;
+  }
+  return updated;
+}
 function ysValidDate(s) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(s || "")) return false;
   const p = s.split("-").map(Number);
@@ -23826,6 +23840,15 @@ function ysMonthsBetween(a, b) {
   let m = (by - ay) * 12 + (bm - am);
   if (bd < ad) m -= 1;
   return Math.max(0, m);
+}
+function ysMilitaryReview({ foundingDate, birthDate, enlistDate, dischargeDate }) {
+  if (!foundingDate || !enlistDate || !dischargeDate) return false;
+  if (dischargeDate > foundingDate) return true;
+  const months = ysMonthsBetween(enlistDate, dischargeDate);
+  if (months >= 72 || !birthDate) return false;
+  const ageMonths = ysMonthsBetween(birthDate, foundingDate) - months;
+  const upperMonths = (foundingDate < "2018-05-29" ? 30 : 35) * 12;
+  return [15 * 12, upperMonths].some((boundary) => Math.abs(ageMonths - boundary) <= 1);
 }
 async function callYouthEngine(body) {
   const base = typeof window !== "undefined" && window.JT_ENGINE_BASE || "http://127.0.0.1:8000";
@@ -23857,7 +23880,11 @@ async function callYouthEngine(body) {
   }
   throw lastErr;
 }
-function mapAnswersToYouth(a, industryMatch, region) {
+function mapAnswersToYouth(answers, industryMatch, region, phase = "detail") {
+  const a = __spreadValues({}, answers);
+  if (phase === "quick") {
+    for (const q of YS_QS) if (q.tier !== "quick") delete a[q.id];
+  }
   const body = {
     entity_type: a.entityType || "\uAC1C\uC778",
     business_type_founding: a.businessType || "\uC2E0\uADDC\uCC3D\uC5C5"
@@ -23896,7 +23923,7 @@ function mapAnswersToYouth(a, industryMatch, region) {
     if (a.historyTaxYear) body.tax_year = Number(a.historyTaxYear);
     if (a.historyFirst === "0") body.no_income_first_five_years = true;
     else if (a.historyFirst) body.first_income_year = Number(a.historyFirst);
-    if (a.entityType === "\uBC95\uC778") body.calendar_tax_period = a.historyCalendar === "yes";
+    if (a.entityType === "\uBC95\uC778" && a.historyCalendar) body.calendar_tax_period = a.historyCalendar === "yes";
     if (["yes", "no"].includes(a.historyArea)) body.historical_overcrowding = a.historyArea === "yes";
     if (a.foundingDate >= "2018-01-01" && ["yes", "no"].includes(a.historyGrowth)) body.historical_growth_business = a.historyGrowth === "yes";
   }
@@ -24033,7 +24060,15 @@ function JTReportYouthStartup({ setRoute, onBack }) {
     if (labels[cur.id]) cur = __spreadProps(__spreadValues({}, cur), { q: labels[cur.id][0], sub: labels[cur.id][1] });
   }
   const isLast = safeStep === total - 1;
-  const setAns = (id, v) => setAnswers((a) => __spreadProps(__spreadValues({}, a), { [id]: v }));
+  const setAns = (id, v) => {
+    if (["foundingDate", "entityType", "mode"].includes(id) && answers[id] !== v) {
+      priorLookup.cancel();
+      setPriorKw("");
+      setPriorMatch(null);
+      setPriorCands(null);
+    }
+    setAnswers((a) => ysApplyAnswer(a, id, v));
+  };
   const prospective = answers.mode === "prospective";
   const canNext = () => {
     if (!cur) return false;
@@ -24046,7 +24081,7 @@ function JTReportYouthStartup({ setRoute, onBack }) {
     if (cur.custom === "priorindustry") return !priorBusy && (!!priorMatch || !priorKw.trim());
     if (cur.custom === "military") {
       const { enlistDate, dischargeDate } = answers;
-      return !enlistDate && !dischargeDate || ysValidDate(enlistDate) && ysValidDate(dischargeDate) && enlistDate <= dischargeDate;
+      return !enlistDate && !dischargeDate || ysValidDate(enlistDate) && ysValidDate(dischargeDate) && enlistDate <= dischargeDate && (!answers.birthDate || enlistDate >= answers.birthDate) && (!answers.foundingDate || enlistDate <= answers.foundingDate);
     }
     if (cur.id === "employeeCount" && answers.employeeCount) return /^\d+$/.test(answers.employeeCount) && Number.isSafeInteger(Number(answers.employeeCount));
     if (cur.id === "ownershipPct" && answers.ownershipPct) return /^(?:\d+(?:\.\d*)?|\.\d+)$/.test(answers.ownershipPct) && Number(answers.ownershipPct) <= 100;
@@ -24056,7 +24091,7 @@ function JTReportYouthStartup({ setRoute, onBack }) {
       const v = Number(answers[cur.id]);
       return !isNaN(v) && v > 0;
     }
-    if (cur.dateInput) return ysValidDate(answers[cur.id]);
+    if (cur.dateInput) return ysValidDate(answers[cur.id]) && (cur.id !== "birthDate" || !answers.foundingDate || answers.birthDate <= answers.foundingDate);
     return !!answers[cur.id];
   };
   const clearIndustry = () => {
@@ -24109,6 +24144,7 @@ function JTReportYouthStartup({ setRoute, onBack }) {
   };
   const changeRegion = (value) => {
     rLookup.cancel();
+    setAns("foundingRegion", value);
     setRaddr(value);
     setRegionInfo(null);
     setRinfo(null);
@@ -24137,7 +24173,7 @@ function JTReportYouthStartup({ setRoute, onBack }) {
     setLoading(true);
     setErr(null);
     try {
-      const body = mapAnswersToYouth(answers, industryMatch, regionInfo);
+      const body = mapAnswersToYouth(answers, industryMatch, regionInfo, phase);
       const ej = await callYouthEngine(body);
       const calc = ej && ej.calc;
       if (calc && calc.status === "unsupported") {
@@ -24167,6 +24203,15 @@ function JTReportYouthStartup({ setRoute, onBack }) {
   };
   const goNext = () => {
     if (!canNext()) return;
+    if (cur.id === "entityType" && ["\uACF5\uB3D9\uC0AC\uC5C5", "\uACF5\uB3D9\uB300\uD45C"].includes(answers.entityType)) {
+      const message = answers.entityType === "\uACF5\uB3D9\uC0AC\uC5C5" ? "\uAC1C\uC778 \uACF5\uB3D9\uC0AC\uC5C5\uC740 \uCC3D\uC5C5 \uB2F9\uC2DC\uC758 \uB3D9\uC5C5\uACC4\uC57D\uC11C\uC640 \uC190\uC775\uBD84\uBC30\uBE44\uC728\uC744 \uD655\uC778\uD574\uC57C \uD569\uB2C8\uB2E4. \uB300\uD45C\uC790 \uD55C \uC0AC\uB78C\uC758 \uC815\uBCF4\uB9CC\uC73C\uB85C\uB294 \uCCAD\uB144\uCC3D\uC5C5 \uAC10\uBA74\uC728\uC744 \uACC4\uC0B0\uD558\uAE30 \uC5B4\uB835\uC2B5\uB2C8\uB2E4." : "\uB300\uD45C\uC790\uAC00 \uC5EC\uB7EC \uBA85\uC778 \uBC95\uC778\uC740 \uCC3D\uC5C5 \uB2F9\uC2DC \uB4F1\uAE30\uC0AC\uD56D\uACFC \uC8FC\uC8FC\uBA85\uBD80, \uB300\uD45C\uC790 \uBCC0\uACBD \uC774\uB825\uC744 \uD568\uAED8 \uD655\uC778\uD574\uC57C \uD569\uB2C8\uB2E4. \uB300\uD45C\uC790 \uD55C \uC0AC\uB78C\uC758 \uC815\uBCF4\uB9CC\uC73C\uB85C\uB294 \uCCAD\uB144\uCC3D\uC5C5 \uAC10\uBA74\uC728\uC744 \uACC4\uC0B0\uD558\uAE30 \uC5B4\uB835\uC2B5\uB2C8\uB2E4.";
+      setReport({ scopeMessage: message, scopeStep: cur.id });
+      return;
+    }
+    if (cur.id === "military" && ysMilitaryReview(answers)) {
+      setReport({ scopeMessage: "\uCC3D\uC5C5 \uB2F9\uC2DC\uAE4C\uC9C0 \uC778\uC815\uB418\uB294 \uBCF5\uBB34\uAE30\uAC04\uC744 \uBCD1\uC801\uC99D\uBA85\uC11C\uB85C \uD655\uC778\uD574\uC57C \uD569\uB2C8\uB2E4. \uC785\uB825\uD55C \uB0A0\uC9DC\uB9CC\uC73C\uB85C\uB294 \uCCAD\uB144\uCC3D\uC5C5 \uAC10\uBA74\uC728\uC744 \uD655\uC815\uD558\uAE30 \uC5B4\uB835\uC2B5\uB2C8\uB2E4.", scopeStep: cur.id });
+      return;
+    }
     if (isLast) runAnalysis();
     else setStep((s) => s + 1);
   };
@@ -24191,7 +24236,7 @@ function JTReportYouthStartup({ setRoute, onBack }) {
     const editInputs = () => {
       setReport(null);
       setPhase("quick");
-      setStep(allVisible.filter((q) => q.tier === "quick").findIndex((q) => q.id === "foundingDate"));
+      setStep(allVisible.filter((q) => q.tier === "quick").findIndex((q) => q.id === (report.scopeStep || "foundingDate")));
     };
     return /* @__PURE__ */ React.createElement("div", { className: "jt-container" }, /* @__PURE__ */ React.createElement(JTReportShell, { title: "\uCCAD\uB144\uCC3D\uC5C5 \uAC10\uBA74 \uC790\uB3D9 \uC9C4\uB2E8 \uBC94\uC704", subtitle: "\uC785\uB825\uD558\uC2E0 \uC870\uAC74\uC758 \uC9C0\uC6D0 \uBC94\uC704\uB97C \uD655\uC778\uD574 \uC8FC\uC138\uC694.", stepIdx: total, stepTotal: total, onBack: editInputs, tag: "NEW" }, /* @__PURE__ */ React.createElement("div", { "data-ys-scope": true, role: "status" }, /* @__PURE__ */ React.createElement("p", null, report.scopeMessage), answers.foundingDate && /* @__PURE__ */ React.createElement("p", null, "\uC785\uB825\uD55C \uCC3D\uC5C5\uC77C \xB7 ", answers.foundingDate), /* @__PURE__ */ React.createElement("button", { className: "jt-btn jt-btn--ghost", onClick: editInputs }, "\uC785\uB825 \uB2E4\uC2DC \uD655\uC778"))));
   }
@@ -24259,7 +24304,7 @@ function JTReportYouthStartup({ setRoute, onBack }) {
         setAns(cur.id, v);
       }
     }
-  ), answers[cur.id] && !ysValidDate(answers[cur.id]) && /* @__PURE__ */ React.createElement("div", { style: { fontSize: 13, color: "#b07b3a", marginTop: 6 } }, /^\d{4}-\d{2}-\d{2}$/.test(answers[cur.id]) ? "\uC874\uC7AC\uD558\uC9C0 \uC54A\uB294 \uB0A0\uC9DC\uC608\uC694. \uC5F0\xB7\uC6D4\xB7\uC77C\uC744 \uB2E4\uC2DC \uD655\uC778\uD574 \uC8FC\uC138\uC694." : "\uC5F0\xB7\uC6D4\xB7\uC77C 8\uC790\uB9AC\uB97C \uBAA8\uB450 \uC785\uB825\uD574 \uC8FC\uC138\uC694 (\uC608: 19960501 \u2192 1996-05-01).")), cur.custom === "industry" && /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 8, marginBottom: 12 } }, /* @__PURE__ */ React.createElement("button", { className: "jt-btn " + (indMode === "name" ? "jt-btn--primary" : "jt-btn--ghost"), onClick: () => {
+  ), answers[cur.id] && !ysValidDate(answers[cur.id]) && /* @__PURE__ */ React.createElement("div", { style: { fontSize: 13, color: "#b07b3a", marginTop: 6 } }, /^\d{4}-\d{2}-\d{2}$/.test(answers[cur.id]) ? "\uC874\uC7AC\uD558\uC9C0 \uC54A\uB294 \uB0A0\uC9DC\uC608\uC694. \uC5F0\xB7\uC6D4\xB7\uC77C\uC744 \uB2E4\uC2DC \uD655\uC778\uD574 \uC8FC\uC138\uC694." : "\uC5F0\xB7\uC6D4\xB7\uC77C 8\uC790\uB9AC\uB97C \uBAA8\uB450 \uC785\uB825\uD574 \uC8FC\uC138\uC694 (\uC608: 19960501 \u2192 1996-05-01)."), cur.id === "birthDate" && ysValidDate(answers.birthDate) && answers.foundingDate && answers.birthDate > answers.foundingDate && /* @__PURE__ */ React.createElement("p", { role: "alert" }, "\uB300\uD45C\uC790 \uC0DD\uB144\uC6D4\uC77C\uC774 \uCC3D\uC5C5\uC77C\uBCF4\uB2E4 \uB2A6\uC2B5\uB2C8\uB2E4. \uB450 \uB0A0\uC9DC\uB97C \uD655\uC778\uD574 \uC8FC\uC138\uC694.")), cur.custom === "industry" && /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 8, marginBottom: 12 } }, /* @__PURE__ */ React.createElement("button", { className: "jt-btn " + (indMode === "name" ? "jt-btn--primary" : "jt-btn--ghost"), onClick: () => {
     if (indMode !== "name") {
       clearIndustry();
       setIndMode("name");
@@ -24351,7 +24396,7 @@ function JTReportYouthStartup({ setRoute, onBack }) {
         setAns(id, v);
       }
     }
-  )))), !canNext() && /* @__PURE__ */ React.createElement("p", { role: "alert" }, "\uC785\uB300\uC77C\uACFC \uC804\uC5ED\uC77C\uC744 \uBAA8\uB450 \uD655\uC778\uD574 \uC8FC\uC138\uC694. \uC804\uC5ED\uC77C\uC740 \uC785\uB300\uC77C\uACFC \uAC19\uAC70\uB098 \uB2A6\uC5B4\uC57C \uD569\uB2C8\uB2E4. \uBCD1\uC5ED\uC744 \uC81C\uC678\uD558\uB824\uBA74 \uB450 \uCE78\uC744 \uBE44\uC6CC \uC8FC\uC138\uC694."), answers.enlistDate && answers.dischargeDate && canNext() && (() => {
+  )))), !canNext() && /* @__PURE__ */ React.createElement("p", { role: "alert" }, "\uC785\uB300\uC77C\uACFC \uC804\uC5ED\uC77C\uC744 \uD655\uC778\uD574 \uC8FC\uC138\uC694. \uC785\uB300\uC77C\uC740 \uCD9C\uC0DD\uC77C\uBD80\uD130 \uCC3D\uC5C5\uC77C \uC0AC\uC774\uC5EC\uC57C \uD558\uBA70, \uC804\uC5ED\uC77C\uC740 \uC785\uB300\uC77C\uBCF4\uB2E4 \uBE60\uB97C \uC218 \uC5C6\uC2B5\uB2C8\uB2E4. \uBC18\uC601\uD560 \uBCD1\uC5ED\uC774 \uC5C6\uC73C\uBA74 \uB450 \uCE78\uC744 \uBE44\uC6CC \uC8FC\uC138\uC694."), answers.enlistDate && answers.dischargeDate && canNext() && !ysMilitaryReview(answers) && (() => {
     const mm = ysMonthsBetween(answers.enlistDate, answers.dischargeDate);
     const y = Math.floor(mm / 12);
     return /* @__PURE__ */ React.createElement("div", { style: { marginTop: 10, fontSize: 13.5, padding: "9px 12px", borderRadius: 8, background: "#eaf5ee", borderLeft: "4px solid #2a6d4f" } }, "\uBCD1\uC5ED \uC774\uD589\uAE30\uAC04 ", /* @__PURE__ */ React.createElement("strong", null, y ? y + "\uB144 " : "", mm % 12, "\uAC1C\uC6D4"), mm > 72 ? " (\uCD5C\uB300 6\uB144\uAE4C\uC9C0 \uC778\uC815)" : "", " \u2014 \uC774 \uAE30\uAC04\uC744 \uCC3D\uC5C5 \uB2F9\uC2DC \uB098\uC774\uC5D0\uC11C \uBE7C\uACE0 \uCCAD\uB144 \uC5EC\uBD80\uB97C \uD310\uC815\uD569\uB2C8\uB2E4.");
