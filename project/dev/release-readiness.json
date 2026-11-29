@@ -26428,7 +26428,7 @@
       "payload_sha256": "6adb091a72b83d8f4c4b382e994254d8b23df3f93ca8d0aca8246ee205bf5bfe"
     },
     "backend_source_base_commit": "fe2b5776514058735e1d07cdf5356075c4de7995",
-    "frontend_source_base_commit": "71e8984a1d54eec23bea8534aad53710d48f2d60",
+    "frontend_source_base_commit": "3c1ed176e19c33eafe5b69ded87914718a47416e",
     "commit_scope": "base commits identify review branch ancestry; candidate identity binds actual code payload; final commit receipts are separate",
     "live_installed_snapshot_promoted": false,
     "public_web_deployment_verified": false,
@@ -26437,7 +26437,7 @@
     "supersedes_candidate_id": "rc-f2de0c78ea4e6e533093",
     "merge_note": "Same-input browser checks and existing engine contract.",
     "change_note": "Correct calculator rounding and result guidance for inheritance, VAT, crypto and reform comparisons.",
-    "frontend_integration_main_commit": "71e8984a1d54eec23bea8534aad53710d48f2d60",
+    "frontend_integration_main_commit": "3c1ed176e19c33eafe5b69ded87914718a47416e",
     "validation_status": {
       "nas15": {
         "status": "not_run",
