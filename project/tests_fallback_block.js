@@ -105,7 +105,7 @@ eq('거주자 미확인(미입력) → 차단', INH({ ...INH_BASE, isResident: u
 eq('배우자 실제 상속 «모름» → 차단 (배우자공제가 5억~30억으로 갈린다)', INH({ ...INH_BASE, spouseActual: 'unsure' }).length > 0, true);
 eq('배우자 있음인데 상속 방식 미응답 → 차단', INH({ ...INH_BASE, spouseActual: undefined }).length > 0, true);
 eq('배우자 직접 입력인데 금액 없음 → 차단', INH({ ...INH_BASE, spouseActual: 'amount' }).length > 0, true);
-eq('배우자 직접 입력 + 금액 → 통과', INH({ ...INH_BASE, spouseActual: 'amount', spouseInheritanceAmount: '1000000000' }).length, 0);
+eq('배우자 직접 입력 + 전체 재산 이내 금액 → 통과', INH({ ...INH_BASE, estateValue: '2000000000', spouseActual: 'amount', spouseInheritanceAmount: '1000000000' }).length, 0);
 eq('배우자 상속 «받지 않음» → 통과', INH({ ...INH_BASE, spouseActual: 'none' }).length, 0);
 eq('배우자 없음 → 낡은 «모름» 답이 남아도 통과', INH({ ...INH_BASE, hasSpouse: 'no', spouseActual: 'unsure' }).length, 0);
 eq('자녀 7명↑인데 정확인원 없음 → 차단', INH({ ...INH_BASE, numChildren: 'many' }).length > 0, true);
