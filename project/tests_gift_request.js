@@ -396,7 +396,8 @@ console.log('════ 엔진 호출 → 판정 세 갈래 (fetch 대역) ═
       ok(!('debtObjective' in d) && d.acqDate === '2020-01-01', '인수 채무액 변경 → 객관적 채무 답 삭제');
       ok(plain(F.giftApplyAnswer(S, 'debtAssumed', S.debtAssumed)).debtObjective === 'objective', '같은 채무액이면 유지');
       ok(S.regulatedAtAcq === 'no', '원본 답 객체를 바꾸지 않는다');
-      ok(/const setAns = \(id, v\) => setAnswers\(a => giftApplyAnswer\(a, id, v\)\);/.test(code), '화면의 setAns 가 giftApplyAnswer 를 쓴다');
+      const setAnswerBody = code.match(/const setAns = \(id, v\) => \{([\s\S]*?)\n  };/);
+      ok(setAnswerBody && setAnswerBody[1].includes('setAnswers(a => giftApplyAnswer(a, id, v))'), '화면의 setAns 가 giftApplyAnswer 를 쓴다');
     }
     // 주소가 바뀌면 그 부동산에 딸린 답을 지운다 (261011 Codex R3)
     {
