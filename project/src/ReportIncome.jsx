@@ -438,6 +438,7 @@ function JTReportIncome({ setRoute, onBack }) {
           dividend_income: dividend,       // 배당소득(분리) — §17③ Gross-up·§56 배당세액공제 (수정 260629 INCOME-R2-03)
           // «국내 법인 배당일 때만» Gross-up. 종전엔 배당이 있으면 무조건 true 라
           //   외국 배당이 국내 배당으로 계산돼 세금이 적게 나왔다 (260806 Codex P1).
+          ...(incSmallFinancialTotal(answers) && answers.ordinaryWithholding === 'yes' ? {ordinary_withholding_confirmed: true} : {}),
           is_dividend_grossup: dividend > 0 && (answers.dividendType === 'domestic' || answers.dividendType === 'mixed_grossup'),
           spouse, dependents: deps, children_count: kids,
           national_pension: np,
