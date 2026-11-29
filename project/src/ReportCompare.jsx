@@ -221,7 +221,7 @@ function cmpBuildBody(answers, todayIso) {
 }
 if (typeof window !== 'undefined') { window.jtCompareBuildBody = cmpBuildBody; }
 
-async function callCompareEng(body) {
+async function callCompareEng(body, path = '/v1/calc/compare-disposal') {
   const base = (typeof window !== 'undefined' && window.JT_ENGINE_BASE) || 'http://127.0.0.1:8000';
   const delays = [1000, 2000, 4000, 8000];
   let lastErr;
@@ -229,7 +229,7 @@ async function callCompareEng(body) {
     try {
       const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
       const to = ctrl ? setTimeout(() => ctrl.abort(), 25000) : null;
-      const res = await fetch(base + '/v1/calc/compare-disposal', {
+      const res = await fetch(base + path, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body), signal: ctrl ? ctrl.signal : undefined,
       });
@@ -288,6 +288,9 @@ function cmpCalcFromEngine(ej, request = {}) {
         ? '[매매] 입력한 전체 주택 시가표준액은 2억원을 초과해 저가주택에 대한 취득세 중과 제외 기준을 넘습니다.'
         : '[매매] 입력한 전체 주택 시가표준액으로는 소재지와 정비구역 등 저가주택 중과 제외 요건을 모두 판정할 수 없습니다. 표시한 취득세는 중과세율을 적용한 금액이며, 제외 요건을 충족하면 매매 세액이 줄어듭니다.';
     }
+    if (request.standard_value > 0 && request.standard_value <= 100000000 && w.startsWith('[증여]') && w.includes('whole_property_standard_value')) {
+      return '[증여] 전체 시가표준액이 1억원 이하인 주택은 취득세 과세표준을 시가인정액 또는 시가표준액 중에서 선택할 수 있습니다(지방세법 §10의2②2호).';
+    }
     return w.replace('배우자공제를 그 금액으로 계산했으며', '배우자공제는 법정상속분과 최소공제 요건을 반영했으며')
       .replace('사전증여·채무·장례비는 반영하지 않았다.', '사전증여·채무는 개별 입력하지 않았고 장례비는 기본 500만원을 반영했다.');
   });
@@ -300,6 +303,20 @@ function cmpCalcFromEngine(ej, request = {}) {
 }
 /* 호출 자체가 던진 예외 — HTTP 4xx(callCompareEng 이 status 를 달아 던진다)는 엔진의 «거부», 그 밖은 «연결 실패».
    408(시간 초과)·429(호출 제한)는 입력 문제가 아니라 일시적 상태다 — 다시 시도를 안내한다. */
+async function cmpGiftStandardEstimate(request) {
+  const value = request.standard_value;
+  const body = {
+    acquisition_type: '증여', property_type: '주택', is_housing: true,
+    acquisition_date: cmpIsoDate(new Date()), area_class: request.area_class,
+    is_regulated_area: request.is_regulated_area, property_value: request.property_value,
+    standard_value: value, whole_property_standard_value: value, gift_tax_base_choice: 'standard',
+  };
+  const ej = await callCompareEng(body, '/v1/calc/acquisition');
+  const c = ej && ej.calc;
+  if (c?.상태 !== 'ok' || c.과세표준 !== value || !window.jtValidCalc(c, ['취득세', '지방교육세', '농어촌특별세', '세액']) ||
+      c.세액 !== c.취득세 + c.지방교육세 + c.농어촌특별세) return null;
+  return c.세액;
+}
 function cmpCalcFromEngineError(e) {
   return (e && e.status >= 400 && e.status < 500 && e.status !== 408 && e.status !== 429)
     ? { precise: false, blocked: true, engineState: 'refused', engineMessage: '' }
@@ -326,6 +343,7 @@ function buildCompareDetail(answers, calc) {
         ' (증여세 ' + cmpWon(sc['증여세']) + '·양도세 ' + cmpWon(sc['양도세']) +
         '·상속세 ' + cmpWon(sc['상속세']) + '·취득세 ' + cmpWon(sc['취득세']) + ')');
     });
+    if (calc.giftChoice) L.push(calc.giftChoice);
     L.push('', '※ 세액만 비교한 결과이며, 실행가능성·2차효과·비세무 요인은 미반영. 어느 방법이 유리한지 판단은 세무사 검토 필요.');
   }
   return L.join('\n');
@@ -345,6 +363,7 @@ function buildCompareKakao(answers, calc) {
     L.push('', '▶ 방법별 예상 세금(세액만)');
     ['증여', '매매', '상속'].forEach(m => { const sc = calc.scenarios[m]; if (sc) L.push('· ' + m + ': ' + cmpWon(sc['총세부담'])); });
   }
+  if (calc.giftChoice) L.push(calc.giftChoice);
   L.push('', '어느 방법이 제 상황에 맞는지 상담받고 싶습니다.');
   return L.join('\n');
 }
@@ -403,6 +422,15 @@ function JTReportCompare({ setRoute, onBack }) {
       let calc;
       try {
         calc = cmpCalcFromEngine(await callCompareEng(body), body);
+        if (calc.precise && body.standard_value > 0 && body.standard_value <= 100000000 && body.property_type === '주택') {
+          const acquisition = await cmpGiftStandardEstimate(body).catch(() => null);
+          const gift = calc.scenarios['증여'];
+          calc.giftChoice = acquisition === null
+            ? '위 증여 합계는 시가인정액 기준입니다. 시가표준액을 선택한 경우의 취득세를 확인하지 못해 두 기준의 비교를 보류합니다.'
+            : '증여 총부담은 시가인정액을 선택하면 ' + cmpWon(gift['총세부담']) +
+              ', 시가표준액을 선택하면 ' + cmpWon(gift['총세부담'] - gift['취득세'] + acquisition) +
+              '입니다(시가표준액 기준 취득세·부가세 합계 ' + cmpWon(acquisition) + ').';
+        }
       } catch (e) {
         console.warn('처분비교 엔진 호출 실패', e);
         calc = cmpCalcFromEngineError(e);
@@ -473,12 +501,13 @@ function JTReportCompare({ setRoute, onBack }) {
               <div className="jt-report-result__grade jt-grade-mid">
                 <div className="jt-report-result__grade-label">예상 세금 (세액만 비교)</div>
 
+                {calc.giftChoice && <p>{calc.giftChoice}</p>}
                 {/* ① 지금 실행하는 방법 — 증여·매매 */}
                 <div style={{ fontSize: 12.5, fontWeight: 700, opacity: 0.78, marginTop: 12, marginBottom: 6, textAlign: 'left' }}>지금 넘기면</div>
                 <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
                   {['증여', '매매'].map(m => (
                     <div key={m} style={{ flex: '1 1 140px', minWidth: 130, background: 'rgba(255,255,255,.6)', borderRadius: 10, padding: '12px 10px' }}>
-                      <div style={{ fontSize: 13, opacity: 0.8 }}>{m}</div>
+                      <div style={{ fontSize: 13, opacity: 0.8 }}>{m}{m === '증여' && calc.giftChoice ? ' (시가인정액 기준)' : ''}</div>
                       <div style={{ fontSize: 19, fontWeight: 800, marginTop: 4 }}>{cmpTotal(m)}</div>
                     </div>
                   ))}
@@ -491,7 +520,7 @@ function JTReportCompare({ setRoute, onBack }) {
                     <span style={{ fontSize: 13, opacity: 0.75 }}>상속 (사망 시 한 번에 이전)</span>
                     <span style={{ fontSize: 19, fontWeight: 800 }}>{cmpTotal('상속')}</span>
                   </div>
-                  <div style={{ fontSize: 12, color: '#8a6d3b', marginTop: 5, lineHeight: 1.55 }}>＊ 상속은 <strong>사망을 전제</strong>로 해 시점을 정할 수 없어요. 「현재 재산 기준 <strong>약 10년 뒤</strong>」를 가정한 추정이며, 실제 사망 시점·사전증여 합산(10년)·자산가치 변동에 따라 크게 달라집니다.</div>
+                  <div style={{ fontSize: 12, color: '#8a6d3b', marginTop: 5, lineHeight: 1.55 }}>＊ 상속은 <strong>사망을 전제</strong>로 해 시점을 정할 수 없어요. <strong>현재 기준일의 재산가액과 세법</strong>으로 계산한 금액이며, 실제 사망 시점·사전증여 합산(10년)·자산가치 변동에 따라 크게 달라집니다.</div>
                 </div>
 
                 <div style={{ marginTop: 12, fontSize: 13, lineHeight: 1.6, color: '#b8860b' }}>※ <strong>세금(세액)만 비교한 추정</strong>입니다. 금액이 가장 적은 방법이 곧 정답은 아니에요 — 방법마다 「세금 외」 함정(증여 이월과세·매매 증여추정·상속 시점 등)과 실행가능성·자금 사정이 있어, 이 숫자만으로 결정하면 안 됩니다.</div>

@@ -41,9 +41,9 @@ function loadDecls(src, names) {
   return chunks.join('\n');
 }
 const validCalcSrc = commonSrc.match(/window\.jtValidCalc = function[\s\S]*?\n  };/)[0];
-const DECLS = ['CMP_QS', 'cmpValidISODate', 'cmpIsoDate', 'cmpApplyAnswer', 'cmpBuildBody', 'cmpEngineVerdict', 'cmpCalcFromEngine', 'cmpCalcFromEngineError'];
+const DECLS = ['CMP_QS', 'cmpValidISODate', 'cmpIsoDate', 'cmpApplyAnswer', 'cmpBuildBody', 'cmpEngineVerdict', 'cmpCalcFromEngine', 'cmpCalcFromEngineError', 'cmpGiftStandardEstimate'];
 const declSrc = loadDecls(code, DECLS);
-const EXPORTS = '\nglobalThis.__e = { CMP_QS, cmpApplyAnswer, cmpBuildBody, cmpEngineVerdict, cmpCalcFromEngine, cmpCalcFromEngineError };';
+const EXPORTS = '\nglobalThis.__e = { CMP_QS, cmpApplyAnswer, cmpBuildBody, cmpEngineVerdict, cmpCalcFromEngine, cmpCalcFromEngineError, cmpGiftStandardEstimate };';
 const ctx = vm.createContext({ window: {}, Date, Number, Object, Math, JSON, String, Array, acqKoreanAmount: undefined });
 vm.runInContext(validCalcSrc, ctx);
 vm.runInContext(declSrc + EXPORTS, ctx);
@@ -231,4 +231,23 @@ assert.doesNotMatch(code, /1주택 기준으로 계산|비조정으로 계산/, 
 assert.doesNotMatch(code, /e\.status === 422\) calc\.blocked/, '422 만 거부로 보던 분기 삭제(4xx 전체를 분류 함수가 가른다)'); checks++;
 assert.match(code, /c\['최적방법'\]·c\['절세액'\] 은 의도적으로 사용하지 않음/, '판단 라벨(최적방법·절세액) 억제 주석 유지'); checks++;
 
-console.log(`\nOK compare request: ${checks} checks`);
+async function testStandardChoice() {
+  const request = { standard_value: 100000000, property_value: 600499999, area_class: '85이하', is_regulated_area: true };
+  const amounts = { 상태: 'ok', 과세표준: 100000000, 취득세: 3500000, 지방교육세: 300000, 농어촌특별세: 0, 세액: 3800000 };
+  let response = amounts;
+  ctx.callCompareEng = async (body, path) => {
+    eq(path, '/v1/calc/acquisition', '증여 선택의 취득세 엔진 경로');
+    eq([body.standard_value, body.whole_property_standard_value, body.gift_tax_base_choice],
+      [100000000, 100000000, 'standard'], '온전한 주택 가액과 선택한 기준');
+    return { calc: response };
+  };
+  eq(await F.cmpGiftStandardEstimate(request), 3800000, '1억원에서 선택한 취득세');
+  for (const mismatch of [{ 과세표준: 600499999 }, { 세액: 3800001 }, { 상태: 'needs_input' }]) {
+    response = { ...amounts, ...mismatch };
+    eq(await F.cmpGiftStandardEstimate(request), null, '부정합·미확정 응답의 금액은 표시하지 않는다');
+  }
+}
+testStandardChoice().then(() => console.log(`\nOK compare request: ${checks} checks`)).catch(e => {
+  console.error(e);
+  process.exitCode = 1;
+});
