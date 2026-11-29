@@ -396,7 +396,7 @@ console.log('\n════ 종부세 — 1세대 1주택 의제(§8④) 문항 
   eq('일반 2주택(no) → 통과', C({ ...base, deemedOneHouse: 'no' }).length, 0);
   eq('빠른 계산 단계(문항 미응답) → 일반 2주택으로 통과', C(base).length, 0);
   eq('모름 → 차단(공제 12억/9억·세액공제가 갈린다)', C({ ...base, deemedOneHouse: 'unknown' }).length, 1);
-  eq('… 안내 문구', C({ ...base, deemedOneHouse: 'unknown' })[0].includes('1세대 1주택 의제 여부에 따라 공제 12억/9억과 세액공제가 갈립니다'), true);
+  eq('… 안내 문구', C({ ...base, deemedOneHouse: 'unknown' })[0].includes('1세대 1주택 의제 여부에 따라 해당 연도의 공제액과 세액공제가 갈립니다'), true);
   eq('목록 밖의 값 → 차단', C({ ...base, deemedOneHouse: 'auto' }).length, 1);
   for (const t of ['temp', 'inherit', 'rural', 'land']) {
     eq(t + ' + 특례 대상 공시가격 없음 → 차단', C({ ...base, deemedOneHouse: t }).length, 1);
