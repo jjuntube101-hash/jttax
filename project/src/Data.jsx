@@ -352,6 +352,8 @@ window.JT_DATA = {
 
   // 인사이트 칼럼 (자동 생성 — build-insights.mjs로 재생성됨. 직접 수정하지 마세요)
   insights: [
+    { slug: "real-estate-transaction-cancellation-report", tag: "INSIGHT · CAPITAL GAINS TAX", date: "2026.11.29", title: "부동산 실거래 신고 뒤 계약이 해제됐다면 누가 해제 신고를 하나요?", excerpt: "신고한 부동산 매매계약이 해제되면 확정일과 최초 신고 주체를 먼저 확인합니다. 당사자·개업공인중개사의 해제 신고와 단독 신고 서류를 정리했습니다." },
+    { slug: "year-end-dual-income-spouse-medical-expense-2026", tag: "INSIGHT · INCOME TAX", date: "2026.11.29", title: "맞벌이 부부 연말정산, 배우자 의료비를 대신 냈다면 누가 공제받나요?", excerpt: "2026년 귀속 연말정산에서 배우자 병원비는 실제 지출한 근로자의 공제 대상 여부를 검토합니다. 환자와 결제자, 실제 부담액이 다른 때 대조할 자료를 정리했습니다." },
     { slug: "acquisition-tax-court-auction-payment-date", tag: "INSIGHT · ACQUISITION TAX", date: "2026.11.28", title: "법원 경매로 부동산을 낙찰받았다면 취득세는 어느 날짜부터 확인하나요?", excerpt: "일반적인 법원 부동산 경매에서는 매각대금을 모두 낸 날을 취득세 신고기한의 출발점으로 확인합니다. 매각허가결정일, 대금 완납일, 등기 접수일을 구분하는 방법을 정리했습니다." },
     { slug: "year-end-elementary-arts-sports-education-2026", tag: "INSIGHT · INCOME TAX", date: "2026.11.28", title: "2026년 연말정산, 초등학생 예능학원·체육시설 수강료는 어떤 조건에서 공제되나요?", excerpt: "초등학생 예능학원·체육시설 수강료의 2026년 교육비 공제는 과세기간 종료일의 나이·학년과 기관·교습과정 요건을 함께 확인합니다. 수강료 납입 자료를 준비하는 순서를 정리했습니다." },
     { slug: "acquisition-tax-land-permit-prepaid-balance", tag: "INSIGHT · ACQUISITION TAX", date: "2026.11.27", title: "토지거래허가 전에 잔금을 모두 냈다면 취득세 신고기한은 언제부터인가요?", excerpt: "토지거래허가가 필요한 거래에서 허가 전에 거래대금을 완납했다면 취득세 신고기한을 세는 날이 달라집니다. 허가일과 지정 해제·축소일, 등기 접수 계획을 확인하는 순서를 정리했습니다." },
