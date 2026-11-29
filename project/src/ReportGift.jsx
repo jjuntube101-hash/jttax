@@ -351,6 +351,7 @@ function giftApplyAnswer(a, id, v) {
     // 부동산을 가리키는 답(유형·주소·동·호)이 바뀌면 «그 부동산»에 딸린 답을 모두 지운다 — 평가액·인수 채무액·객관적 채무·취득일·취득가액·조정대상지역·전입일·취득 당시 지역,
     //   그리고 «이 부동산 외» 기준인 증여자 세대 주택 수. (공시가격 기준 연도 reYear 는 같은 부동산의 조회 조건이라 지우지 않는다.)
     if (id === 'reType' || id === 'reAddress' || id === 'reDong' || id === 'reHo') {
+      if (id === 'reType' || id === 'reAddress') { delete next.reDong; delete next.reHo; }
       for (const k of ['regulatedAtAcq', 'moveInDate', 'regulatedArea', 'acqDate', 'acqPrice', 'donorHouseCount', 'giftValue', 'debtAssumed', 'debtObjective']) delete next[k];
     }
   }
@@ -767,7 +768,7 @@ function JTReportGift({ setRoute, onBack }) {
   const lookupKey = React.useRef('');
   const unitLookupKey = (dong, ho) => JSON.stringify([answers.reAddress, dong || '', ho || '', answers.reYear, answers.giftDate, answers.reType]);
   lookupKey.current = unitLookupKey(answers.reDong, answers.reHo);
-  const changeLookup = (id, value) => { lookupSeq.current += 1; setLookupState({ loading: false, result: null, err: null }); setAns(id, value); };
+  const clearLookup = () => { lookupSeq.current += 1; setLookupState({ loading: false, result: null, err: null }); };
   // 빠른 계산 먼저: 'quick'(필수 5문항→즉시 예상세액) → '더 정확히' → 'detail'(사전증여·부담부·세대생략 등)
   const [phase, setPhase] = useGiftState('quick');
   const [quickReport, rawSetQuickReport] = useGiftState(null);
@@ -799,7 +800,10 @@ function JTReportGift({ setRoute, onBack }) {
   const safeStep = Math.min(step, total - 1);
   const cur = visibleQs[safeStep];
   const isLast = safeStep === total - 1;
-  const setAns = (id, v) => setAnswers(a => giftApplyAnswer(a, id, v));
+  const setAns = (id, v) => {
+    if (answers[id] !== v && ['giftDate', 'assetType', 'reType', 'reAddress', 'reDong', 'reHo', 'reYear'].includes(id)) clearLookup();
+    setAnswers(a => giftApplyAnswer(a, id, v));
+  };
 
   const canNext = () => {
     if (cur.freeform) return true;
@@ -974,7 +978,7 @@ function JTReportGift({ setRoute, onBack }) {
   };
 
   if(supportMode)return <JTSupportReviewDirect initialMode={supportMode} initialDraft={supportDraft} onBack={draft=>{setSupportDraft(draft);setSupportMode(null);}}/>;
-  if (caseMode) return <JTGiftCases initialAnswers={answers} initialValuation={caseValuation} onAnswers={next => { setAnswers(next); setReport(null); setQuickReport(null); }} onExit={() => setCaseMode(false)} />;
+  if (caseMode) return <JTGiftCases initialAnswers={answers} initialValuation={caseValuation} onAnswers={next => { clearLookup(); setAnswers(next); setReport(null); setQuickReport(null); }} onExit={() => setCaseMode(false)} />;
 
   if (installmentMode) return <JTH7TaxDirect mode="installment" initialDraft={installmentDraft} onBack={draft=>{setInstallmentDraft(draft);setInstallmentMode(false);}} />;
   if (loading) {
@@ -1015,7 +1019,7 @@ function JTReportGift({ setRoute, onBack }) {
                 단 부담부증여 엔진 실패(engineErr)의 사유 문구는 그대로 보인다(종전 동작) */}
             <JTFallbackBlocked gaps={(giftBlockReason === 'input' || calc.engineErr || calc.engineMessage) ? giftGaps : []} onRetry={runAnalysis} reason={giftBlockReason} inputEditLabel="입력 수정·재계산" />
             <div className="jt-report-q__nav" style={{ marginTop: 16 }}>
-              <button className="jt-btn jt-btn--ghost" onClick={() => { setReport(null); setPhase('quick'); setStep(0); setAnswers({}); }}>처음부터 다시</button>
+              <button className="jt-btn jt-btn--ghost" onClick={() => { clearLookup(); setReport(null); setPhase('quick'); setStep(0); setAnswers({}); }}>처음부터 다시</button>
             </div>
           </JTReportShell>
         </div>
@@ -1185,15 +1189,15 @@ function JTReportGift({ setRoute, onBack }) {
               onChange={(e) => setAns(cur.id, e.target.value)} />
           )}
           {cur.id === 'reAddress' && <>
-            {window.JTAddressPick && <window.JTAddressPick onPick={v => { changeLookup('reAddress', v); setAns('reDong', ''); setAns('reHo', ''); }} />}
+            {window.JTAddressPick && <window.JTAddressPick onPick={v => setAns('reAddress', v)} />}
             <input className="jt-report-q__input" aria-label="부동산 주소" maxLength={250}
-              value={answers.reAddress || ''} onChange={e => changeLookup('reAddress', e.target.value)} />
+              value={answers.reAddress || ''} onChange={e => setAns('reAddress', e.target.value)} />
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
               {['reDong', 'reHo'].map((id, i) => <label key={id}>{i ? '호' : '동'}
-                <input className="jt-report-q__input" maxLength={30} value={answers[id] || ''} onChange={e => changeLookup(id, e.target.value)} /></label>)}
+                <input className="jt-report-q__input" maxLength={30} value={answers[id] || ''} onChange={e => setAns(id, e.target.value)} /></label>)}
               <label>공시가격 연도<input className="jt-report-q__input" type="text" inputMode="numeric" maxLength={4} pattern="[0-9]{4}"
                 value={answers.reYear || (answers.giftDate || '').slice(0, 4) || new Date().getFullYear()}
-                onChange={e => changeLookup('reYear', e.target.value)} /></label>
+                onChange={e => setAns('reYear', e.target.value)} /></label>
             </div>
           </>}
 

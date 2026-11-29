@@ -30,6 +30,17 @@ let checks = 0;
   await vm.runInNewContext(lookup + '\ndoLookup({dong:"",ho:"807"})',selection);
   assert.deepEqual(calls,[['양정동 370-3','상가','807','2026']]); checks++;
   assert.equal(states.at(-1).result.status,'ok'); checks++;
+  const applyGift = gift.match(/function giftApplyAnswer\(a, id, v\) \{[\s\S]*?\n}/)[0];
+  const setGiftAnswer = gift.match(/const setAns = \(id, v\) => \{[\s\S]*?\n  };/)[0];
+  for (const [field, value] of Object.entries({assetType:'cash', giftDate:'2025-07-03', reType:'토지', reAddress:'다른 주소', reDong:'2', reHo:'808', reYear:'2025', relationship:'배우자'})) {
+    let cleared = 0;
+    const args = {field,value,answers:{assetType:'realestate', giftDate:'2026-07-03', reType:'상가', reAddress:'양정동 370-3', reDong:'1', reHo:'807', reYear:'2026'}};
+    args.clearLookup = () => cleared++;
+    args.setAnswers = update => { args.answers = update(args.answers); };
+    vm.runInNewContext(applyGift + '\n' + setGiftAnswer + '\nsetAns(field,value);setAns(field,value);',args);
+    assert.equal(cleared,field === 'relationship' ? 0 : 1); checks++;
+    if (['reType','reAddress'].includes(field)) { assert.equal(args.answers.reDong,undefined); assert.equal(args.answers.reHo,undefined); checks+=2; }
+  }
   const transfer = {window: {jtUnitSame: (a,b) => String(a) === String(b)}};
   vm.runInNewContext(priceInput, transfer);
   const parameters = {pnu:'1129013300110150000',stdrYear:'2026',dongNm:'104',hoNm:'1908'};
