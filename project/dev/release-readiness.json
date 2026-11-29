@@ -25922,16 +25922,16 @@
   },
   "release_candidate": {
     "schema_version": "release-candidate/1",
-    "id": "rc-96bd40b82f83fe6343b8",
+    "id": "rc-f2de0c78ea4e6e533093",
     "as_of_kst": "2026-11-29",
     "contract": {
       "schema_version": "calculation-contracts/1",
       "version": {
         "engine": "jt-tax-engine/7.0.0",
-        "calculation_revision": "rules-09b942a870f5dbc4c1f3",
-        "ruleset_sha256": "09b942a870f5dbc4c1f36f3cf072650b9523935d1eb4634118c254df409272bb",
-        "build_id": "build-d56d18ebc69a1690d210",
-        "build_sha256": "d56d18ebc69a1690d210e0df5922fb0b67234d192c413bcb6ce1edb82e2f0554",
+        "calculation_revision": "rules-2b3fe6889052b70eb1d1",
+        "ruleset_sha256": "2b3fe6889052b70eb1d11af4dd115f0c857d578d7c468cc4f6b79adfbeaa7627",
+        "build_id": "build-71855e44d82ed90e17c5",
+        "build_sha256": "71855e44d82ed90e17c5cc57139d4bcae7f2b701ed3b7e7648c21bd97d1a5dce",
         "tax_rates_version": "7.0.0",
         "tax_rates_effective_date": "2026-05-02"
       },
@@ -26427,7 +26427,7 @@
       "build_id": "frontend-509f026467766b3b0777",
       "payload_sha256": "509f026467766b3b07774f01d6b7ad13e9a3d64f986c376430c15200ca686702"
     },
-    "backend_source_base_commit": "e4f8d74d261f495aaaecff8e88ec8e84963499a6",
+    "backend_source_base_commit": "fe2b5776514058735e1d07cdf5356075c4de7995",
     "frontend_source_base_commit": "54bdcdd72099bab73a6c19c653c0245c12f89ab9",
     "commit_scope": "base commits identify review branch ancestry; candidate identity binds actual code payload; final commit receipts are separate",
     "live_installed_snapshot_promoted": false,
