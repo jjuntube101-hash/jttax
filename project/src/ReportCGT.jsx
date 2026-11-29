@@ -997,7 +997,8 @@ function cgtCalcFromEngine(ej) {
   }
   return {
     precise: true, engineVer: ej.version && ej.version.engine, engineVersion: ej.version || null, calculationReview: ej.review || null,
-    capGain: c['양도차익'], taxBase: c['과세표준'], ltDeduction: c['장기보유특별공제'], ltRate,
+    capGain: Number.isFinite(c['거래양도차손']) && c['거래양도차손'] < 0 ? c['거래양도차손'] : c['양도차익'],
+    taxBase: c['과세표준'], ltDeduction: c['장기보유특별공제'], ltRate,
     basicDeduction: c['기본공제'], baseTax: c['세액'], localTax: c['지방소득세'], totalTax: c['총세부담'],
     ruralTax: c['농어촌특별세'], penaltyTax: c['가산세'], penaltyScope: c['가산세범위'],
     afterLt, taxableAfter1House: afterLt + (c['장기보유특별공제'] || 0),         // 과세대상 = 공제후 + 장특
@@ -1394,7 +1395,12 @@ cautions 3개, saving_ideas 2~3개.`;
         commentary = JSON.parse(match[0]);
       } catch (cErr) {
         console.warn('코멘터리 생성 실패 — 기본 코멘터리 사용:', cErr);
-        commentary = (calc.totalTax === 0) ? {
+        commentary = (calc.totalTax === 0 && !calc.exempt) ? {
+          headline: calc.capGain < 0 ? '이 거래에는 양도차손이 발생해 예상 납부세액이 0원입니다.' : '입력한 거래의 예상 납부세액은 0원입니다.',
+          cautions: [{title: '이 거래의 계산 결과', detail: '같은 해 다른 자산도 양도했다면 연간 신고세액은 달라질 수 있습니다.'}],
+          saving_ideas: [],
+          followup: ['양도·취득 계약서', '필요경비 증빙'],
+        } : (calc.totalTax === 0) ? {
           // 비과세(또는 차익 없음) — 낼 세금 없음. "절세"가 아니라 "비과세 유지"가 핵심
           headline: '계산상 낼 양도소득세가 없습니다(비과세 또는 차익 없음). 비과세 요건을 끝까지 유지하는 것이 핵심입니다.',
           cautions: [
@@ -1600,12 +1606,12 @@ cautions 3개, saving_ideas 2~3개.`;
               {calc.expenses > 0 && (
                 <tr><th>필요경비 (취득세·중개비·자본적지출 등)</th><td>− {formatWon(calc.expenses)}</td></tr>
               )}
-              <tr><th>양도차익 (취득원가·필요경비 반영)</th><td>{formatWon(calc.capGain)}</td></tr>
+              <tr><th>{calc.capGain < 0 ? '양도차손' : '양도차익'} (취득원가·필요경비 반영)</th><td>{formatWon(calc.capGain)}</td></tr>
               {calc.nonTaxableMsg && (
                 <tr><th>비과세 반영 후 과세대상</th><td>{formatWon(calc.taxableAfter1House)}</td></tr>
               )}
               <tr><th>장기보유특별공제{calc.ltRate == null ? '' : ` (${(calc.ltRate * 100).toFixed(0)}%)`}</th><td>− {formatWon(calc.ltDeduction)}</td></tr>
-              <tr><th>공제 후 금액</th><td>{formatWon(calc.afterLt)}</td></tr>
+              <tr><th>기본공제 적용 대상 금액</th><td>{formatWon(calc.afterLt)}</td></tr>
               <tr><th>기본공제</th><td>− {formatWon(calc.basicDeduction)}</td></tr>
               <tr><th><strong>과세표준</strong></th><td><strong>{formatWon(calc.taxBase)}</strong></td></tr>
               <tr><th>양도소득세 본세 (감면 후)</th><td>{formatWon(calc.baseTax)}</td></tr>
@@ -1627,7 +1633,9 @@ cautions 3개, saving_ideas 2~3개.`;
               <tbody>
                 {calc.steps.map((s, i) => (
                   <tr key={i}>
-                    <th><JTCalculationStepLabel step={s} /></th>
+                    <th><JTCalculationStepLabel step={s} formatArticle={value =>
+                      calc.transferDate.startsWith('2026-') && s['항목'] === 'Step 05. 양도차익'
+                        ? '소득세법 제92조제2항제1호·제97조' : value} /></th>
                     <td>{formatStepValue(s['항목'], s['금액'])}</td>
                   </tr>
                 ))}

@@ -71,6 +71,7 @@ const cgtFallbackGaps = loadGapFn('ReportCGT.jsx', 'cgtFallbackGaps');
 /* 종소세·법인전환은 «간이 폴백»이 없어 ②층이 필요 없다.
    시그니처는 (answers, calc) 로 통일했다 — 다르면 테스트 규약에서 빠져 구멍이 된다
    (260806 Codex R18 P1: 법인전환이 1인자라 두 테스트 목록에서 누락돼 있었다). */
+const incSmallFinancialTotal = eval('('+fs.readFileSync(SRC('ReportIncome.jsx'),'utf8').match(/function incSmallFinancialTotal\(answers\) \{[\s\S]*?\n\}/)[0]+')');
 const incFallbackGaps = loadGapFn('ReportIncome.jsx', 'incFallbackGaps');
 const corpFallbackGaps = loadGapFn('ReportCorporate.jsx', 'corpFallbackGaps');
 const compFallbackGaps = loadGapFn('ReportComprehensive.jsx', 'compFallbackGaps');

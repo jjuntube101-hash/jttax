@@ -67,6 +67,13 @@ const INC_QS = [
     placeholder: '예: 0 (없으면 0)',
   },
   {
+    id: 'ordinaryWithholding', tier: 'quick', section: '금융소득 원천징수',
+    q: '입력한 이자·배당은 모두 국내에서 일반세율로 원천징수된 조건부 종합과세 금융소득인가요?',
+    sub: '금융기관 원천징수 내역을 기준으로 확인해 주세요. 국내에서 원천징수되지 않은 소득이나 별도 특례가 적용되는 소득은 따로 검토해야 합니다.',
+    opts: [['yes', '예, 모두 확인했습니다'], ['unknown', '아니오 또는 확인이 필요합니다']],
+    showIf: a => incSmallFinancialTotal(a),
+  },
+  {
     id: 'dividendType',
     tier: 'quick',
     section: '금융소득',
@@ -129,9 +136,16 @@ const INC_QS = [
 /* 불확정 입력 차단 — 종소세는 «간이 폴백»이 없어 ②층(폴백 한계)이 필요 없다.
    여기 있는 건 «엔진이 있어도 못 메우는» 것뿐이다. 다른 계산기와 시그니처를 맞춰
    같은 규약(runAnalysis 게이트 + 렌더 조기 반환)으로 쓴다. */
+function incSmallFinancialTotal(answers) {
+  const total = (Number(answers.interestIncome) || 0) + (Number(answers.dividendIncome) || 0);
+  return total > 0 && total <= 20000000;
+}
+
 function incFallbackGaps(answers, calc) {
   const dividend = Number(answers.dividendIncome) || 0;
   return window.jtFallbackGaps([
+    { when: incSmallFinancialTotal(answers) && answers.ordinaryWithholding !== 'yes',
+      why: '금융소득의 국내 원천징수 여부와 적용 세율을 확인해야 분리과세 여부를 판단할 수 있습니다.' },
     { when: dividend > 0 && answers.dividendType === 'mixed_grossup' && (answers.grossupEligible == null || String(answers.grossupEligible).trim() === '' || !Number.isSafeInteger(Number(answers.grossupEligible)) || Number(answers.grossupEligible) < 0 || Number(answers.grossupEligible) > dividend),
       why: '배당가산 대상·비대상 국내 배당의 금액을 나눠야 합니다. 원천징수영수증을 확인하고 배당가산 대상 금액을 입력해 주세요.' },
     /* ★ foreign 도 막는다 — 260806 엔진 실측: foreign_tax_paid·foreign_tax_credit 어느 이름으로
@@ -203,7 +217,8 @@ function incKoreanAmount(n) {
 
 /* 계산이 반영하지 못한 것 — 접수 메일 위쪽에 따로 찍힌다 (261101). 직원이 결과 금액을
    그대로 안내하지 않도록, 화면의 ※ 안내와 같은 내용을 메일에도 싣는다. */
-function buildIncomeCaveats(answers) {
+function buildIncomeCaveats(answers, calc) {
+  if (calc?.separateOnly) return ['입력한 금융소득에 대한 일반 원천징수 예상액입니다.'];
   const C = ['총 세부담은 이미 낸 세금(근로소득 원천징수·3.3% 원천징수·중간예납) 차감 전 금액 — 실제 추가 납부·환급액은 다름'];
   if ((Number(answers.businessIncome) || 0) > 0) C.push('사업소득은 고객이 입력한 «소득금액(수입−경비)»을 그대로 썼음 — 매출 총액을 넣었는지 확인 필요');
   if (String(answers.context || '').trim()) C.push('고객 메모의 업종·공제·감면 항목(노란우산공제·기부금 등)은 계산에 반영 안 됨');
@@ -230,6 +245,12 @@ function buildIncomeDetail(answers, calc) {
   });
   if (calc.precise) {
     L.push('', '■ 계산 결과 (검증 엔진)');
+    if (calc.separateOnly) {
+      L.push('  · 금융소득 원천징수 (소득세): ' + formatWon(calc.determined));
+      L.push('  · 지방소득세: ' + formatWon(calc.local));
+      L.push('  · 예상 원천징수 합계: ' + formatWon(calc.total));
+      return L.join('\n');
+    }
     L.push('  · 과세표준: ' + formatWon(calc.taxBase));
     L.push('  · 산출세액: ' + formatWon(calc.calculated) + (calc.rate ? ' (' + calc.rate + ')' : ''));
     L.push('  · 결정세액(세액공제 반영): ' + formatWon(calc.determined));
@@ -250,27 +271,31 @@ function buildIncomeKakao(answers, calc) {
   L.push('· 근로 총급여: ' + formatWon(Number(answers.salaryIncome) || 0));
   if (calc.precise) {
     L.push('', '▶ 결과(추정)');
-    L.push('· 과세표준: ' + formatWon(calc.taxBase));
-    L.push('· 예상 총 세부담(종소세+지방세): ' + formatWon(calc.total));
+    if (calc.separateOnly) L.push('· 금융소득 원천징수 예상액(지방소득세 포함): ' + formatWon(calc.total));
+    else {
+      L.push('· 과세표준: ' + formatWon(calc.taxBase));
+      L.push('· 예상 총 세부담(종소세+지방세): ' + formatWon(calc.total));
+    }
   }
   L.push('', '상담 부탁드립니다.');
   return L.join('\n');
 }
 
 function IncomeTaxShare({calc}) {
+  const nationalLabel = calc.separateOnly ? '원천징수 소득세' : '종합소득세';
   const share = calc.total > 0 ? Math.max(0, Math.min(100, calc.determined / calc.total * 100)) : 0;
   const label = calc.total > 0 ? Math.round(share) + '%' : '0원';
   return (
     <figure className="jt-income-share">
-      <svg viewBox="0 0 280 238" role="img" aria-label={`예상 총세부담 ${formatWon(calc.total)} 중 종합소득세 ${formatWon(calc.determined)}, 지방소득세 ${formatWon(calc.local)}`}>
+      <svg viewBox="0 0 280 238" role="img" aria-label={`예상 총세부담 ${formatWon(calc.total)} 중 ${nationalLabel} ${formatWon(calc.determined)}, 지방소득세 ${formatWon(calc.local)}`}>
         <rect width="280" height="238" fill="#e8ede6" />
         <circle cx="140" cy="119" r="82" fill="none" stroke={calc.total > 0 ? '#b67b40' : '#c9d4cc'} strokeWidth="28" />
         {share > 0 && <circle cx="140" cy="119" r="82" fill="none" stroke="#245648" strokeWidth="28"
           pathLength="100" strokeDasharray={share + ' ' + (100 - share)} transform="rotate(-90 140 119)" />}
-        <text x="140" y="113" textAnchor="middle" className="jt-chart-label">{calc.total > 0 ? '종합소득세 비중' : '총세부담'}</text>
+        <text x="140" y="113" textAnchor="middle" className="jt-chart-label">{calc.total > 0 ? nationalLabel + ' 비중' : '총세부담'}</text>
         <text x="140" y="145" textAnchor="middle" className="jt-chart-value">{label}</text>
       </svg>
-      <dl><div><dt>종합소득세</dt><dd>{formatWon(calc.determined)}</dd></div><div><dt>지방소득세</dt><dd>{formatWon(calc.local)}</dd></div></dl>
+      <dl><div><dt>{nationalLabel}</dt><dd>{formatWon(calc.determined)}</dd></div><div><dt>지방소득세</dt><dd>{formatWon(calc.local)}</dd></div></dl>
     </figure>
   );
 }
@@ -344,7 +369,12 @@ function JTReportIncome({ setRoute, onBack }) {
   const safeStep = Math.min(step, total - 1);
   const cur = visibleQs[safeStep];
   const isLast = safeStep === total - 1;
-  const setAns = (id, v) => setAnswers(a => ({ ...a, [id]: v }));
+  const setAns = (id, v) => setAnswers(a => {
+    if (a[id] === v) return a;
+    const next = {...a, [id]: v};
+    if (id === 'interestIncome' || id === 'dividendIncome') delete next.ordinaryWithholding;
+    return next;
+  });
 
   const canNext = () => {
     if (!cur) return false;
@@ -420,6 +450,7 @@ function JTReportIncome({ setRoute, onBack }) {
         // 수정 260628(INCOME-R2-01): 엔진 오류바디/부분응답 검증(세액0 거짓표시 방지).
         if (window.jtValidCalc(c, ['과세표준', '산출세액', '결정세액', '지방소득세', '총세부담'])) {
           calc.taxBase = c['과세표준'] || 0;
+          calc.separateOnly = c['비과세여부'] === true && incSmallFinancialTotal(answers);
           calc.calculated = c['산출세액'] || 0;
           calc.determined = c['결정세액'] || 0;
           calc.local = c['지방소득세'] || 0;
@@ -507,15 +538,16 @@ function JTReportIncome({ setRoute, onBack }) {
                   </div>
                 )}
                 <div className="jt-report-result__grade jt-grade-mid">
-                  <div className="jt-report-result__grade-label">1년치 예상 종합소득세 (추정)</div>
+                  <div className="jt-report-result__grade-label">{calc.separateOnly ? '금융소득 예상 원천징수세액 (지방소득세 포함)' : '1년치 예상 종합소득세 (지방소득세 포함)'}</div>
                   <div className="jt-report-result__grade-val">{formatWon(calc.total)}</div>
-                  <p>과세표준 {formatWon(calc.taxBase)} · 적용세율 {calc.rate || '-'}</p>
-                  <div style={{ marginTop: 8, fontSize: 13, lineHeight: 1.55, color: '#b8860b' }}>※ <strong>이미 낸 세금(프리랜서 3.3% 원천징수·중간예납·직장인 연말정산)을 빼기 전</strong> 1년치 산정액입니다. 5월에 실제로 더 내실 돈은 이보다 적고, 이미 낸 세금이 더 많으면 환급받습니다. 정확한 추가납부·환급액은 상담에서 확인하세요.</div>
+                  {!calc.separateOnly && <p>과세표준 {formatWon(calc.taxBase)} · 적용세율 {calc.rate || '-'}</p>}
+                  {incSmallFinancialTotal(answers) && <p>{calc.separateOnly ? '입력한 금융소득은 원천징수로 과세가 끝납니다.' : '일반 원천징수 금융소득과 그 원천징수세액은 위 종합소득세 금액에서 제외했습니다.'}</p>}
+                  {!calc.separateOnly && <div style={{ marginTop: 8, fontSize: 13, lineHeight: 1.55, color: '#b8860b' }}>프리랜서 원천징수·중간예납·연말정산 등으로 이미 낸 세금을 빼기 전의 연간 산정액입니다.</div>}
                 </div>
 
-                {report.quick && <p>소득금액만으로 계산한 예상 세액입니다. 부양가족과 공제를 입력하면 이를 반영해 다시 계산합니다.</p>}
+                {report.quick && !calc.separateOnly && <p>소득금액만으로 계산한 예상 세액입니다. 부양가족과 공제를 입력하면 이를 반영해 다시 계산합니다.</p>}
                 <div className="jt-income-actions">
-                  {report.quick && <button className="jt-btn jt-btn--primary" onClick={goDetail}>공제 넣어 정확히 계산 →</button>}
+                  {report.quick && <button className="jt-btn jt-btn--primary" onClick={goDetail}>{calc.separateOnly ? '추가 소득·공제 입력 →' : '공제 넣어 정확히 계산 →'}</button>}
                   <button className="jt-btn jt-btn--ghost" onClick={() => document.getElementById('jt-income-breakdown').focus()}>계산 내역 보기</button>
                 </div>
               </div>
@@ -531,12 +563,18 @@ function JTReportIncome({ setRoute, onBack }) {
                 <details className="jt-income-detail" data-income-print><summary>계산 항목별 금액 보기</summary>
                   <table className="jt-report-calc" aria-labelledby="jt-income-breakdown">
                     <tbody>
+                      {calc.separateOnly ? <React.Fragment>
+                        <tr><th>원천징수 소득세</th><td>{formatWon(calc.determined)}</td></tr>
+                        <tr><th>지방소득세</th><td>{formatWon(calc.local)}</td></tr>
+                        <tr><th>예상 원천징수 합계</th><td>{formatWon(calc.total)}</td></tr>
+                      </React.Fragment> : <React.Fragment>
                       {['연금소득금액','추가공제','보험료공제','배당세액공제'].map(key => typeof (calc.detail || {})[key] === 'number' ? <tr key={key}><th>{key}</th><td>{formatWon(calc.detail[key])}</td></tr> : null)}
                       <tr><th>과세표준</th><td>{formatWon(calc.taxBase)}</td></tr>
                       <tr><th>산출세액 {calc.rate ? `(${calc.rate})` : ''}</th><td>{formatWon(calc.calculated)}</td></tr>
                       <tr><th>결정세액 (세액공제 반영)</th><td>{formatWon(calc.determined)}</td></tr>
                       <tr><th>지방소득세 (10%)</th><td>{formatWon(calc.local)}</td></tr>
                       <tr style={{ background: '#f0f7f3' }}><th><strong>총 세부담</strong></th><td><strong>{formatWon(calc.total)}</strong></td></tr>
+                      </React.Fragment>}
                     </tbody>
                   </table>
                 </details>
@@ -557,14 +595,14 @@ function JTReportIncome({ setRoute, onBack }) {
                 )}
 
 
-                <details className="jt-income-detail" data-income-print><summary>추가로 확인할 공제 항목</summary>
+                {!calc.separateOnly && <details className="jt-income-detail" data-income-print><summary>추가로 확인할 공제 항목</summary>
                   <ul style={{ margin: 0, paddingLeft: 18, lineHeight: 1.7, fontSize: 14 }}>
                     <li><strong>연금저축·IRP</strong>: 위에 입력하셨으면 이미 반영됐습니다. 미가입이면 연 900만원까지 12~15% 세액공제(소득세법 §59의3) — 사업자·프리랜서에게 효과가 가장 큰 절세입니다.</li>
                     <li><strong>노란우산공제</strong>: 소상공인·사업자 소득공제(소득 구간별 한도). 본 계산에는 미반영 — 상담에서 반영.</li>
                     <li><strong>의료비·기부금·교육비·중소기업특별세액감면</strong>: 요건 충족 시 추가 절세. 본 계산에는 미반영이니 상담에서 확인하세요.</li>
                     <li><strong>장부 작성(기장)</strong>: 장부 없이 추계신고하면 무기장가산세가 붙을 수 있고, 간편장부대상자가 복식부기로 기장하면 기장세액공제(산출세액 20%·한도 100만)를 받습니다(소득세법 §56의2). 업종별 경비율·기장 유불리는 상담에서 따져 드립니다.</li>
                   </ul>
-                </details>
+                </details>}
 
                 {calc.engineVersion && (!calc.calculationReview || calc.calculationReview.can_share === true) && (
                   <details className="jt-income-detail" data-income-print>
@@ -576,7 +614,7 @@ function JTReportIncome({ setRoute, onBack }) {
                 <button type="button" className="jt-btn jt-btn--ghost" onClick={() => { inputSession.invalidate(); setCreditMode(true); }}>공제·이월 원장 계산</button>
                 <p className="jt-report-shell__privacy">{window.JT_PRIVACY_NOTE.engine}</p>
               </div>
-              <IncomeTaxStages calc={calc} />
+              {!calc.separateOnly && <IncomeTaxStages calc={calc} />}
             </div>
           </div>
         </section>
@@ -591,10 +629,10 @@ function JTReportIncome({ setRoute, onBack }) {
                 quick={report.quick}
                 reportType="종합소득세 계산"
                 reportTag="BOOKKEEPING"
-                reportSummary={`과세표준 ${formatWon(calc.taxBase)} · 예상 총부담 ${formatWon(calc.total)} (이미 낸 세금 차감 전)`}
+                reportSummary={calc.separateOnly ? `금융소득 예상 원천징수세액 (지방소득세 포함) ${formatWon(calc.total)}` : `과세표준 ${formatWon(calc.taxBase)} · 예상 총부담 ${formatWon(calc.total)} (이미 낸 세금 차감 전)`}
                 reportDetail={buildIncomeDetail(answers, calc)}
                 reportNotes={answers.context}
-                reportCaveats={buildIncomeCaveats(answers)}
+                reportCaveats={buildIncomeCaveats(answers, calc)}
                 kakaoSummary={buildIncomeKakao(answers, calc)}
                 setRoute={setRoute}
               />

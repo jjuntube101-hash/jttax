@@ -90,11 +90,16 @@ window.JT_CRYPTO_2027 = {
      합계방식  필요경비 1.01억 · 소득 1.99억 · 세액 43,230,000  (2,178만원 과다)
    → 종목별 행(rows)으로 받아 «행마다» max(실제취득, 2026말시가)를 적용하고 합산한다.
       2026년 이전 보유분과 이후 취득분이 섞이는 경우도 행마다 heldBefore 를 둬 표현한다. */
+function crRowHasInput(row) {
+  if (!row) return false;
+  const estimate = row.heldBefore === 'no' && row.estimate === 'yes';
+  return [row.name, row.sale, !estimate ? row.acq : '', !estimate ? row.fee : '',
+    row.heldBefore !== 'no' ? row.mkt2026 : ''].some(v => String(v ?? '').trim() !== '');
+}
+
 function crCalc(input) {
   const C = window.JT_CRYPTO_2027;
-  const rows = (Array.isArray(input.rows) ? input.rows : []).filter(
-    (r) => r && (crNum(r.sale) > 0 || crNum(r.acq) > 0)
-  );
+  const rows = (Array.isArray(input.rows) ? input.rows : []).filter(crRowHasInput);
   /* ⚠️ 종목 단위 불변식은 «계산부»가 지켜야 한다. 화면에만 두면 이 함수가 window 로
      공개돼 있어 검증을 건너뛰고 불린다 — 실제로 그랬다 (260805 R30 P2).
      같은 종목이 두 줄로 나뉘면 §37⑥(같은 종류 «전체»의 총양도가액 × 50%)·시행령 §88①
@@ -102,9 +107,9 @@ function crCalc(input) {
      ※ 여기서는 «중복»만 본다. 「취득가액을 넣었는가」 같은 완성도 검사까지 넣으면
        취득가액 0원(무상취득 가정) 같은 정당한 계산까지 막힌다. */
   const dup = crDuplicateName(rows);
-  if (dup) {
+  if (dup || rows.some(r => crNum(r.sale) <= 0)) {
     return {
-      error: `같은 종목이 두 줄에 있습니다: 「${dup}」 — 종목당 한 줄로 합쳐 주세요.`,
+      error: dup ? `같은 종목이 두 줄에 있습니다: 「${dup}」 — 종목당 한 줄로 합쳐 주세요.` : '입력 중인 종목의 판 금액을 확인해 주세요.',
       lines: [], sale: 0, expense: 0, income: 0, belowMinimum: true, taxBase: 0,
       shielded: 0, deemedApplies: false, estimateApplies: false,
       tax: 0, local: 0, total: 0, effRate: 0, canSellIn2026: false, gainIfSoldIn2026: 0,
@@ -171,19 +176,19 @@ window.jtCrCalc = crCalc;
       것만 막고», 나머지는 체크박스 옆 경고와 안내문으로 알린다. */
 function crNameKey(name) { return String(name || '').trim().replace(/\s+/g, '').toLowerCase(); }
 function crDuplicateName(rows) {
-  const seen = {};
+  const seen = new Set();
   for (const r of (Array.isArray(rows) ? rows : [])) {
     const raw = String((r && r.name) || '').trim();
     if (!raw) continue;                      // 이름 없는 줄은 여기서 판정하지 않는다
     const k = crNameKey(raw);
-    if (seen[k]) return raw;
-    seen[k] = true;
+    if (seen.has(k)) return raw;
+    seen.add(k);
   }
   return null;
 }
 
 function crValidateRows(rows) {
-  const filled = (Array.isArray(rows) ? rows : []).filter((r) => r && (crNum(r.sale) > 0 || crNum(r.acq) > 0));
+  const filled = (Array.isArray(rows) ? rows : []).filter(crRowHasInput);
   if (!filled.length) return '판 금액과 산 금액을 넣어 주세요.';
   if (filled.length > 1) {
     for (let i = 0; i < filled.length; i++) {
@@ -295,7 +300,7 @@ function CrRows({ rows, setRows }) {
             <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start', marginTop: 11, fontSize: 12.5, color: '#5a5449', lineHeight: 1.6, cursor: 'pointer' }}>
               <input type="checkbox" checked={r.estimate === 'yes'} style={{ marginTop: 3 }}
                 onChange={(e) => upd(i, 'estimate', e.target.checked ? 'yes' : 'no')} />
-              <span>산 가격을 <strong>증명할 수 없다</strong> (거래소 밖에서 받아 장부·증빙이 없음)
+              <span>거래소 밖에서 취득해 장부·증빙이 없거나 국세청장이 고시한 사유로 <strong>실제 취득가액을 확인하기 어렵습니다</strong>
                 <br /><span style={{ color: '#7b756b' }}>→ 판 금액의 50%를 필요경비로 봅니다(소득세법 §37⑥·시행령 §88⑤). 이 경우 수수료는 따로 빼지 않습니다.
                 <br />★ 이 선택은 <strong>그 종목 «전체»</strong>에 적용됩니다 — 같은 코인을 증빙 있는 몫과 없는 몫으로 나눠 넣으면 안 됩니다. 그 종목의 그 해 매도액을 한 줄에 합쳐 넣으세요.</span></span>
             </label>
@@ -480,7 +485,7 @@ function JTReportCrypto({ setRoute, setSubRoute, onBack }) {
             <li><strong>같은 해 손실은 상계되지만, 다음 해로 이월하는 규정은 없습니다.</strong> 손해 본 거래도 매도액·취득가액에 함께 넣으면 자동으로 상계됩니다. 손익이 큰 해에는 실현 시점 관리가 중요합니다.</li>
             <li>★ <strong>코인을 코인으로 바꿔도 과세됩니다.</strong> 현금화해야만 세금이 나오는 것이 아닙니다. 비트코인을 이더리움으로 교환하면 그 시점에 비트코인을 판 것으로 보고, 교환 기준이 된 코인의 가액과 교환비율로 금액을 정합니다({C.articles.swap}). <strong>이 계산기는 교환 거래를 계산하지 않으니</strong>, 교환한 적이 있다면 그 거래는 따로 확인하셔야 합니다.</li>
             <li><strong>같은 코인을 여러 번 나눠 샀다면 「총평균법」입니다.</strong> 먼저 산 것부터 판 것으로 보는(선입선출) 방식이 아니라, <strong>그 코인 전체의 평균 취득단가</strong>로 계산합니다({C.articles.average}). 이 계산기에는 «실제 산 금액» 칸에 그 평균 단가 기준 금액을 넣으세요.</li>
-            <li><strong>산 가격을 증명할 수 없으면 판 금액의 50%를 필요경비로 인정받을 수 있습니다.</strong> 거래소를 통하지 않고 받아 장부·증빙이 없는 2027년 이후 취득분에 한합니다({C.articles.estimate}). 이 경우 수수료는 따로 빼지 않습니다.</li>
+            <li><strong>2027년 이후 취득분은 요건을 충족하면 판 금액의 50%를 필요경비로 선택할 수 있습니다.</strong> 거래소 밖에서 취득해 장부·증빙으로 취득가액을 확인하기 어렵거나, 국세청장이 고시한 사유에 해당하는 경우입니다({C.articles.estimate}). 이 경우 수수료는 따로 빼지 않습니다.</li>
             <li><strong>상속·증여는 지금도 과세됩니다.</strong> 양도 과세 시행과 무관하게, 가상자산을 물려주거나 받으면 현행 상속세및증여세법에 따라 평가·과세됩니다.</li>
           </ul>
         </section>
@@ -489,7 +494,7 @@ function JTReportCrypto({ setRoute, setSubRoute, onBack }) {
           <strong style={{ display: 'block', marginBottom: 6 }}>이 계산에 반영하지 않은 것</strong>
           <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.7 }}>
             <strong>가상자산 간 교환</strong>(코인↔코인 — 과세 대상이지만 이 계산기는 계산하지 않습니다. 시행령 §88③), 같은 코인을 여러 번 나눠 산 경우의 <strong>총평균법 자동 계산</strong>(시행령 §88① — 평균 단가는 직접 계산해 넣으셔야 합니다), 대여(스테이킹·렌딩) 소득, 채굴·에어드랍·하드포크로 무상 취득한 코인의 취득가액 평가, NFT 해당 여부는 반영하지 않았습니다.
-            2026.12.31 시가는 국세청장이 고시하는 사업자의 2027년 1월 1일 0시 공시가격 평균으로 정해지므로(시행령 §88②), 지금 넣으신 값과 다를 수 있습니다.
+            2026년 말 시가는 국세청장이 고시한 사업자가 취급하는 종목이면 해당 사업장들의 2027년 1월 1일 0시 공시가격 평균을, 그 밖의 종목이면 해당 가상자산사업장의 같은 시각 공시가격을 사용합니다(시행령 §88②).
             <strong> 종목 구분은 입력하신 이름으로만 판단합니다</strong> — 같은 코인을 「BTC」와 「비트코인」처럼 다르게 적어 두 줄로 나누면 다른 종목으로 계산되니, 한 종목은 반드시 한 줄에 넣으세요.
             국세청장 고시로 정해질 세부사항이 남아 있어 실제 시행 시 계산이 달라질 수 있습니다.
           </p>

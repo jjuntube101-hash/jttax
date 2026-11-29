@@ -214,6 +214,12 @@ eq('C13b 서로 다른 종목이면 정상 계산', CR0({ rows: [
   { name: '이더리움', sale: '100000000', acq: '50000000', heldBefore: 'no' },
 ] }).error || null, null);
 
+const completeRow = {name:'A',sale:'21000000',acq:'10000000',mkt2026:'12000000'};
+eq('추가한 빈 행은 계산을 막지 않음', window.jtCrValidateRows([completeRow, {}]), null);
+for (const partial of [{name:'B'}, {name:'B',fee:'27000'}, {name:'B',mkt2026:'9000000'}]) {
+  eq('작성 중인 둘째 종목을 누락하지 않음', !!window.jtCrValidateRows([completeRow,partial]), true);
+  eq('공개 계산 함수도 미완료 종목을 거절', !!CR0({rows:[completeRow,partial]}).error, true);
+}
 console.log('\n════ CASE 13: 공개 함수 방어 — 음수 (R26) ════');
 chk('C13 음수 매도가는 0으로', CR({ rows: [{ sale: '-100000000', acq: '1', heldBefore: 'no' }] }).sale, 0);
 

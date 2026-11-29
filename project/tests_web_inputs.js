@@ -2,7 +2,14 @@ const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('ass
 let checks=0;const cases=[];
 function test(n,f){f();checks++;console.log('PASS '+n);}
 function load(file,names){const s=fs.readFileSync(path.join(__dirname,'src',file),'utf8'),ast=parser.parse(s,{sourceType:'script',plugins:['jsx']});const c=vm.createContext({window:{jtLaw:(_k,v)=>v,jtFallbackGaps:r=>r.filter(x=>x.when).map(x=>x.why)},Number,Math,String,Object});vm.runInContext(ast.program.body.filter(n=>names.includes(n.id?.name)||n.type==='VariableDeclaration'&&n.declarations.some(d=>names.includes(d.id?.name))).map(n=>s.slice(n.start,n.end)).join('\n')+'\nglobalThis.api={'+names.join(',')+'}',c);return c.api;}
-const inc=load('ReportIncome.jsx',['incomeExtraInputs','incFallbackGaps','INC_QS']);
+const inc=load('ReportIncome.jsx',['incomeExtraInputs','incFallbackGaps','incSmallFinancialTotal','INC_QS']);
+test('small ordinary financial income requires confirmation at the inclusive threshold',()=>{
+  for(const interestIncome of [19999999,20000000]) {
+    assert(inc.incFallbackGaps({interestIncome},{}).length);
+    assert.equal(inc.incFallbackGaps({interestIncome,ordinaryWithholding:'yes'},{}).length,0);
+  }
+  assert.equal(inc.incSmallFinancialTotal({interestIncome:20000001}),false);
+});
 const vat=load('ReportVat.jsx',['vatExtraInputs','VAT_QS']);
 const gift=load('ReportGift.jsx',['mapAnswersToGift','giftAmount','giftPriorDedGiven']);
 const inh=load('ReportInheritance.jsx',['mapAnswersToInheritance','inhChildCount','inhPriorGiftDropped']);

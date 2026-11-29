@@ -114,7 +114,7 @@ const GIFT_QS = [
     tier: 'quick',
     section: '당사자',
     q: '받는 분(수증자)의 나이는? (만 나이)',
-    sub: '만 19세 미만이면 미성년자로, 직계존속(부모·조부모)에게서 받는 증여재산공제가 2천만원으로 줄어듭니다(§53①2호).',
+    sub: '만 19세 미만이면 미성년자로, 직계존속(부모·조부모)에게서 받는 증여재산공제가 2천만원으로 줄어듭니다(제53조제2호).',
     showIf: (a) => a.relationship === '직계존속',
     numeric: true,
     placeholder: '예: 30',
@@ -653,7 +653,8 @@ function giftCalcFromEngine(ej, inputValue) {
     giftValue: mj['증여재산가액'] != null ? mj['증여재산가액'] : inputValue,
     giftCredit: mj['납부세액공제'] || 0,
     ...(mj['외국납부세액공제'] > 0 ? {foreignCredit: mj['외국납부세액공제']} : {}),
-    nonTaxableMsg: c['비과세여부'] ? '증여재산공제 범위 내로 납부할 증여세가 없습니다(과세최저한).' : null,
+    nonTaxableMsg: c['비과세여부'] ? (c['과세표준'] === 0 ? '과세표준이 0원이어서 납부할 증여세가 없습니다.' :
+      c['과세표준'] < 500000 ? '과세표준이 50만원 미만이어서 증여세를 부과하지 않습니다.' : null) : null,
     steps: c['단계별계산'] || [],
     engineWarnings: c['경고사항'] || [],   // 엔진이 알리는 가정·경고([확인 필요] 등) — 결과 화면에 그대로 보인다
   };
@@ -940,7 +941,7 @@ function JTReportGift({ setRoute, onBack }) {
         commentary = {
           headline: isBurdened ? '부담부증여는 증여세·양도세·취득세가 함께 발생합니다.' : '증여세는 10년 합산·관계별 공제가 핵심입니다.',
           cautions: [
-            { title: '10년 합산', detail: '같은 분께 10년 내 받은 증여는 합산 과세됩니다(§47②). 과거 증여를 빠뜨리지 마세요.' },
+            { title: '10년 합산', detail: '동일인에게서 이번 증여 전 10년 이내에 받은 합산 대상 증여재산가액이 1천만원 이상이면 이번 증여에 가산합니다. 증여자가 직계존속이면 그 배우자를 포함합니다(상속세 및 증여세법 제47조제2항).' },
             isBurdened ? { title: '채무 입증', detail: '가족 간 채무는 객관적 입증서류가 없으면 인정되지 않아 전액 증여로 과세될 수 있습니다(§47③).' }
                        : { title: '평가액', detail: '단독주택·토지는 공시가격보다 시가(감정가)가 높게 평가될 수 있어 감정평가 검토가 필요합니다.' },
           ],
@@ -1107,7 +1108,7 @@ function JTReportGift({ setRoute, onBack }) {
               <table className="jt-report-calc">
                 <tbody>
                   {calc.steps.map((s, i) => (
-                    <tr key={i}><th><JTCalculationStepLabel step={s} /></th><td>{formatStepValue(s['항목'], s['금액'])}</td></tr>
+                    <tr key={i}><th><JTCalculationStepLabel step={s} formatArticle={value => value.replace(/§53①([1-4])호/g, '제53조제$1호')} /></th><td>{formatStepValue(s['항목'], s['금액'])}</td></tr>
                   ))}
                 </tbody>
               </table>

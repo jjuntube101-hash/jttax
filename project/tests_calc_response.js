@@ -256,7 +256,7 @@ const grossupExpr = incomeSrc.match(/is_dividend_grossup:\s*([^,\n]+)/)[1];
 for (const [dividendType, expected] of [['domestic', true], ['domestic_other', false], ['foreign', false]]) {
   check(vm.runInNewContext(grossupExpr, { dividend: 30000000, answers: { dividendType } }), expected, 'dividend classification ' + dividendType);
 }
-const gapMatch = incomeSrc.match(/function incFallbackGaps[\s\S]*?\n}\r?\n/)[0];
+const gapMatch = incomeSrc.match(/function incSmallFinancialTotal[\s\S]*?function incFallbackGaps[\s\S]*?\n}\r?\n/)[0];
 const gapCtx = { window: { jtFallbackGaps: rows => rows.filter(r => r.when).map(r => r.why) } };
 vm.runInNewContext(gapMatch, gapCtx);
 check(gapCtx.incFallbackGaps({ dividendIncome: '30000000', dividendType: 'mixed_grossup' }, {}).length, true, 'mixed eligible dividends need allocation');

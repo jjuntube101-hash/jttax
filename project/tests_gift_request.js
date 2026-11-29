@@ -222,7 +222,11 @@ console.log('════ giftCalcFromEngine — 엔진 값을 그대로 옮긴�
     [true, 0, 0, 0, 0, 30000000, [], []], '선택 키(납부세액공제·단계·경고)가 없으면 0·빈 목록, 증여재산가액은 입력 금액으로 대신한다');
   const noCredit = plain(F.giftCalcFromEngine({ calc: { 과세표준: 1, 산출세액: 1, 세액: 1 } }, 1));
   eq([noCredit.precise, noCredit.engineState, 'filingCredit' in noCredit, 'genSkipSurcharge' in noCredit], [false, 'down', false, false], '신고세액공제·세대생략할증이 없으면 0 으로 메우지 않고 연결 실패(down)');
-  eq(bare.nonTaxableMsg, '증여재산공제 범위 내로 납부할 증여세가 없습니다(과세최저한).', '비과세여부 → 안내 문구');
+  eq(bare.nonTaxableMsg, '과세표준이 0원이어서 납부할 증여세가 없습니다.', '과세표준 0원 안내');
+  for (const base of [1000, 499999, 500000]) {
+    const result = F.giftCalcFromEngine({ calc: { ...OKCALC, 과세표준: base, 비과세여부: base < 500000 } }, 50000000 + base);
+    eq(String(result.nonTaxableMsg).includes('50만원 미만'), base < 500000, '과세최저한 안내 ' + base);
+  }
   for (const c of [{ ...OKCALC, 상태: 'needs_input', 오류: '입력 부족' }, { ...OKCALC, 상태: 'unsupported' }, { ...OKCALC, 오류: 'x' }]) {
     const r = plain(F.giftCalcFromEngine({ calc: c }, 1));
     eq([r.precise, r.engineState, 'totalTax' in r, 'taxBase' in r, 'giftValue' in r], [false, 'refused', false, false, false], '거부 응답에는 금액 필드가 없다');
