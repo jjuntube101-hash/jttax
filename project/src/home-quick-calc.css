@@ -1,0 +1,4 @@
+.rn-quick-calc-link { color: var(--rn-brand); text-decoration: underline; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font-size: 14px; }
+.rn-quick-calc { grid-column: 1 / -1; border-block: 1px solid var(--rn-soft); scroll-margin-top: 96px; }
+.rn-quick-calc summary { padding-block: 12px; font-weight: 650; color: var(--rn-brand); cursor: pointer; }
+.rn-quick-calc .jt-brandmoment__tool { max-width: 640px; padding: 12px 0 24px; }

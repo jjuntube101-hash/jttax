@@ -1,7 +1,7 @@
 {
   "project/dist/app.js": {
-    "v": "209",
-    "sha256": "a84a522aa16f558e039b45a0739f70b97ee6a27a5a7ca341347b07049dd53721"
+    "v": "210",
+    "sha256": "d5ba78a1809c16162494eaa29a5d235cc416b45ed271f079d5f0462da122d908"
   },
   "project/src/styles.css": {
     "v": "34",
@@ -11,9 +11,9 @@
     "v": "54",
     "sha256": "deea2b11f70364be2c8de359dbea2fa694ca9c453203b3298310d15e29bc9f62"
   },
-  "project/src/welcome-film.css": {
+  "project/src/home-quick-calc.css": {
     "v": "1",
-    "sha256": "84ce2b2d98f2e432f790158b43c1492e3a31f6c0982ca4030512b950f65323bc"
+    "sha256": "844e8f830006dcb0a6f5ca085d1d0737ae29f305cf71e3bbeea075dd7a70a27e"
   },
   "project/src/renewal.css": {
     "v": "8",
