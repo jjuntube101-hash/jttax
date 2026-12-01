@@ -6,6 +6,7 @@ tag: "INSIGHT · LEGACY"
 excerpt: "거주 개인의 가상자산 양도·대여소득 과세 시행 예정일, 기존 보유분의 의제취득가액, 실제 취득가액 확인이 어려운 경우의 필요경비 조건을 정리합니다."
 slug: virtual-asset-tax-2027
 author: "제이티 세무법인"
+personalReview: none
 ---
 
 ## 들어가며

@@ -6,6 +6,7 @@ tag: "INSIGHT · CONSULT"
 excerpt: "재산세·종부세의 과세기준일은 6월 1일입니다. 그날의 사실상 소유자, 재산세 납부 일정과 조례 예외, 종부세의 주택분 공제를 확인합니다."
 slug: property-holding-tax-june1
 author: "제이티 세무법인"
+personalReview: none
 ---
 
 ## 들어가며

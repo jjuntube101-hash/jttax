@@ -6,6 +6,7 @@ tag: "INSIGHT · CORPORATE TAX"
 excerpt: "법인전환 개인사업자 세금 비교, 세율만 보면 함정입니다. 사업 이익 2억 원 기준 종합소득세 6,096만 원 vs 법인 전환 2,069만 원 차이와 전환 시기·손익분기 신호, 법인 전환 시뮬레이터로 두 숫자만 넣어 5초 만에 비교하는 법까지 정리했습니다."
 slug: corporate-conversion
 author: "제이티 세무법인"
+personalReview: none
 ---
 
 ## 들어가며

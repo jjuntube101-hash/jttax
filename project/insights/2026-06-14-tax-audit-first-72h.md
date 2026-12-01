@@ -6,6 +6,7 @@ tag: "INSIGHT · AUDIT"
 excerpt: "세무조사 통지서의 조사 대상·기간·송달일을 확인하고, 조사 연기와 재조사에 관한 통지 규정 및 납세자의 조력받을 권리를 정리합니다."
 slug: tax-audit-first-72h
 author: "제이티 세무법인"
+personalReview: none
 ---
 
 ## 통지서를 받으면 송달일과 조사 개시일을 먼저 기록하세요

@@ -6,6 +6,7 @@ tag: "INSIGHT · LEGACY"
 excerpt: "2026년 다주택 양도세 중과와 장기보유특별공제 적용을 확인합니다. 5월 9일까지의 양도와 계약·계약금 또는 토지거래허가를 거친 경과 거래를 나눕니다."
 slug: multi-house-cgt-surcharge-2026
 author: "제이티 세무법인"
+personalReview: none
 ---
 
 ## 들어가며

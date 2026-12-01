@@ -6,6 +6,7 @@ tag: "INSIGHT · LEGACY"
 excerpt: "배우자·직계존비속으로부터 증여받은 부동산의 이월과세 적용 기간과 증여자 사망·결정세액 비교 등 적용 제외 요건을 확인합니다."
 slug: spouse-gift-carryover-tax
 author: "제이티 세무법인"
+personalReview: none
 ---
 
 ## 들어가며

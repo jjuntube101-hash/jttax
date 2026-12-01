@@ -6,6 +6,7 @@ tag: "INSIGHT · ACQUISITION TAX"
 excerpt: "일반 유상취득의 취득세와 지방교육세를 가격별로 비교합니다. 주택 수와 지역에 따른 중과, 생애최초 감면 한도·추징 요건, 취득일과 신고기한을 함께 확인합니다."
 slug: acquisition-tax-rate-guide
 author: "제이티 세무법인"
+personalReview: none
 ---
 
 ## 들어가며

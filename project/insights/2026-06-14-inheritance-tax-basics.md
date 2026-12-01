@@ -6,6 +6,7 @@ tag: "INSIGHT · LEGACY"
 excerpt: "상속세 신고기한의 원칙과 외국 주소 예외, 일괄공제와 배우자공제의 관계, 배우자 상속재산 분할기한을 확인합니다."
 slug: inheritance-tax-basics
 author: "제이티 세무법인"
+personalReview: none
 ---
 
 ## 들어가며

@@ -6,6 +6,7 @@ tag: "INSIGHT · INCOME TAX"
 excerpt: "1주택 월세의 비과세 범위, 2·3주택 보증금의 간주임대료 기준과 연 수입 2,000만원 이하 분리과세 요건을 비교합니다."
 slug: housing-rental-income
 author: "제이티 세무법인"
+personalReview: none
 ---
 
 이 글은 한국 소득세법상 거주자 기준입니다.

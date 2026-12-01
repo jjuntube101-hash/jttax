@@ -6,6 +6,7 @@ tag: "INSIGHT · INHERITANCE TAX"
 excerpt: "일괄공제 5억원의 적용 방식, 배우자공제 최소 금액과 법정 분할 요건을 설명합니다. 사전증여가 없는 예시의 전제와 세액을 함께 확인합니다."
 slug: inheritance-tax-exemption-limit
 author: "제이티 세무법인"
+personalReview: none
 ---
 
 ## 들어가며

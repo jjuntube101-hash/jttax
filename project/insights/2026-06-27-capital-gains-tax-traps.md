@@ -6,6 +6,7 @@ tag: "INSIGHT · CAPITAL GAINS TAX"
 excerpt: "양도소득세 계산 방법을 1세대 1주택 비과세(12억)·장기보유특별공제(거주요건 최대 80%)·필요경비·다주택 중과 순서로 정리합니다. 직접 계산하다 자주 빠지는 함정 5가지와 양도세 계산기를 함께 안내합니다."
 slug: capital-gains-tax-traps
 author: "제이티 세무법인"
+personalReview: none
 ---
 
 ## 들어가며

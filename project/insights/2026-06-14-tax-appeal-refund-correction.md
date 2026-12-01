@@ -6,6 +6,7 @@ tag: "INSIGHT · APPEAL"
 excerpt: "직접 신고한 국세, 과세관청의 증액경정, 경정청구 거부를 구분해 경정청구와 불복의 대상·기한·기산점을 확인합니다."
 slug: tax-appeal-refund-correction
 author: "제이티 세무법인"
+personalReview: none
 ---
 
 ## 어떤 문서를 받았는지부터 확인합니다

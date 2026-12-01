@@ -6,6 +6,7 @@ tag: "INSIGHT · GIFT TAX"
 excerpt: "증여받는 사람의 관계별 공제 한도와 별도의 동일인 증여 합산을 구분합니다. 혼인·출산 공제와 세대생략 가산의 적용 요건도 확인합니다."
 slug: gift-tax-exemption-limit
 author: "제이티 세무법인"
+personalReview: none
 ---
 
 ## 들어가며

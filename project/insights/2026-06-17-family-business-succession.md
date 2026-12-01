@@ -6,6 +6,7 @@ tag: "INSIGHT · CONSULT"
 excerpt: "가업승계 증여특례의 과세가액 한도·특례세율과 가업상속공제의 공제 한도를 구분하고, 증여일과 상속개시일 이후의 사후관리 요건을 설명합니다."
 slug: family-business-succession
 author: "제이티 세무법인"
+personalReview: none
 ---
 
 ## 들어가며

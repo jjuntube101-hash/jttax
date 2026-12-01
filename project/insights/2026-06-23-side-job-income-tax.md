@@ -6,6 +6,7 @@ tag: "INSIGHT · INCOME TAX"
 excerpt: "둘 이상의 근무지에서 받은 급여의 합산 정산, 사업소득의 3.3% 원천징수와 기타소득 분리과세의 대상·요건을 설명합니다."
 slug: side-job-income-tax
 author: "제이티 세무법인"
+personalReview: none
 ---
 
 ## 들어가며

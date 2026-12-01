@@ -6,6 +6,7 @@ tag: "INSIGHT · LEGACY"
 excerpt: "일반 주택 매매 취득세율은 6억 원 이하 1%, 6억 원 초과~9억 원 이하 1~3%, 9억 원 초과 3%입니다. 지방교육세와 농어촌특별세, 다주택 중과와 일시적 2주택 예외, 취득세 신고기한을 확인합니다."
 slug: acquisition-tax-basics
 author: "제이티 세무법인"
+personalReview: none
 ---
 
 ## 들어가며
