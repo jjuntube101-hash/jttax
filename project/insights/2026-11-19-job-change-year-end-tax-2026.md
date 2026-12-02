@@ -45,9 +45,13 @@ heroCaption: 근무지별 급여 자료를 설명하기 위한 AI 생성 이미�
 
 ## 확인 근거와 관련 안내
 
-- [소득세법 제137조](https://www.law.go.kr/법령/소득세법/제137조) · [제138조](https://www.law.go.kr/법령/소득세법/제138조)
-- [소득세법 시행령 제197조](https://www.law.go.kr/법령/소득세법시행령/제197조)
-- [소득세법 제70조](https://www.law.go.kr/법령/소득세법/제70조) · [제73조](https://www.law.go.kr/법령/소득세법/제73조)
-- [국세청 연말정산 종합 안내](https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=238938&mi=2304)
+- [소득세법 제137조](https://www.law.go.kr/법령/소득세법/제137조) · [제138조](https://www.law.go.kr/법령/소득세법/제138조) [API 확인]
+- [소득세법 시행령 제197조](https://www.law.go.kr/법령/소득세법시행령/제197조) [API 확인]
+- [소득세법 제70조](https://www.law.go.kr/법령/소득세법/제70조) · [제73조](https://www.law.go.kr/법령/소득세법/제73조) [API 확인]
+- [국세청 연말정산 종합 안내](https://nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=238938&mi=2304) [웹검색 확인]
 
 2026년 11월 19일까지 공포된 규정을 바탕으로 작성했습니다. 전 회사 자료를 구하기 어렵거나 일반 근로소득과 다른 소득이 함께 있다면 [제이티 세무법인 상담](/consult.html)에서 근무처와 소득 종류를 알려 주세요.
+
+## 네이버 블로그에서 이어 읽기
+
+[이직 연말정산, 전 직장 원천징수영수증은 언제 챙길까요?](https://blog.naver.com/jt_tax/224501072789)
