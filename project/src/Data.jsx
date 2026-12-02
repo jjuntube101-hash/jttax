@@ -352,6 +352,8 @@ window.JT_DATA = {
 
   // 인사이트 칼럼 (자동 생성 — build-insights.mjs로 재생성됨. 직접 수정하지 마세요)
   insights: [
+    { slug: "inheritance-funeral-memorial-receipts", tag: "INSIGHT · INHERITANCE TAX", date: "2026.12.02", title: "상속세 장례비용, 장례식장과 봉안시설 영수증은 어떻게 나누나요?", excerpt: "거주자 상속의 장례비용은 장례에 직접 든 비용과 봉안시설·자연장지 사용료를 나눠 계산합니다. 항목별 한도와 신고 전에 챙길 영수증을 정리했습니다." },
+    { slug: "year-end-card-spend-exclusions-2026", tag: "INSIGHT · INCOME TAX", date: "2026.12.02", title: "연말정산 카드 소득공제 25%, 관리비·상품권 결제도 들어가나요?", excerpt: "총급여액의 25%는 법에서 인정하는 카드 등 사용금액의 기준입니다. 카드 명세에서 관리비·보험료·상품권을 구분하고 소득공제 대상 금액을 확인하는 방법을 정리했습니다." },
     { slug: "capital-gains-tenant-move-out-compensation", tag: "INSIGHT · CAPITAL GAINS TAX", date: "2026.12.01", title: "세입자에게 이사비를 줬다면 양도소득세 필요경비로 뺄 수 있나요?", excerpt: "주택을 비워 넘기기로 한 매매계약 때문에 매도인이 지급한 퇴거 합의금은 양도소득세 명도비용으로 검토합니다. 보증금 반환과 별도 지급분을 나눠 증빙하는 방법을 정리했습니다." },
     { slug: "year-end-csat-college-application-fees-2026", tag: "INSIGHT · INCOME TAX", date: "2026.12.01", title: "2026년 연말정산, 수능 응시료와 대학 입학전형료도 교육비인가요?", excerpt: "근로자가 2026년에 부담한 자녀의 법정 수능 응시수수료와 국내 대학 입학전형료는 교육비 세액공제 대상에 해당합니다. 결제 명세에서 전형료와 별도 비용을 구별하는 순서를 안내합니다." },
     { slug: "real-estate-transaction-cancellation-report", tag: "INSIGHT · CAPITAL GAINS TAX", date: "2026.11.29", title: "부동산 실거래 신고 뒤 계약이 해제됐다면 누가 해제 신고를 하나요?", excerpt: "신고한 부동산 매매계약이 해제되면 확정일과 최초 신고 주체를 먼저 확인합니다. 당사자·개업공인중개사의 해제 신고와 단독 신고 서류를 정리했습니다." },
