@@ -44,3 +44,7 @@ personalReview: none
 ## 근거
 
 [국세기본법 제45조의2](https://www.law.go.kr/법령/국세기본법/제45조의2), [제55조](https://www.law.go.kr/법령/국세기본법/제55조), [제56조](https://www.law.go.kr/법령/국세기본법/제56조), [제61조](https://www.law.go.kr/법령/국세기본법/제61조), [제66조](https://www.law.go.kr/법령/국세기본법/제66조), [제68조](https://www.law.go.kr/법령/국세기본법/제68조). 2026년 12월 1일 기준.
+
+## 네이버 블로그에서 이어 읽기
+
+[세무서 통지를 받았다면 받은 날짜와 제출 서류부터 어떻게 정리하나요?](https://blog.naver.com/jt_tax/224499410684)

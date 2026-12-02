@@ -41,3 +41,7 @@ personalReview: none
 ## 근거
 
 [국세기본법 제81조의4](https://www.law.go.kr/법령/국세기본법/제81조의4), [제81조의5](https://www.law.go.kr/법령/국세기본법/제81조의5), [제81조의7](https://www.law.go.kr/법령/국세기본법/제81조의7), [제81조의15](https://www.law.go.kr/법령/국세기본법/제81조의15), [대법원 판결 원문](https://www.law.go.kr/LSW/precInfoP.do?precSeq=186499). 2026년 12월 1일 기준.
+
+## 네이버 블로그에서 이어 읽기
+
+[세무서 통지를 받았다면 받은 날짜와 제출 서류부터 어떻게 정리하나요?](https://blog.naver.com/jt_tax/224499410684)
