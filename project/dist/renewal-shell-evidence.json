@@ -665,6 +665,11 @@
     "mainPreserved": true
   },
   {
+    "path": "insights/retail-lease-deposit-vat-records.html",
+    "h1": 1,
+    "mainPreserved": true
+  },
+  {
     "path": "insights/retirement-income-tax-2026.html",
     "h1": 1,
     "mainPreserved": true
@@ -746,6 +751,11 @@
   },
   {
     "path": "insights/year-end-dual-income-spouse-medical-expense-2026.html",
+    "h1": 1,
+    "mainPreserved": true
+  },
+  {
+    "path": "insights/year-end-elderly-parent-deduction-date-2026.html",
     "h1": 1,
     "mainPreserved": true
   },
