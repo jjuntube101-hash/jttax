@@ -71,3 +71,7 @@ heroCaption: 장례비용의 영수증을 구분해 보관하는 상황을 표�
 - [국세청 장례비용 항목별 설명](https://d.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7954&mi=6526) [웹검색 확인]
 
 관련 글 [상속세 신고 기한과 공제](/insights/inheritance-tax-basics.html) · [상속세의 배우자·일괄·금융재산 공제](/insights/inheritance-tax-exemption-limit.html). 적용 기준일은 2026년 12월 2일입니다.
+
+## 네이버 블로그에서 이어 읽기
+
+[장례비 영수증, 상속세 신고 전에 어느 것부터 따로 챙길까요?](https://blog.naver.com/jt_tax/224501103971)
