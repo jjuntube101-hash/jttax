@@ -352,6 +352,8 @@ window.JT_DATA = {
 
   // 인사이트 칼럼 (자동 생성 — build-insights.mjs로 재생성됨. 직접 수정하지 마세요)
   insights: [
+    { slug: "lost-purchase-contract-capital-gains-evidence", tag: "INSIGHT · CAPITAL GAINS TAX", date: "2026.12.05", title: "집 살 때 쓴 계약서를 잃어버렸다면 양도소득세 취득가액은 어떻게 확인하나요?", excerpt: "국내 주택 매입 계약서가 없을 때 양도소득세 취득가액을 확인할 계약 사본, 송금과 정산 자료, 추계 적용 순서를 정리했습니다." },
+    { slug: "year-end-eyewear-contact-lenses-medical-2026", tag: "INSIGHT · INCOME TAX", date: "2026.12.05", title: "2026 연말정산 안경·콘택트렌즈 구입비, 어떤 영수증을 내나요?", excerpt: "2026년 귀속 의료비 세액공제에서 시력보정용 안경·콘택트렌즈 지출 한도와 간소화 누락 시 챙길 영수증을 확인합니다." },
     { slug: "retail-lease-deposit-vat-records", tag: "INSIGHT · VAT", date: "2026.12.03", title: "상가 임대보증금에 이자가 없어도 부가가치세를 신고하나요?", excerpt: "일반과세자인 상가 임대인이 보증금을 받으면 간주임대료를 신고에 반영합니다. 보증금 변경, 임대료 충당과 세금계산서를 구분하는 자료를 정리했습니다." },
     { slug: "year-end-elderly-parent-deduction-date-2026", tag: "INSIGHT · INCOME TAX", date: "2026.12.03", title: "2026 연말정산 부모님 경로우대 공제, 만 70세는 언제 판단하나요?", excerpt: "2026년 연말정산에서 기본공제 대상 부모님의 경로우대 추가공제를 판단하는 날짜와 소득·부양 자료를 확인합니다." },
     { slug: "inheritance-funeral-memorial-receipts", tag: "INSIGHT · INHERITANCE TAX", date: "2026.12.02", title: "상속세 장례비용, 장례식장과 봉안시설 영수증은 어떻게 나누나요?", excerpt: "거주자 상속의 장례비용은 장례에 직접 든 비용과 봉안시설·자연장지 사용료를 나눠 계산합니다. 항목별 한도와 신고 전에 챙길 영수증을 정리했습니다." },
