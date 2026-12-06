@@ -352,6 +352,7 @@ window.JT_DATA = {
 
   // 인사이트 칼럼 (자동 생성 — build-insights.mjs로 재생성됨. 직접 수정하지 마세요)
   insights: [
+    { slug: "tax-law-amendment-2026-overview", tag: "INSIGHT · CONSULT", date: "2026.12.06", title: "세법 개정안(2026년 12월 2일 국회 본회의 의결·공포 전) 총정리, 누구의 무엇이 바뀌나요?", excerpt: "2026년 12월 2일 국회 본회의에서 의결된 7개 세법 개정안(공포 전)의 주요내용을 집, 직장인, 사업자, 법인, 상속, 투자자별로 나누고 공포본에서 확인할 점을 정리했습니다." },
     { slug: "lost-purchase-contract-capital-gains-evidence", tag: "INSIGHT · CAPITAL GAINS TAX", date: "2026.12.05", title: "집 살 때 쓴 계약서를 잃어버렸다면 양도소득세 취득가액은 어떻게 확인하나요?", excerpt: "국내 주택 매입 계약서가 없을 때 양도소득세 취득가액을 확인할 계약 사본, 송금과 정산 자료, 추계 적용 순서를 정리했습니다." },
     { slug: "year-end-eyewear-contact-lenses-medical-2026", tag: "INSIGHT · INCOME TAX", date: "2026.12.05", title: "2026 연말정산 안경·콘택트렌즈 구입비, 어떤 영수증을 내나요?", excerpt: "2026년 귀속 의료비 세액공제에서 시력보정용 안경·콘택트렌즈 지출 한도와 간소화 누락 시 챙길 영수증을 확인합니다." },
     { slug: "retail-lease-deposit-vat-records", tag: "INSIGHT · VAT", date: "2026.12.03", title: "상가 임대보증금에 이자가 없어도 부가가치세를 신고하나요?", excerpt: "일반과세자인 상가 임대인이 보증금을 받으면 간주임대료를 신고에 반영합니다. 보증금 변경, 임대료 충당과 세금계산서를 구분하는 자료를 정리했습니다." },
