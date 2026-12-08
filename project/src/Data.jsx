@@ -352,6 +352,8 @@ window.JT_DATA = {
 
   // 인사이트 칼럼 (자동 생성 — build-insights.mjs로 재생성됨. 직접 수정하지 마세요)
   insights: [
+    { slug: "property-exchange-capital-gains-records", tag: "INSIGHT · CAPITAL GAINS TAX", date: "2026.12.08", title: "부동산을 서로 바꿨다면 양도소득세 신고에 어떤 거래 자료가 필요할까요?", excerpt: "국내 주택을 서로 교환할 때 계약서에서 양쪽 주택의 대가와 현금 정산을 확인하고, 양도소득세 검토에 필요한 증빙을 정리합니다." },
+    { slug: "year-end-housing-subscription-certificate-2026", tag: "INSIGHT · INCOME TAX", date: "2026.12.08", title: "청약통장 연말정산, 무주택확인서와 납입증명서는 어디에 내나요?", excerpt: "2026년 귀속 주택청약종합저축 소득공제에서 은행에 내는 무주택확인서와 회사에 확인할 납입증명서를 구분합니다." },
     { slug: "tax-law-amendment-2026-business-succession", tag: "INSIGHT · LEGACY", date: "2026.12.07", title: "가업승계·상속·증여 개정안(2026년 12월 2일 국회 본회의 의결·공포 전), 무엇이 바뀌고 무엇을 확인해야 하나요?", excerpt: "2026년 12월 2일 국회 본회의에서 의결된 상속세 및 증여세법·조세특례제한법 개정안(공포 전) 가운데 가업상속공제, 가업승계 증여세 과세특례, 장애인신탁 한도, 주가 누르기 주식 평가의 주요내용을 현행 조문과 나란히 정리했습니다." },
     { slug: "tax-law-amendment-2026-capital-gains-housing", tag: "INSIGHT · CAPITAL GAINS TAX", date: "2026.12.07", title: "1세대 1주택·다주택 양도소득세 개정안(2026년 12월 2일 국회 본회의 의결·공포 전), 무엇을 확인해야 하나요?", excerpt: "2026년 12월 2일 국회 본회의에서 의결된 소득세법·조세특례제한법 개정안(공포 전) 가운데 장기거주 소득공제, 장기거주 1세대 1주택 기본공제, 조정대상지역 다주택 중과 한시 완화, 비사업용 토지, 지방 주택 특례의 주요내용을 정리했습니다." },
     { slug: "tax-law-amendment-2026-comprehensive-real-estate-tax", tag: "INSIGHT · PROPERTY TAX", date: "2026.12.07", title: "종합부동산세 개정안(2026년 12월 2일 국회 본회의 의결·공포 전), 1주택자 공제와 세율은 어떻게 바뀌나요?", excerpt: "2026년 12월 2일 국회 본회의에서 의결된 종합부동산세법 개정안(공포 전)의 납세의무자 기준, 거주 여부에 따른 기본공제, 공정시장가액비율, 세율, 1세대 1주택자 세액공제, 공동명의 특례, 납부유예를 현행 조문과 나란히 정리했습니다." },
