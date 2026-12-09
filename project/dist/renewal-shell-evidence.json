@@ -540,6 +540,11 @@
     "mainPreserved": true
   },
   {
+    "path": "insights/installment-property-acquisition-tax-records.html",
+    "h1": 1,
+    "mainPreserved": true
+  },
+  {
     "path": "insights/job-change-year-end-tax-2026.html",
     "h1": 1,
     "mainPreserved": true
@@ -791,6 +796,11 @@
   },
   {
     "path": "insights/year-end-card-spend-exclusions-2026.html",
+    "h1": 1,
+    "mainPreserved": true
+  },
+  {
+    "path": "insights/year-end-college-tuition-scholarship-records-2026.html",
     "h1": 1,
     "mainPreserved": true
   },
