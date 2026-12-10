@@ -352,6 +352,8 @@ window.JT_DATA = {
 
   // 인사이트 칼럼 (자동 생성 — build-insights.mjs로 재생성됨. 직접 수정하지 마세요)
   insights: [
+    { slug: "mortgage-release-registration-tax-receipt", tag: "INSIGHT · REAL ESTATE", date: "2026.12.10", title: "근저당권 말소등기 전에 등록면허세와 납부 자료는 어떻게 챙기나요?", excerpt: "아파트 한 채의 근저당권 한 건을 말소할 때, 부동산 소재지의 등록면허세 신고와 지방교육세·등기신청수수료를 확인하는 순서입니다." },
+    { slug: "year-end-religious-donation-receipt-2026", tag: "INSIGHT · INCOME TAX", date: "2026.12.10", title: "2026 연말정산 종교단체 기부금이 간소화에 없으면 어떤 영수증을 내나요?", excerpt: "본인이 종교단체에 지급한 기부금의 공제 대상 여부를 가리고, 전자발급과 종이 영수증을 중복하지 않고 제출하는 순서입니다." },
     { slug: "installment-property-acquisition-tax-records", tag: "INSIGHT · REAL ESTATE", date: "2026.12.09", title: "부동산 대금을 2년 이상 나눠 내면 취득세는 언제 신고하나요?", excerpt: "법무사와 공인중개사가 연부계약과 일반 잔금 대출을 구분하고, 회차별 취득세 신고에 필요한 계약·지급·등기 자료를 챙기는 방법입니다." },
     { slug: "year-end-college-tuition-scholarship-records-2026", tag: "INSIGHT · INCOME TAX", date: "2026.12.09", title: "2026 연말정산 대학 등록금, 장학금이 있으면 어떤 금액을 제출하나요?", excerpt: "대학생 자녀의 등록금과 비과세 장학금, 학자금대출을 구분하고 학교의 교육비 납입증명서를 간소화 자료와 대조하는 순서입니다." },
     { slug: "property-exchange-capital-gains-records", tag: "INSIGHT · CAPITAL GAINS TAX", date: "2026.12.08", title: "부동산을 서로 바꿨다면 양도소득세 신고에 어떤 거래 자료가 필요할까요?", excerpt: "국내 주택을 서로 교환할 때 계약서에서 양쪽 주택의 대가와 현금 정산을 확인하고, 양도소득세 검토에 필요한 증빙을 정리합니다." },

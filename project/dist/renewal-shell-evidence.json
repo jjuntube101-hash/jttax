@@ -585,6 +585,11 @@
     "mainPreserved": true
   },
   {
+    "path": "insights/mortgage-release-registration-tax-receipt.html",
+    "h1": 1,
+    "mainPreserved": true
+  },
+  {
     "path": "insights/multi-house-cgt-surcharge-2026.html",
     "h1": 1,
     "mainPreserved": true
@@ -846,6 +851,11 @@
   },
   {
     "path": "insights/year-end-pension-savings-irp-credit-2026.html",
+    "h1": 1,
+    "mainPreserved": true
+  },
+  {
+    "path": "insights/year-end-religious-donation-receipt-2026.html",
     "h1": 1,
     "mainPreserved": true
   },
