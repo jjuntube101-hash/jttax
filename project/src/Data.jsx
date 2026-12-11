@@ -352,6 +352,8 @@ window.JT_DATA = {
 
   // 인사이트 칼럼 (자동 생성 — build-insights.mjs로 재생성됨. 직접 수정하지 마세요)
   insights: [
+    { slug: "december-vehicle-tax-transfer-2026", tag: "INSIGHT · PROPERTY TAX", date: "2026.12.11", title: "2026년 12월 자동차세, 중고차를 사고팔았다면 고지 기간을 어떻게 확인하나요?", excerpt: "12월 제2기분 자동차세의 납부기간과 소유권 이전등록일 기준 일할계산을 구분해 등록원부와 고지서를 확인하는 방법입니다." },
+    { slug: "divorce-property-division-acquisition-date", tag: "INSIGHT · REAL ESTATE", date: "2026.12.11", title: "이혼 재산분할로 집을 넘겨받으면 취득세의 취득일은 언제인가요?", excerpt: "민법상 재산분할로 부동산을 취득할 때, 합의·재판 자료와 등기 기록을 구분하고 취득세 신고 자료를 법무사에게 넘기는 순서입니다." },
     { slug: "mortgage-release-registration-tax-receipt", tag: "INSIGHT · REAL ESTATE", date: "2026.12.10", title: "근저당권 말소등기 전에 등록면허세와 납부 자료는 어떻게 챙기나요?", excerpt: "아파트 한 채의 근저당권 한 건을 말소할 때, 부동산 소재지의 등록면허세 신고와 지방교육세·등기신청수수료를 확인하는 순서입니다." },
     { slug: "year-end-religious-donation-receipt-2026", tag: "INSIGHT · INCOME TAX", date: "2026.12.10", title: "2026 연말정산 종교단체 기부금이 간소화에 없으면 어떤 영수증을 내나요?", excerpt: "본인이 종교단체에 지급한 기부금의 공제 대상 여부를 가리고, 전자발급과 종이 영수증을 중복하지 않고 제출하는 순서입니다." },
     { slug: "installment-property-acquisition-tax-records", tag: "INSIGHT · REAL ESTATE", date: "2026.12.09", title: "부동산 대금을 2년 이상 나눠 내면 취득세는 언제 신고하나요?", excerpt: "법무사와 공인중개사가 연부계약과 일반 잔금 대출을 구분하고, 회차별 취득세 신고에 필요한 계약·지급·등기 자료를 챙기는 방법입니다." },
