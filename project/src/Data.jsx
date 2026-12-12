@@ -352,6 +352,8 @@ window.JT_DATA = {
 
   // 인사이트 칼럼 (자동 생성 — build-insights.mjs로 재생성됨. 직접 수정하지 마세요)
   insights: [
+    { slug: "real-estate-sale-stamp-tax-contract-records", tag: "INSIGHT · REAL ESTATE", date: "2026.12.12", title: "부동산 매매계약 인지세, 전자수입인지는 어느 계약서에 붙이나요?", excerpt: "법무사와 공인중개사가 계약서의 과세 여부와 납부 상태를 인계할 때 확인할 항목을 정리했습니다." },
+    { slug: "year-end-school-uniform-education-receipt-2026", tag: "INSIGHT · INCOME TAX", date: "2026.12.12", title: "2026년 연말정산 교복 구입비, 간소화에 없을 때 어떤 서류를 내나요?", excerpt: "중·고교 교복 구입비의 교육비 공제 범위와 학교·판매점별 증명서 발급, 중복 내역을 가르는 순서를 정리했습니다." },
     { slug: "december-vehicle-tax-transfer-2026", tag: "INSIGHT · PROPERTY TAX", date: "2026.12.11", title: "2026년 12월 자동차세, 중고차를 사고팔았다면 고지 기간을 어떻게 확인하나요?", excerpt: "12월 제2기분 자동차세의 납부기간과 소유권 이전등록일 기준 일할계산을 구분해 등록원부와 고지서를 확인하는 방법입니다." },
     { slug: "divorce-property-division-acquisition-date", tag: "INSIGHT · REAL ESTATE", date: "2026.12.11", title: "이혼 재산분할로 집을 넘겨받으면 취득세의 취득일은 언제인가요?", excerpt: "민법상 재산분할로 부동산을 취득할 때, 합의·재판 자료와 등기 기록을 구분하고 취득세 신고 자료를 법무사에게 넘기는 순서입니다." },
     { slug: "mortgage-release-registration-tax-receipt", tag: "INSIGHT · REAL ESTATE", date: "2026.12.10", title: "근저당권 말소등기 전에 등록면허세와 납부 자료는 어떻게 챙기나요?", excerpt: "아파트 한 채의 근저당권 한 건을 말소할 때, 부동산 소재지의 등록면허세 신고와 지방교육세·등기신청수수료를 확인하는 순서입니다." },
