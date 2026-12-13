@@ -352,6 +352,8 @@ window.JT_DATA = {
 
   // 인사이트 칼럼 (자동 생성 — build-insights.mjs로 재생성됨. 직접 수정하지 마세요)
   insights: [
+    { slug: "major-renovation-acquisition-tax-building-records", tag: "INSIGHT · REAL ESTATE", date: "2026.12.13", title: "건축물 대수선 취득세, 공사 범위와 취득일을 어떻게 확인하나요?", excerpt: "법무사와 공인중개사가 대수선 공사의 취득세를 확인할 때 대조할 도면, 작업 내역과 사용 기록을 정리했습니다." },
+    { slug: "year-end-disability-certificate-employer-submission-2026", tag: "INSIGHT · INCOME TAX", date: "2026.12.13", title: "2026년 연말정산 장애인증명서, 이직하면 다시 내야 하나요?", excerpt: "장애인 추가공제 서류를 처음 낼 때, 같은 회사에 계속 다닐 때, 이직했을 때의 차이를 정리했습니다." },
     { slug: "real-estate-sale-stamp-tax-contract-records", tag: "INSIGHT · REAL ESTATE", date: "2026.12.12", title: "부동산 매매계약 인지세, 전자수입인지는 어느 계약서에 붙이나요?", excerpt: "법무사와 공인중개사가 계약서의 과세 여부와 납부 상태를 인계할 때 확인할 항목을 정리했습니다." },
     { slug: "year-end-school-uniform-education-receipt-2026", tag: "INSIGHT · INCOME TAX", date: "2026.12.12", title: "2026년 연말정산 교복 구입비, 간소화에 없을 때 어떤 서류를 내나요?", excerpt: "중·고교 교복 구입비의 교육비 공제 범위와 학교·판매점별 증명서 발급, 중복 내역을 가르는 순서를 정리했습니다." },
     { slug: "december-vehicle-tax-transfer-2026", tag: "INSIGHT · PROPERTY TAX", date: "2026.12.11", title: "2026년 12월 자동차세, 중고차를 사고팔았다면 고지 기간을 어떻게 확인하나요?", excerpt: "12월 제2기분 자동차세의 납부기간과 소유권 이전등록일 기준 일할계산을 구분해 등록원부와 고지서를 확인하는 방법입니다." },
