@@ -352,6 +352,8 @@ window.JT_DATA = {
 
   // 인사이트 칼럼 (자동 생성 — build-insights.mjs로 재생성됨. 직접 수정하지 마세요)
   insights: [
+    { slug: "real-estate-trust-settlor-change-acquisition-tax", tag: "INSIGHT · REAL ESTATE", date: "2026.12.14", title: "부동산 신탁에서 위탁자가 바뀌면 취득세를 어떻게 확인하나요?", excerpt: "신탁등기를 수반하는 재산 이전과 위탁자 지위 이전을 나누고, 법무사와 공인중개사가 확인할 서류를 정리했습니다." },
+    { slug: "year-end-rent-deposit-return-guarantee-premium-2026", tag: "INSIGHT · INCOME TAX", date: "2026.12.14", title: "2026년 연말정산 전세보증금 반환보증료, 어떤 서류를 내나요?", excerpt: "주택 임차보증금 반환보증료의 보장성보험료 요건과 보증서·납입증명의 대조 순서를 설명합니다." },
     { slug: "major-renovation-acquisition-tax-building-records", tag: "INSIGHT · REAL ESTATE", date: "2026.12.13", title: "건축물 대수선 취득세, 공사 범위와 취득일을 어떻게 확인하나요?", excerpt: "법무사와 공인중개사가 대수선 공사의 취득세를 확인할 때 대조할 도면, 작업 내역과 사용 기록을 정리했습니다." },
     { slug: "year-end-disability-certificate-employer-submission-2026", tag: "INSIGHT · INCOME TAX", date: "2026.12.13", title: "2026년 연말정산 장애인증명서, 이직하면 다시 내야 하나요?", excerpt: "장애인 추가공제 서류를 처음 낼 때, 같은 회사에 계속 다닐 때, 이직했을 때의 차이를 정리했습니다." },
     { slug: "real-estate-sale-stamp-tax-contract-records", tag: "INSIGHT · REAL ESTATE", date: "2026.12.12", title: "부동산 매매계약 인지세, 전자수입인지는 어느 계약서에 붙이나요?", excerpt: "법무사와 공인중개사가 계약서의 과세 여부와 납부 상태를 인계할 때 확인할 항목을 정리했습니다." },
