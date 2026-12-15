@@ -352,6 +352,8 @@ window.JT_DATA = {
 
   // 인사이트 칼럼 (자동 생성 — build-insights.mjs로 재생성됨. 직접 수정하지 마세요)
   insights: [
+    { slug: "comprehensive-property-tax-notice-self-filing-payment-2026", tag: "INSIGHT · PROPERTY TAX", date: "2026.12.15", title: "2026년 종합부동산세, 고지서를 받고 자진신고하면 무엇을 납부하나요?", excerpt: "정기고지대로 납부할 경우와 신고납부를 선택할 경우에 대조할 고지서·신고 접수증·납부 자료를 정리했습니다." },
+    { slug: "real-estate-gift-contract-rescission-acquisition-tax", tag: "INSIGHT · REAL ESTATE", date: "2026.12.15", title: "부동산 증여계약을 해제하면 취득세는 어떻게 확인하나요?", excerpt: "증여계약일, 소유권이전등기 여부, 법령이 정한 해제 입증 서류를 순서대로 확인합니다." },
     { slug: "real-estate-trust-settlor-change-acquisition-tax", tag: "INSIGHT · REAL ESTATE", date: "2026.12.14", title: "부동산 신탁에서 위탁자가 바뀌면 취득세를 어떻게 확인하나요?", excerpt: "신탁등기를 수반하는 재산 이전과 위탁자 지위 이전을 나누고, 법무사와 공인중개사가 확인할 서류를 정리했습니다." },
     { slug: "year-end-rent-deposit-return-guarantee-premium-2026", tag: "INSIGHT · INCOME TAX", date: "2026.12.14", title: "2026년 연말정산 전세보증금 반환보증료, 어떤 서류를 내나요?", excerpt: "주택 임차보증금 반환보증료의 보장성보험료 요건과 보증서·납입증명의 대조 순서를 설명합니다." },
     { slug: "major-renovation-acquisition-tax-building-records", tag: "INSIGHT · REAL ESTATE", date: "2026.12.13", title: "건축물 대수선 취득세, 공사 범위와 취득일을 어떻게 확인하나요?", excerpt: "법무사와 공인중개사가 대수선 공사의 취득세를 확인할 때 대조할 도면, 작업 내역과 사용 기록을 정리했습니다." },
