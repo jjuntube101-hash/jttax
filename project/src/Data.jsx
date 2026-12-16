@@ -352,6 +352,8 @@ window.JT_DATA = {
 
   // 인사이트 칼럼 (자동 생성 — build-insights.mjs로 재생성됨. 직접 수정하지 마세요)
   insights: [
+    { slug: "landlord-unpaid-tax-inspection-lease", tag: "INSIGHT · REAL ESTATE", date: "2026.12.16", title: "임대인 미납국세·지방세 열람, 계약일과 임대차 개시일에 무엇을 확인하나", excerpt: "주택·상가 계약 전후 임대인 미납국세와 지방세를 열람할 때 동의 요건, 보증금 기준과 준비서류를 정리합니다." },
+    { slug: "sme-employment-tax-relief-job-change-year-end", tag: "INSIGHT · INCOME TAX", date: "2026.12.16", title: "중소기업 취업자 소득세 감면, 이직한 해 연말정산에서 확인할 서류", excerpt: "중소기업 이직 후 소득세 감면기간을 확인하는 순서와 전 회사 원천징수영수증, 감면신청서 등 실무 자료를 정리합니다." },
     { slug: "comprehensive-property-tax-notice-self-filing-payment-2026", tag: "INSIGHT · PROPERTY TAX", date: "2026.12.15", title: "2026년 종합부동산세, 고지서를 받고 자진신고하면 무엇을 납부하나요?", excerpt: "정기고지대로 납부할 경우와 신고납부를 선택할 경우에 대조할 고지서·신고 접수증·납부 자료를 정리했습니다." },
     { slug: "real-estate-gift-contract-rescission-acquisition-tax", tag: "INSIGHT · REAL ESTATE", date: "2026.12.15", title: "부동산 증여계약을 해제하면 취득세는 어떻게 확인하나요?", excerpt: "증여계약일, 소유권이전등기 여부, 법령이 정한 해제 입증 서류를 순서대로 확인합니다." },
     { slug: "real-estate-trust-settlor-change-acquisition-tax", tag: "INSIGHT · REAL ESTATE", date: "2026.12.14", title: "부동산 신탁에서 위탁자가 바뀌면 취득세를 어떻게 확인하나요?", excerpt: "신탁등기를 수반하는 재산 이전과 위탁자 지위 이전을 나누고, 법무사와 공인중개사가 확인할 서류를 정리했습니다." },

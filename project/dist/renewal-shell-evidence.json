@@ -575,6 +575,11 @@
     "mainPreserved": true
   },
   {
+    "path": "insights/landlord-unpaid-tax-inspection-lease.html",
+    "h1": 1,
+    "mainPreserved": true
+  },
+  {
     "path": "insights/lease-deposit-gift-handover.html",
     "h1": 1,
     "mainPreserved": true
@@ -741,6 +746,11 @@
   },
   {
     "path": "insights/simple-bookkeeping-vs-expense-rate.html",
+    "h1": 1,
+    "mainPreserved": true
+  },
+  {
+    "path": "insights/sme-employment-tax-relief-job-change-year-end.html",
     "h1": 1,
     "mainPreserved": true
   },
