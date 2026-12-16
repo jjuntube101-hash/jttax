@@ -353,7 +353,7 @@ const ROOT = path.join(__dirname, '..');
        달면 그 면은 sitemap 에 실린 채 색인만 막히므로(신호 충돌) 그것도 잡는다. */
     const SITEMAP_EXCLUDE = ['desk/thanks.html', 'property-values/thanks.html'];
     const reNoindex = /<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i;
-    const allStatic = [...listHtml('insights'), ...listHtml('calculators'), ...commercialPages, ...listHtml('desk'), ...listHtml('property-values')];
+    const allStatic = [...listHtml('insights'), ...listHtml('calculators'), ...commercialPages, ...listHtml('desk'), ...listHtml('property-values'), ...listHtml('note')];
     for (const rel of SITEMAP_EXCLUDE) {
       if (!allStatic.includes(rel)) { bad.push(`${rel} — 색인 제외 목록에 있는데 파일이 없습니다`); continue; }
       if (!reNoindex.test(fs.readFileSync(path.join(ROOT, rel), 'utf8'))) bad.push(`${rel} — 색인 제외 면인데 <meta name="robots" content="noindex"> 가 없습니다`);

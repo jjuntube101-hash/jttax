@@ -1,0 +1,1 @@
+const printButton=document.querySelector('button.print');printButton.hidden=false;printButton.addEventListener('click',()=>window.print());

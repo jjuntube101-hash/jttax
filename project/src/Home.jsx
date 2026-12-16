@@ -452,6 +452,7 @@ function JTRebuildHome({ setRoute }) {
           quick.current.querySelector('summary').focus();
           quick.current.scrollIntoView({ block: 'start' });
         }}>양도세 바로 계산 ↓</a>
+        <a className="jt-note-entry" href="/note/"><span>제이티 노트</span><strong>내 집 이사 자금 계산 · 중개사 상담 관리</strong><span className="go" aria-hidden="true">→</span></a>
       </div>
       <div className="rn-hero-people" aria-label="제이티 세 대표세무사">{D.team.partners.map(p => <figure key={p.name}><img src={p.photo} alt={p.name + ' 대표세무사'} width="750" height="1000" fetchPriority="high" decoding="async"/><figcaption><a href={'/experts/' + JT_RENEWAL_PEOPLE[p.name] + '.html'}>{p.name}<span>대표세무사</span></a></figcaption></figure>)}</div>
       <details className="rn-quick-calc" ref={quick} onToggle={e => setQuickOpen(e.currentTarget.open)}>

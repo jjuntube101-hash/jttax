@@ -74,6 +74,7 @@ export async function writeSitemap(repoRoot, site) {
     { dir: 'acquisition-tax', freq: 'monthly', priority: '0.9' },
     // 법무사·중개사 면 (261003 — 수기 3장: 허브·법무사·중개사. 상단 메뉴·푸터에서 들어온다)
     { dir: 'desk', freq: 'monthly', priority: '0.8' },
+    { dir: 'note', freq: 'monthly', priority: '0.8' },
     // 공시가격·기준시가 의견제출 면 (261116 — 수기 2장: 안내·완료. 상단 메뉴·푸터에서 들어온다)
     { dir: 'property-values', freq: 'weekly', priority: '0.8' },
   ];
