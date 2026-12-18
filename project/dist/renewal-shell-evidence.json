@@ -685,6 +685,11 @@
     "mainPreserved": true
   },
   {
+    "path": "insights/property-seller-brokerage-fee-capital-gains-evidence.html",
+    "h1": 1,
+    "mainPreserved": true
+  },
+  {
     "path": "insights/property-tax-2026-calculation.html",
     "h1": 1,
     "mainPreserved": true
@@ -901,6 +906,11 @@
   },
   {
     "path": "insights/year-end-missing-donation-receipt-2026.html",
+    "h1": 1,
+    "mainPreserved": true
+  },
+  {
+    "path": "insights/year-end-mortgage-interest-owner-borrower-2026.html",
     "h1": 1,
     "mainPreserved": true
   },

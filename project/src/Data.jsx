@@ -352,6 +352,8 @@ window.JT_DATA = {
 
   // 인사이트 칼럼 (자동 생성 — build-insights.mjs로 재생성됨. 직접 수정하지 마세요)
   insights: [
+    { slug: "property-seller-brokerage-fee-capital-gains-evidence", tag: "INSIGHT · CAPITAL GAINS TAX", date: "2026.12.18", title: "부동산 매도 중개보수, 양도소득세 필요경비로 확인할 증빙", excerpt: "매도인이 해당 부동산을 팔기 위해 부담한 중개보수를 양도세 신고에 반영할 때 거래와 지출을 확인하는 자료를 정리합니다." },
+    { slug: "year-end-mortgage-interest-owner-borrower-2026", tag: "INSIGHT · INCOME TAX", date: "2026.12.18", title: "2026 연말정산 주택담보대출 이자공제, 집과 대출 명의가 다를 때", excerpt: "장기주택저당차입금 이자상환액 공제를 검토할 때 등기부와 대출 약정에서 소유자·채무자 명의를 대조하는 방법을 정리합니다." },
     { slug: "real-estate-transfer-registration-before-balance", tag: "INSIGHT · CAPITAL GAINS TAX", date: "2026.12.17", title: "부동산 잔금 전에 소유권을 이전했다면, 양도일과 예정신고는 언제인가", excerpt: "일반 토지·건물 매매에서 잔금보다 등기가 앞선 경우 등기부의 접수일을 찾고 양도세 예정신고 기준이 되는 달을 확인합니다." },
     { slug: "year-end-postpartum-care-receipt-2026", tag: "INSIGHT · INCOME TAX", date: "2026.12.17", title: "2026 연말정산 산후조리원 비용, 의료비로 인정되는 범위와 영수증", excerpt: "산후조리원 영수증에서 근로자 직접 부담과 산후조리·요양 대가를 확인하고, 출산 1회 한도와 간소화 누락 때 제출할 자료를 정리합니다." },
     { slug: "landlord-unpaid-tax-inspection-lease", tag: "INSIGHT · REAL ESTATE", date: "2026.12.16", title: "임대인 미납국세·지방세 열람, 계약일과 임대차 개시일에 무엇을 확인하나", excerpt: "주택·상가 계약 전후 임대인 미납국세와 지방세를 열람할 때 동의 요건, 보증금 기준과 준비서류를 정리합니다." },
