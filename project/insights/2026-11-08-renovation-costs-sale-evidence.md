@@ -44,3 +44,7 @@ heroCaption: 상담 준비 상황을 표현한 AI 제작 이미지입니다.
 ## 사무소 인계 예시
 
 ‘공사 견적·계좌이체는 확인되나 작업별 금액 배분은 확인 중입니다. 이 주택의 사용기간 중 일부는 임대했습니다.’ 이 메모가 있으면 세무 검토자는 부족한 증빙과 해당 비용의 성격을 함께 살필 수 있습니다. [양도소득세 거래 점검](https://www.jttax.co.kr/insights/capital-gains-tax-traps.html) · [공인중개사 상담 창구](https://www.jttax.co.kr/desk/broker.html)
+
+## 네이버 블로그에서 이어 읽기
+
+[집을 고친 돈, 이체확인증만 있으면 양도세 계산에 넣을 수 있나요?](https://blog.naver.com/jt_tax/224522865910)
