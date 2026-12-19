@@ -352,6 +352,8 @@ window.JT_DATA = {
 
   // 인사이트 칼럼 (자동 생성 — build-insights.mjs로 재생성됨. 직접 수정하지 마세요)
   insights: [
+    { slug: "registered-jeonse-right-transfer-capital-gains", tag: "INSIGHT · CAPITAL GAINS TAX", date: "2026.12.19", title: "등기된 전세권 유상 양도, 양도소득세 검토에 필요한 자료", excerpt: "기존 전세권을 대가를 받고 이전한 거래에서 등기·계약·지급 자료를 대조하는 방법을 정리합니다." },
+    { slug: "year-end-rental-loan-direct-landlord-payment-2026", tag: "INSIGHT · INCOME TAX", date: "2026.12.19", title: "2026 연말정산 전세대출 소득공제, 임대인 계좌 입금부터 확인하세요", excerpt: "금융기관에서 처음 받은 주택임차자금 대출의 실행일·임대인 계좌·원리금 상환 증빙을 확인합니다." },
     { slug: "property-seller-brokerage-fee-capital-gains-evidence", tag: "INSIGHT · CAPITAL GAINS TAX", date: "2026.12.18", title: "부동산 매도 중개보수, 양도소득세 필요경비로 확인할 증빙", excerpt: "매도인이 해당 부동산을 팔기 위해 부담한 중개보수를 양도세 신고에 반영할 때 거래와 지출을 확인하는 자료를 정리합니다." },
     { slug: "year-end-mortgage-interest-owner-borrower-2026", tag: "INSIGHT · INCOME TAX", date: "2026.12.18", title: "2026 연말정산 주택담보대출 이자공제, 집과 대출 명의가 다를 때", excerpt: "장기주택저당차입금 이자상환액 공제를 검토할 때 등기부와 대출 약정에서 소유자·채무자 명의를 대조하는 방법을 정리합니다." },
     { slug: "real-estate-transfer-registration-before-balance", tag: "INSIGHT · CAPITAL GAINS TAX", date: "2026.12.17", title: "부동산 잔금 전에 소유권을 이전했다면, 양도일과 예정신고는 언제인가", excerpt: "일반 토지·건물 매매에서 잔금보다 등기가 앞선 경우 등기부의 접수일을 찾고 양도세 예정신고 기준이 되는 달을 확인합니다." },
