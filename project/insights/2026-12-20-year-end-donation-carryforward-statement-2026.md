@@ -51,3 +51,7 @@ heroCaption: 전년도 이월 자료와 올해 지급 자료를 분리해 보여
 - [국세청 2026 기부금 안내](https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239040&mi=6582) [웹검색 확인]
 
 법령은 2026년 12월 20일 기준입니다. 올해 영수증 자체가 누락됐다면 [간소화에 없는 기부금 영수증 준비](/insights/year-end-missing-donation-receipt-2026.html)를 함께 확인하세요.
+
+## 네이버 블로그에서 이어 읽기
+
+[예전 기부금이 남았는데 회사를 옮겼어요. 연말정산에 어떤 명세서를 내나요?](https://blog.naver.com/jt_tax/224523693648)

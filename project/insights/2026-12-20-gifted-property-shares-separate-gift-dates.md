@@ -52,3 +52,7 @@ heroCaption: 두 차례의 증여 기록을 분리해 보여 주는 설명용 �
 - [국세법령정보시스템 경과조치 참고](https://taxlaw.nts.go.kr/qt/USEQTA002P.do?ntstDcmId=010000000000585193) [웹검색 확인]
 
 일반 규정은 2026년 12월 20일에 확인했습니다. 관련 글은 [증여받은 부동산의 이월과세 기준과 적용 제외](/insights/spouse-gift-carryover-tax.html)입니다.
+
+## 네이버 블로그에서 이어 읽기
+
+[부모님이 같은 땅을 두 번 나눠 주셨어요. 팔기 전에 어떤 서류를 찾을까요?](https://blog.naver.com/jt_tax/224523693335)
