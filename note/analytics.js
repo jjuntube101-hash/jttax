@@ -1,9 +1,11 @@
 (() => {
   const measurementId = 'G-ETRXTFKLFE';
   const liveOrigin = 'https://www.jttax.co.kr';
-  const publicPaths = ['/note/', '/note/customer.html', '/note/partner.html'];
+  const publicPaths = ['/note/', '/note/customer.html', '/note/partner.html',
+    '/note/moving-budget.html', '/note/next-appointment.html'];
   if (location.origin !== liveOrigin || !publicPaths.includes(location.pathname) ||
-      window['ga-disable-' + measurementId] || navigator.globalPrivacyControl) return;
+      window['ga-disable-' + measurementId] ||
+      ('globalPrivacyControl' in navigator && navigator.globalPrivacyControl)) return;
 
   const campaignParams = new URLSearchParams(location.search);
   const entry = new URL(location.pathname, liveOrigin);
@@ -24,7 +26,9 @@
     page_referrer: referrer && ['https:', 'http:'].includes(referrer.protocol) ? referrer.origin : '',
     page_title: document.title
   };
-  const dataLayer = window.dataLayer = window.dataLayer || [];
+  /** @type {Window & {dataLayer?: IArguments[]}} */
+  const analyticsWindow = window;
+  const dataLayer = analyticsWindow.dataLayer = analyticsWindow.dataLayer || [];
   function gtag() { dataLayer.push(arguments); }
   gtag('js', new Date());
   gtag('config', measurementId, {
@@ -40,8 +44,10 @@
     ['https://note.jttax.co.kr/signup', 'partner_signup']
   ]);
   document.addEventListener('click', (event) => {
-    const link = event.target.closest('a[href]');
-    const action = callsToAction.get(link?.href);
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest('a');
+    if (!link) return;
+    const action = callsToAction.get(link.href);
     if (action) gtag('event', 'note_cta_click', { ...pageData, note_action: action });
   });
 

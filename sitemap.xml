@@ -1373,6 +1373,16 @@
     <priority>0.95</priority>
   </url>
   <url>
+    <loc>https://www.jttax.co.kr/note/moving-budget.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.jttax.co.kr/note/next-appointment.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.jttax.co.kr/note/partner.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

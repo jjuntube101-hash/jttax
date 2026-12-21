@@ -1,6 +1,13 @@
 .jt-renewal-static{margin:0;background:var(--cream);color:var(--brand);padding-bottom:0}
 .jt-renewal-header{display:flex;align-items:center;gap:28px;padding:18px clamp(20px,4vw,64px);background:var(--cream);position:relative;z-index:20;min-height:78px;box-sizing:border-box}
 .jt-renewal-brand{display:flex;align-items:center;gap:10px;white-space:nowrap;text-decoration:none;color:var(--brand);font-size:22px;font-weight:750;letter-spacing:-.05em}.jt-renewal-brand img{object-fit:contain}
+.jt-renewal-services{position:relative;display:flex;align-items:center}
+.jt-renewal-services>a::after{content:" ▾";font-size:12px}
+.jt-renewal-services>span{display:none;position:absolute;top:100%;left:-14px;padding-top:3px;z-index:2}
+.jt-renewal-services:is(:hover,:focus-within)>span{display:block}
+.jt-renewal-services>span a{display:block;white-space:nowrap;padding:15px 18px;border:1px solid #dce2d7;border-radius:12px;background:white;box-shadow:0 8px 26px #1838281a}
+.jt-renewal-services>span a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
+.jt-renewal-menu nav{max-height:calc(100dvh - 82px);overflow-y:auto;box-sizing:border-box}
 .jt-renewal-desktop{margin-left:auto;display:flex;gap:24px}.jt-renewal-desktop a{font-size:15px;text-decoration:none;color:var(--brand);padding:12px 0}
 .jt-renewal-book{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;background:var(--brand);color:var(--cream);text-decoration:none;font-weight:650}
 .jt-renewal-menu{display:none}.jt-renewal-footer{padding:48px 24px 54px;background:var(--brand);color:#e7eadd;text-align:center;font-size:14px;line-height:1.9}.jt-renewal-footer a{color:#fbf4df}.jt-renewal-footer-links{display:flex;justify-content:center;gap:12px 24px;flex-wrap:wrap;max-width:1000px;margin:24px auto 0}

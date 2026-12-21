@@ -474,6 +474,7 @@ function renderServicesIndex() {
   <main class="jt-cc-wrap">
     <nav class="jt-cc-crumb"><a href="/">홈</a> › 업무분야</nav>
     <h1>지금 필요한 업무부터 찾아보세요.</h1>
+    <p class="jt-cm-note">등기나 계약을 앞두고 고객의 세금 문제를 함께 검토하려면 <a href="/desk/">법무사·중개사 협업 문의</a>를 이용하세요.</p>
     <p class="jt-cc-lede">기장·신고, 양도·상속·증여, 기업 자문, 세무조사 대응과 경정청구, 그리고 취득세와 크리에이터 세금까지 사업과 재산의 세금 문제를 폭넓게 살핍니다.</p>
     <div class="jt-cc-grid">
 ${cards}
