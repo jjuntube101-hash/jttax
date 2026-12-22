@@ -51,3 +51,7 @@ heroCaption: 상속세 신고 명세와 실제 납부 기록을 대조하는 설
 - [국세청 상속세 연대납부 안내](https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7718) [웹검색 확인]
 
 상속인별 배분 명세와 실제 납부 자료를 함께 준비해 주세요. [제이티 세무법인 카카오톡 채널](https://pf.kakao.com/_CcxlJG)
+
+## 네이버 블로그에서 이어 읽기
+
+[형제 한 명이 상속세를 냈어요. 다른 가족은 무슨 서류를 볼까요?](https://blog.naver.com/jt_tax/224526271375)

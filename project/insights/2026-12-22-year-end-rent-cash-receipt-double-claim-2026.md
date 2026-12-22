@@ -51,3 +51,7 @@ heroCaption: 2026년 월세 송금 기록과 현금영수증 목록을 대조하
 - [국세청 주택임차료 현금영수증 안내](https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7798&mi=2239) [웹검색 확인]
 
 어떤 월세액을 공제 신청 자료에 넣었는지 구분하기 어렵다면 계약과 실제 지급분을 먼저 정리해 주세요. [제이티 세무법인 카카오톡 채널](https://pf.kakao.com/_CcxlJG)
+
+## 네이버 블로그에서 이어 읽기
+
+[월세가 현금영수증에 떴어요. 연말정산에 두 번 넣으면 되나요?](https://blog.naver.com/jt_tax/224526267461)
