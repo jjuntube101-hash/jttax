@@ -428,8 +428,60 @@ function JTRenewalLink({ href, route, setRoute, children, className = 'rn-link',
   }}>{children}</a>;
 }
 window.JTRenewalLink = JTRenewalLink;
+/* 첫 화면 배경 영상 «종이와 빛»(261222). 정지 그림 층은 선렌더 HTML 에도 들어가고(mode 'still'), 영상은 앱이 뜬 뒤에만 붙인다.
+   휴대폰(640px 이하)에서는 영상도 정지 그림도 쓰지 않는다(첫 화면 속도, 261222 대표 승인).
+   움직임 줄이기·데이터 절약이면 영상을 받지 않고 정지 그림만, 재생이 막히거나 파일이 안 열려도 정지 그림이 남는다.
+   영상은 10초 반복이라 멈춤·재생 버튼을 둔다(WCAG 2.2.2). 멈춤은 이 브라우저에 기억한다. */
+const JT_HERO_FILM_SRC = '/project/assets/home/hero-film-1280.mp4?v=1';
+function JTHeroFilm({ mode }) {
+  const ref = useRefHome(null);
+  const visible = useRefHome(false);
+  const [still, setStill] = useStateHome(mode !== 'play');
+  const [paused, setPaused] = useStateHome(() => { try { return localStorage.getItem('jtHeroFilmPaused') === '1'; } catch (e) { return false; } });
+  const pausedRef = useRefHome(paused);
+  const tryPlay = () => {
+    const v = ref.current;
+    if (!v || pausedRef.current || !visible.current) return;
+    const p = v.play();
+    if (p && p.catch) p.catch(err => { if (!err || err.name !== 'AbortError') setStill(true); });
+  };
+  useEffectHome(() => {
+    const v = ref.current;
+    if (mode !== 'play' || !v) return;
+    v.muted = true;
+    v.setAttribute('src', JT_HERO_FILM_SRC);
+    let io = null;
+    if ('IntersectionObserver' in window) {
+      io = new IntersectionObserver(([e]) => { visible.current = e.isIntersecting; if (e.isIntersecting) tryPlay(); else v.pause(); });
+      io.observe(v);
+    } else { visible.current = true; tryPlay(); }
+    return () => { io && io.disconnect(); };
+  }, [mode]);
+  const toggle = () => {
+    const next = !paused;
+    pausedRef.current = next; setPaused(next);
+    try { localStorage.setItem('jtHeroFilmPaused', next ? '1' : '0'); } catch (e) {}
+    if (next) ref.current && ref.current.pause(); else tryPlay();
+  };
+  return <>
+    <div className={'rn-hero-film' + (still ? ' is-still' : '')}>
+      {mode === 'play' && <video ref={ref} aria-hidden="true" muted loop playsInline preload="none" disablePictureInPicture tabIndex={-1} onError={() => setStill(true)} onPlaying={e => e.currentTarget.classList.add('is-on')} />}
+    </div>
+    {mode === 'play' && !still && <button type="button" className="rn-hero-film-toggle" aria-pressed={paused} onClick={toggle}><span className="rn-hero-film-toggle__icon" aria-hidden="true">{paused ? '▶' : '❚❚'}</span><span className="rn-hero-film-toggle__text">{paused ? '배경 영상 재생' : '배경 영상 멈춤'}</span></button>}
+  </>;
+}
 function JTRebuildHome({ setRoute }) {
   const [quickOpen, setQuickOpen] = useStateHome(false);
+  const [film, setFilm] = useStateHome('still');
+  useEffectHome(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const narrow = window.matchMedia('(max-width: 640px)');
+    const saveData = !!(navigator.connection && navigator.connection.saveData);
+    const pick = () => setFilm(narrow.matches ? null : (mq.matches || saveData ? 'still' : 'play'));
+    pick();
+    [mq, narrow].forEach(m => m.addEventListener && m.addEventListener('change', pick));
+    return () => [mq, narrow].forEach(m => m.removeEventListener && m.removeEventListener('change', pick));
+  }, []);
   const quick = useRefHome(null);
   const D = window.JT_DATA;
   const latest = D.insights[0];
@@ -442,6 +494,7 @@ function JTRebuildHome({ setRoute }) {
   }
   return <div className="rn-page rn-home">
     <section className="rn-hero rn-shell">
+      {film && <JTHeroFilm key={film} mode={film} />}
       <div className="rn-hero-copy"><h1>근거 위에서,<br/>끝까지.</h1>
         <p className="rn-lead">서울 강남에 위치한 제이티 세무법인입니다. 세무기장·세금 신고부터 양도·상속·증여, 기업 자문과 세무조사 대응까지 함께 살핍니다.</p>
         <div className="rn-actions"><button className="rn-button" onClick={() => document.getElementById('rn-home-start')?.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}>내 상황에 맞는 업무 찾기 <span aria-hidden="true">↓</span></button><JTRenewalLink href="/#/booking" route="booking" setRoute={setRoute} origin="hero">상담 신청 →</JTRenewalLink></div>
