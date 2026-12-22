@@ -86,6 +86,10 @@ const BASE = {
     fs.rmSync(root, { recursive: true, force: true });
   }
 
+  // ①-2 영상은 이름으로 적은 파일만 공개한다(261222)
+  ok(denyReason('project/assets/home/hero-film-1280.mp4') === null, '첫 화면 배경 영상은 공개 허용');
+  ok(denyReason('project/assets/home/other.mp4') === '공개 형식 아님', '목록에 없는 영상은 계속 막는다');
+
   // ② 공개 페이지가 원본·개발 파일을 참조하면 실패 (대소문자 무시)
   for (const [bad, label] of [
     ['<script src="/project/src/App.jsx"></script>', 'jsx 참조'],
