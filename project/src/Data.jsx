@@ -352,6 +352,8 @@ window.JT_DATA = {
 
   // 인사이트 칼럼 (자동 생성 — build-insights.mjs로 재생성됨. 직접 수정하지 마세요)
   insights: [
+    { slug: "inheritance-tax-coheirs-payment-liability-records", tag: "INSIGHT · INHERITANCE TAX", date: "2026.12.22", title: "공동상속인의 상속세, 각자의 납부 몫과 연대납부 한도는 어떻게 다르나요?", excerpt: "공동상속인 각자의 납부 몫과 연대납부 한도를 구분하고 신고 명세와 납부 기록을 대조하는 방법입니다." },
+    { slug: "year-end-rent-cash-receipt-double-claim-2026", tag: "INSIGHT · INCOME TAX", date: "2026.12.22", title: "2026 연말정산 월세 현금영수증, 월세 세액공제와 어디에서 겹치나요?", excerpt: "2026년에 낸 주택 월세의 세액공제 자료와 현금영수증 사용분을 대조해 같은 월세가 겹치는지 확인합니다." },
     { slug: "gifted-property-shares-separate-gift-dates", tag: "INSIGHT · CAPITAL GAINS TAX", date: "2026.12.20", title: "같은 땅 지분을 두 번 증여받아 팔 때, 양도세는 어느 날짜부터 보나요?", excerpt: "한 번에 파는 토지라도 증여받은 지분의 날짜가 다르면 회차별로 이월과세 검토에 필요한 규정과 자료를 나눠야 합니다." },
     { slug: "year-end-donation-carryforward-statement-2026", tag: "INSIGHT · INCOME TAX", date: "2026.12.20", title: "2026 연말정산 기부금 이월공제, 전년도 명세서에서 확인할 항목", excerpt: "지난해 공제하고 남은 기부금은 전년도 기부금명세서에서 기부연도·유형·이월금액을 확인합니다. 새 회사에 낼 자료와 올해 영수증을 구분했습니다." },
     { slug: "registered-jeonse-right-transfer-capital-gains", tag: "INSIGHT · CAPITAL GAINS TAX", date: "2026.12.19", title: "등기된 전세권 유상 양도, 양도소득세 검토에 필요한 자료", excerpt: "기존 전세권을 대가를 받고 이전한 거래에서 등기·계약·지급 자료를 대조하는 방법을 정리합니다." },
