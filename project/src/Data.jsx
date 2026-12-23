@@ -352,6 +352,8 @@ window.JT_DATA = {
 
   // 인사이트 칼럼 (자동 생성 — build-insights.mjs로 재생성됨. 직접 수정하지 마세요)
   insights: [
+    { slug: "freelancer-withholding-tax-2-percent-2027", tag: "INSIGHT · BOOKKEEPING", date: "2026.12.23", title: "프리랜서 3.3% 원천징수, 2027년부터 2.2%로 바뀌나요? 지급일과 예외 정리", excerpt: "2027년 1월 1일 이후 지급하는 원천징수대상 사업소득의 소득세 원천징수세율이 3%에서 2%로 내려갑니다. 지방소득세를 합한 2.2%의 적용 기준일, 3%가 유지되는 소득, 지급하는 쪽과 받는 쪽이 확인할 일을 정리했습니다." },
+    { slug: "tax-law-2027-effective-dates-checklist", tag: "INSIGHT · CONSULT", date: "2026.12.23", title: "2027년 달라지는 세법, 언제부터 적용되나요? 12월 22일 공포 법률의 시행일별 총정리", excerpt: "2026년 12월 22일 공포된 소득세법, 조세특례제한법, 종합부동산세법 등을 2027년 1월, 2027년 7월, 2028년, 2029년의 시행일별로 나누고 거래 날짜에 따라 적용 규정이 달라지는 항목을 정리했습니다." },
     { slug: "inheritance-tax-coheirs-payment-liability-records", tag: "INSIGHT · INHERITANCE TAX", date: "2026.12.22", title: "공동상속인의 상속세, 각자의 납부 몫과 연대납부 한도는 어떻게 다르나요?", excerpt: "공동상속인 각자의 납부 몫과 연대납부 한도를 구분하고 신고 명세와 납부 기록을 대조하는 방법입니다." },
     { slug: "year-end-rent-cash-receipt-double-claim-2026", tag: "INSIGHT · INCOME TAX", date: "2026.12.22", title: "2026 연말정산 월세 현금영수증, 월세 세액공제와 어디에서 겹치나요?", excerpt: "2026년에 낸 주택 월세의 세액공제 자료와 현금영수증 사용분을 대조해 같은 월세가 겹치는지 확인합니다." },
     { slug: "gifted-property-shares-separate-gift-dates", tag: "INSIGHT · CAPITAL GAINS TAX", date: "2026.12.20", title: "같은 땅 지분을 두 번 증여받아 팔 때, 양도세는 어느 날짜부터 보나요?", excerpt: "한 번에 파는 토지라도 증여받은 지분의 날짜가 다르면 회차별로 이월과세 검토에 필요한 규정과 자료를 나눠야 합니다." },
