@@ -1,7 +1,7 @@
 ---
 title: "2026 종합부동산세 계산법 — 1세대 1주택 12억 공제와 공시가격별 예시"
 date: "2026-06-27"
-updated: 2026-12-01
+updated: 2026-12-24
 tag: "INSIGHT · PROPERTY TAX"
 excerpt: "2026년 주택분 종합부동산세의 공제·세율과 세부담 상한을 계산 사례로 안내합니다. 부부 공동명의는 지분별 일반 과세와 1주택 특례 신청을 비교합니다."
 slug: "comprehensive-real-estate-tax-2026"
@@ -67,16 +67,16 @@ personalReview: none
 
 1세대 1주택자(단독명의)의 공시가격별 종부세 총액(농어촌특별세 포함)은 다음과 같습니다.
 
-<div class="jt-figure" style="margin:24px 0;"><svg viewBox="0 0 700 330" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;font-family:system-ui,sans-serif;"><rect x="0" y="0" width="700" height="330" fill="#f8fafc" rx="8"/><text x="350" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2d3d">공시가격별 1세대 1주택 종부세 총액 (2026, 농특세 포함)</text><line x1="60" y1="278" x2="680" y2="278" stroke="#94a8c0" stroke-width="1"/><rect x="78" y="276" width="78" height="2" rx="1" fill="#94a8c0"/><text x="117" y="266" text-anchor="middle" font-size="12" font-weight="700" fill="#1f7a4d">0원</text><text x="117" y="298" text-anchor="middle" font-size="11" fill="#62748e">12억</text><rect x="186" y="256" width="78" height="22" rx="2" fill="#6f8aab"/><text x="225" y="246" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2d3d">97만</text><text x="225" y="298" text-anchor="middle" font-size="11" fill="#62748e">15억</text><rect x="294" y="213" width="78" height="65" rx="2" fill="#54749b"/><text x="333" y="203" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2d3d">288만</text><text x="333" y="298" text-anchor="middle" font-size="11" fill="#62748e">20억</text><rect x="402" y="86" width="78" height="192" rx="2" fill="#2c4660"/><text x="441" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2d3d">850만</text><text x="441" y="298" text-anchor="middle" font-size="11" fill="#62748e">30억</text><rect x="540" y="265" width="78" height="13" rx="2" fill="#1f7a4d"/><text x="579" y="255" text-anchor="middle" font-size="12" font-weight="700" fill="#1f7a4d">57.6만</text><text x="579" y="298" text-anchor="middle" font-size="10.5" fill="#62748e">20억·공제80%</text><text x="579" y="312" text-anchor="middle" font-size="10.5" fill="#1f7a4d">(70세·15년)</text></svg></div>
+<div class="jt-figure" style="margin:24px 0;"><svg viewBox="0 0 700 330" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;font-family:system-ui,sans-serif;"><rect x="0" y="0" width="700" height="330" fill="#f8fafc" rx="8"/><text x="350" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2d3d">공시가격별 1세대 1주택 종부세 총액 (2026, 농특세 포함)</text><line x1="60" y1="278" x2="680" y2="278" stroke="#94a8c0" stroke-width="1"/><rect x="78" y="276" width="78" height="2" rx="1" fill="#94a8c0"/><text x="117" y="266" text-anchor="middle" font-size="12" font-weight="700" fill="#1f7a4d">0원</text><text x="117" y="298" text-anchor="middle" font-size="11" fill="#62748e">12억</text><rect x="186" y="262" width="78" height="16" rx="2" fill="#6f8aab"/><text x="225" y="252" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2d3d">69만</text><text x="225" y="298" text-anchor="middle" font-size="11" fill="#62748e">15억</text><rect x="294" y="227" width="78" height="51" rx="2" fill="#54749b"/><text x="333" y="217" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2d3d">228만</text><text x="333" y="298" text-anchor="middle" font-size="11" fill="#62748e">20억</text><rect x="402" y="103" width="78" height="175" rx="2" fill="#2c4660"/><text x="441" y="93" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2d3d">775만</text><text x="441" y="298" text-anchor="middle" font-size="11" fill="#62748e">30억</text><rect x="540" y="268" width="78" height="10" rx="2" fill="#1f7a4d"/><text x="579" y="258" text-anchor="middle" font-size="12" font-weight="700" fill="#1f7a4d">45.5만</text><text x="579" y="298" text-anchor="middle" font-size="10.5" fill="#62748e">20억·공제80%</text><text x="579" y="312" text-anchor="middle" font-size="10.5" fill="#1f7a4d">(70세·15년)</text></svg></div>
 
 - 공시 12억: **0원** (12억 공제로 과세표준 0)
-- 공시 15억: 종부세 본세 80.85만 + 농특세 16.17만 = **약 97만원**
-- 공시 20억: 본세 240만 + 농특세 48만 = **약 288만원**
-- 공시 30억: 본세 708.6만 + 농특세 141.7만 = **약 850만원**
+- 공시 15억: 종부세 본세 57.6만 + 농특세 11.52만 = **약 69만원**
+- 공시 20억: 본세 189.6만 + 농특세 37.92만 = **약 228만원**
+- 공시 30억: 본세 645.6만 + 농특세 129.12만 = **약 775만원**
 
 공시가격이 공제선(12억)을 넘어도, 초과분 전체에 바로 세금이 붙는 게 아니라 공정시장가액비율 60%를 거쳐 과세표준을 만든 뒤 누진세율을 적용하므로 체감 부담은 생각보다 작습니다.
 
-## 1세대 1주택 세액공제 80% — 같은 20억이 288만에서 57.6만으로
+## 1세대 1주택 세액공제 80% — 같은 20억이 228만에서 45.5만으로
 
 1세대 1주택자에게는 종부세를 크게 줄이는 대표적 절세 장치가 있습니다(종합부동산세법 §9⑤~⑨). 고령자 공제와 장기보유 공제를 **합쳐 최대 80%**까지 깎아 줍니다.
 
@@ -84,7 +84,7 @@ personalReview: none
 - 장기보유 공제: 5년 이상 20% / 10년 이상 40% / 15년 이상 50%
 - 두 공제는 합산되며, 합계 한도는 80%
 
-예를 들어 공시 20억 1주택을 가진 사람이 **70세 이상(40%)이고 15년 이상 보유(50%)**라면 합산 80%(한도)가 적용되어, 일반 288만원이 **57.6만원**으로 줄어듭니다. 약 5분의 1 수준입니다. 그래서 고령의 1주택 장기보유자는 종부세만 놓고 보면 성급히 파는 것보다 보유를 유지하는 편이 유리할 수 있습니다(양도세·건강보험료 등 다른 변수는 별도 검토가 필요합니다).
+예를 들어 공시 20억 1주택을 가진 사람이 **70세 이상(40%)이고 15년 이상 보유(50%)**라면 합산 80%(한도)가 적용되어, 일반 228만원이 **45.5만원**으로 줄어듭니다. 약 5분의 1 수준입니다. 그래서 고령의 1주택 장기보유자는 종부세만 놓고 보면 성급히 파는 것보다 보유를 유지하는 편이 유리할 수 있습니다(양도세·건강보험료 등 다른 변수는 별도 검토가 필요합니다).
 
 ## 부부 공동명의, 단독명의보다 유리할까
 
@@ -104,13 +104,13 @@ personalReview: none
 
 숫자로 보면 차이가 분명합니다.
 
-- 1주택 공시 30억: 약 **850만원**
+- 1주택 공시 30억: 약 **775만원**
 *아래 예시: 각 주택을 같은 개인이 단독 소유하고, 재산세 기본세율을 적용하며 별도 감면·가감세율·과세표준상한·종부세 세부담상한을 반영하지 않았습니다. 농어촌특별세 포함 금액입니다.*
 
-- 2주택 합산 공시 20억(각 10억): 약 **407만원**
-- 3주택 합산 공시 30억(각 10억): 약 **1,064만원**
+- 2주택 합산 공시 20억(각 10억): 약 **343만원**
+- 3주택 합산 공시 30억(각 10억): 약 **1,003만원**
 
-같은 30억이라도 1채로 보유할 때(850만)와 3채로 나눠 보유할 때(1,064만)의 부담이 다릅니다. 일시적 2주택·상속주택 등은 일정 요건을 갖추면 주택 수에서 빼주거나 1주택으로 보는 특례(종부세법 §8④)가 있지만, 요건과 기간이 까다로워 개별 검토가 필요합니다. 2026년 6월 1일 정기분과 구분해 적용 시점을 확인해야 합니다. 일시적 2주택은 과세기준일 현재 신규주택을 취득한 날부터 3년이 지나지 않아야 하는데, 2026년 8월 4일 이후 조정대상지역에 종전주택을 둔 채 조정대상지역의 신규주택을 취득한 경우에는 이 기간이 2년입니다(종부세법 시행령 §4의2①, 2026년 10월 1일 시행 대통령령 제36739호 부칙 §2). 2026년 8월 3일 이전에 신규주택(신규주택을 취득할 수 있는 권리 포함)을 취득했거나 매매계약을 체결하고 계약금을 지급한 사실이 증명서류로 확인되면 종전처럼 3년이고, 조정대상지역의 공고가 있은 날 이전에 취득했거나 계약하고 계약금을 지급한 경우도 3년입니다.
+같은 30억이라도 1채로 보유할 때(775만)와 3채로 나눠 보유할 때(1,003만)의 부담이 다릅니다. 일시적 2주택·상속주택 등은 일정 요건을 갖추면 주택 수에서 빼주거나 1주택으로 보는 특례(종부세법 §8④)가 있지만, 요건과 기간이 까다로워 개별 검토가 필요합니다. 2026년 6월 1일 정기분과 구분해 적용 시점을 확인해야 합니다. 일시적 2주택은 과세기준일 현재 신규주택을 취득한 날부터 3년이 지나지 않아야 하는데, 2026년 8월 4일 이후 조정대상지역에 종전주택을 둔 채 조정대상지역의 신규주택을 취득한 경우에는 이 기간이 2년입니다(종부세법 시행령 §4의2①, 2026년 10월 1일 시행 대통령령 제36739호 부칙 §2). 2026년 8월 3일 이전에 신규주택(신규주택을 취득할 수 있는 권리 포함)을 취득했거나 매매계약을 체결하고 계약금을 지급한 사실이 증명서류로 확인되면 종전처럼 3년이고, 조정대상지역의 공고가 있은 날 이전에 취득했거나 계약하고 계약금을 지급한 경우도 3년입니다.
 
 ## 세부담상한·농어촌특별세·납부 시기
 
@@ -140,4 +140,4 @@ personalReview: none
 
 ## 관련 법령
 
-법령 근거 [API 확인] · [과세표준과 공제](https://www.law.go.kr/법령/종합부동산세법/제8조) · [세부담 상한](https://www.law.go.kr/법령/종합부동산세법/제10조) · [정기 납부기간](https://www.law.go.kr/법령/종합부동산세법/제16조) · [분납](https://www.law.go.kr/법령/종합부동산세법/제20조). 2026년 12월 1일 확인.
+법령 근거 [API 확인] · [과세표준과 공제](https://www.law.go.kr/법령/종합부동산세법/제8조) · [세부담 상한](https://www.law.go.kr/법령/종합부동산세법/제10조) · [정기 납부기간](https://www.law.go.kr/법령/종합부동산세법/제16조) · [분납](https://www.law.go.kr/법령/종합부동산세법/제20조). 2026년 12월 24일 확인.
