@@ -121,7 +121,7 @@ export const SERVICES = [
     relatedCalcs: ['incorporation-simulator', 'crypto-tax-2027', 'youthstartup'],
     relatedInsights: [
       { slug: 'corporate-conversion', title: '법인전환 개인사업자 세금 비교 2026 — 전환 시기·손익분기' },
-      { slug: 'virtual-asset-tax-2027', title: '가상자산 코인 세금 2027 — 22% 세율·의제취득가액' },
+      { slug: 'virtual-asset-tax-2027', title: '가상자산 세금은 2029년부터 — 2028년 말 시가와 취득가액' },
       { slug: 'family-business-succession', title: '가업승계 증여특례·가업상속공제 2026' },
     ],
   },

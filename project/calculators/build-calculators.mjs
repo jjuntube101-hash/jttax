@@ -162,7 +162,8 @@ ${GA_HEAD_SNIPPET}
   <main class="jt-cc-wrap">
     <nav class="jt-cc-crumb"><a href="/">홈</a> › <a href="/calculators/">세금 계산기</a> › ${esc(c.h1)}</nav>
     <h1>${esc(c.h1)}</h1>
-    <p class="jt-cc-lede">${esc(c.lede)}</p>
+    <p class="jt-cc-lede">${esc(c.lede)}</p>${c.notice ? `
+    <div style="border:1px solid #e5c98a;background:#FFF8EC;border-radius:10px;padding:14px 18px;margin:0 0 24px;font-size:15px;line-height:1.7;"><strong>${esc(c.notice[0])}</strong> ${esc(c.notice[1])}</div>` : ''}
 
     <div class="jt-cc-cta">
       ${c.sub === 'vat' ? '<a href="#vat-quick" class="jt-btn jt-btn--primary">거래 한 건 계산하기 ↓</a>\n      ' : ''}<a href="${appUrl}" class="jt-btn ${c.sub === 'vat' ? 'jt-btn--outline' : 'jt-btn--primary'}">${c.sub === 'vat' ? '신고할 부가세 예상하기 →' : '지금 계산하기 →'}</a>
@@ -275,7 +276,7 @@ function renderIndexPage() {
         <h3>${esc(c.h1)}</h3>
         <p>${esc(guides.get(c.sub)[0])}</p>
         <p><strong>준비물</strong> · ${esc(guides.get(c.sub)[1])}</p>
-        <span class="jt-ci-go">계산하기 →</span>
+        <span class="jt-ci-go">${c.paused ? '안내 보기' : '계산하기'} →</span>
       </a>`
     ).join('\n');
     return `<section class="jt-ci-group" id="${group.id}" aria-labelledby="title-${group.id}">
@@ -445,7 +446,7 @@ function assertCalculatorLandingSeo(c, html, where) {
     [new RegExp(`<link\\s+rel=["']canonical["']\\s+href=["']${url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["']\\s*\/?>`, 'i'), 'self canonical'],
     [/<meta\s+property=["']og:url["']\s+content=["']https:\/\/www\.jttax\.co\.kr\/calculators\/[^"']+["']\s*\/?>/i, 'Open Graph URL'],
     [/<h1(?:\s[^>]*)?>[\s\S]*?<\/h1>/i, 'H1'],
-    [new RegExp(`href=["']\/#\/report\/${c.sub}["']`), 'calculator SPA link'],
+    [new RegExp(`href=["']\/#\/report\/${c.closedTo || c.sub}["']`), 'calculator SPA link'],
     [/href=["']\/calculators\/["']/, 'calculator hub link'],
   ];
   for (const [pattern, label] of required) {

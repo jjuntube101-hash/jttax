@@ -70,3 +70,7 @@ heroCaption: 단순 연체라면 임대차계약의 지급 약정일과 실제 �
 - [국세청 부가가치세 개요](https://b.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7693&mi=2401) [웹검색 확인]
 
 임대차계약서의 월별 지급일을 표시한 뒤 미수표와 통장 입금 내역을 함께 준비해 주세요. [제이티 세무법인 카카오톡 채널](https://pf.kakao.com/_CcxlJG)
+
+## 네이버 블로그에서 이어 읽기
+
+[12월 상가 월세를 1월에 받았어요. 부가세는 어느 신고에 넣나요?](https://blog.naver.com/jt_tax/224531253991)

@@ -1,7 +1,7 @@
 ---
 title: "주택임대소득 세금 2026 — 전세·월세 비과세 기준과 분리과세 2천만원 갈림길"
 date: 2026-06-22
-updated: 2026-12-01
+updated: 2026-12-26
 tag: "INSIGHT · INCOME TAX"
 excerpt: "1주택 월세의 비과세 범위, 2·3주택 보증금의 간주임대료 기준과 연 수입 2,000만원 이하 분리과세 요건을 비교합니다."
 slug: housing-rental-income
@@ -27,7 +27,7 @@ personalReview: none
 
 > 3주택 이상을 소유하고 해당 주택의 보증금등의 합계액이 3억원을 초과하는 경우 그 보증금에 대하여 계산한 금액을 총수입금액에 산입한다 — 소득세법 제25조 제1항 제1호(요지)
 
-전용면적 40제곱미터 이하이면서 기준시가 2억원 이하인 소형주택은 2026년 12월 31일까지 보증금 과세 대상 주택 수에서 빠집니다. 또한 공동소유나 부부 보유 주택의 수 계산에는 별도 규칙(소득세법 시행령 제8조의2)이 있어, 사례별로 확인이 필요합니다.
+전용면적 40제곱미터 이하이면서 기준시가 2억원 이하인 소형주택은 2029년 12월 31일까지 보증금 과세 대상 주택 수에서 빠집니다. 또한 공동소유나 부부 보유 주택의 수 계산에는 별도 규칙(소득세법 시행령 제8조의2)이 있어, 사례별로 확인이 필요합니다.
 
 <div class="jt-figure" style="margin:28px 0;text-align:center;">
 <svg viewBox="0 0 640 300" width="100%" style="max-width:600px;height:auto;font-family:inherit;" role="img" aria-label="주택 수별 주택임대소득 과세 판정">
@@ -59,7 +59,7 @@ personalReview: none
 <rect x="384" y="204" width="236" height="62" fill="#e9eff7" stroke="#3b5b80"/>
 <text x="502" y="232" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a5f">보증금 3억 초과분 과세</text>
 <text x="502" y="252" text-anchor="middle" font-size="10" fill="#94a3b8">간주임대료로 계산</text>
-<text x="320" y="288" text-anchor="middle" font-size="10" fill="#94a3b8">소형주택(전용 40㎡ 이하·기준시가 2억 이하)은 2026.12.31까지 보증금 과세 주택 수에서 제외</text>
+<text x="320" y="288" text-anchor="middle" font-size="10" fill="#94a3b8">소형주택(전용 40㎡ 이하·기준시가 2억 이하)은 2029.12.31까지 보증금 과세 주택 수에서 제외</text>
 </svg>
 </div>
 

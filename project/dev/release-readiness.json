@@ -26425,8 +26425,8 @@
     },
     "frontend": {
       "schema_version": "frontend-build/1",
-      "build_id": "frontend-74c80e00ece76b0e0117",
-      "payload_sha256": "74c80e00ece76b0e01179c444c9e3c8d3aea706cab03aef95e62fb2c60b065d1"
+      "build_id": "frontend-b5d180c080cc78880225",
+      "payload_sha256": "b5d180c080cc78880225541cf718a480aac0e653e7defc6027d56753061e4c62"
     },
     "backend_source_base_commit": "126c37c9988659d5f453a5fef35f6460b5b5612b",
     "frontend_source_base_commit": "bb418baae2c724c1da6884d5a40f53cb6a290d70",

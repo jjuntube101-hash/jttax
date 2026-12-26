@@ -72,8 +72,8 @@ window.JT_REFORM_2026 = {
      대조로 «찾아낸 것»: 종부세 과세대상 문턱(§7①)이 코드에 통째로 빠져 있었다 → 아래 taxableThreshold.
      대조로 «확인한 것»: 장특공제 이원화 표·중과 완화율·세액공제율/한도·공정시장가액비율·
        세율표 7구간(6~12억 1.0→1.3% 포함)·기본공제 2,500만원 시행시기('27 양도분) 전부 일치. */
-  source: '재정경제부 「2026년 세제개편안」 8.3 발표 · 9.1 국무회의 수정 정부안(첨부 3·4번) 반영 — 국회 미확정',
-  notice: '국회 심의·의결 전 «정부안» 입니다. 입법 과정에서 내용이 달라질 수 있습니다.',
+  source: '재정경제부 「2026년 세제개편안」 8.3 발표 · 9.1 국무회의 수정 정부안(첨부 3·4번)',
+  notice: '이 계산기는 2026년 9월 1일 수정 정부안을 기준으로 합니다. 조정대상지역에 주택이 있는 2주택자의 2027년 세액은 2026년 12월 22일 공포된 법률보다 많게 나올 수 있습니다.',
 
   /* ── 소득세 기본세율 (소득세법 §55①, 양도소득 §104① 준용) — 현행, 개편 대상 아님 ── */
   incomeBrackets: [
@@ -602,7 +602,7 @@ function RfNotice() {
   const R = window.JT_REFORM_2026;
   return (
     <div className="jt-report-result__section" style={{ background: '#fff7ea', borderLeft: '4px solid #d08b00', padding: '13px 17px', borderRadius: 8, marginBottom: 18 }}>
-      <strong style={{ display: 'block', marginBottom: 5 }}>⚠️ 국회 통과 전 «정부안» 기준입니다</strong>
+      <strong style={{ display: 'block', marginBottom: 5 }}>⚠️ 공포된 법을 반영하는 중입니다</strong>
       <p style={{ margin: 0, fontSize: 14, lineHeight: 1.65 }}>
         {R.notice} 출처: {R.source}. 현행법 기준의 확정 세액은{' '}
         <a href="#/report" style={{ textDecoration: 'underline' }}>기존 세금 계산기</a>에서 계산하세요.
@@ -1432,7 +1432,7 @@ const RF_CRE_QS = [
     addr: 'priceAdd',
     sub: '실거래가가 아니라 정부가 매년 발표하는 «공시가격»입니다. 여러 채라면 아래 주소 조회를 «한 채씩 이어서» 하시면 합계에 더해집니다. 부동산공시가격알리미(realtyprice.kr)에서 직접 확인할 수도 있습니다.' },
   { id: 'isResident', section: '거주 여부', q: '그 집에 본인(세대)이 실제로 살고 있나요?', showIf: (a) => a.houses === 'one',
-    sub: '9월 1일 수정 정부안은 거주 1주택 공제를 14억원으로 늘리고, 비거주 1주택은 현행 12억원을 유지합니다. 아직 국회에서 확정된 법령은 아닙니다.',
+    sub: '9월 1일 수정 정부안은 거주 1주택 공제를 14억원으로 늘리고, 비거주 1주택은 현행 12억원을 유지합니다. 이 계산은 2026년 12월 22일 공포된 법률이 아니라 수정 정부안을 기준으로 합니다.',
     opts: [['yes', '예 — 거주 중', '공제 14억원'], ['no', '아니오 — 비거주', '공제 12억원 유지']] },
   { id: 'residentValue', section: '거주용 주택 가액', q: '그중 «본인이 사는 집»의 공시가격은 얼마인가요? (원)', money: true, placeholder: '예: 900,000,000', allowZero: true,
     addr: 'price',
@@ -1616,7 +1616,7 @@ function JTReportReformCRE({ setRoute, setSubRoute, onBack }) {
           <ul style={{ margin: 0, paddingLeft: 19, fontSize: 14, lineHeight: 1.85 }}>
             <li>9월 1일 수정 정부안은 1세대 1주택 기본공제를 <strong>거주하면 14억원, 비거주는 현행 12억원 유지</strong>로 정했습니다.</li>
             <li>다주택자 공제는 <strong>4억원 + 5억원 × (거주용 주택가액 ÷ 합계)</strong> 산식으로 바뀝니다 — 사는 집의 비중이 클수록 공제가 커집니다.</li>
-            <li>공정시장가액비율이 60%에서 2027년 70%, 2028년에는 3주택 이상·조정대상지역 보유자는 80%까지 오릅니다.</li>
+            <li>정부 발표 기준으로(시행령 확정 전) 공정시장가액비율이 60%에서 2027년 70%, 2028년에는 3주택 이상·조정대상지역 보유자는 80%까지 오릅니다.</li>
             <li>세율이 <strong>「주택 수 기준」에서 「주택 가액 기준」으로 일원화</strong>됩니다(2028년~). 과세표준 6~12억원 구간은 1.0% → 1.3%로 오릅니다.</li>
             <li>세액공제도 보유 → 거주 기준으로 바뀌고, 공제 «금액» 한도가 새로 생깁니다(2027년 800만원 → 2028년 이후 600만원).</li>
             <li>세부담 상한은 9월 1일 수정 정부안에서 <strong>150%로 현행 유지</strong>합니다(본 비교 계산에는 미반영).</li>

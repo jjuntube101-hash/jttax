@@ -42,7 +42,7 @@ const YS_QS = [
     sub: '이미 창업하셨다면 감면 가능여부와 감면율을 판정해 드리고, 아직 준비 중이시면 「어떻게 창업하면 감면을 받는지」 조건을 알려드립니다. 창업 전에 미리 설계하면 5년간 세금을 크게 줄일 수 있어요.',
     opts: [
       ['done', '이미 창업했어요', '사업자등록 완료 · 내 감면율 판정'],
-      ['prospective', '아직 준비 중이에요', '창업 예정 · 감면받는 법 안내'],
+      ['prospective', '아직 준비 중이에요', '2026년 안에 창업할 예정'],
     ],
   },
   {
@@ -56,9 +56,9 @@ const YS_QS = [
     id: 'foundingDate', tier: 'quick', section: '창업 시기', dateInput: true,
     datePlaceholder: '예: 2026-07-01 (숫자 8자리만 입력하면 -가 자동으로 붙어요)',
     q: '언제 창업하셨나요(또는 창업 예정일)?',
-    qP: '창업 예정 시기가 대략 언제인가요? (아직 미정이면 건너뛰세요)',
-    sub: '창업일이 2027년 12월 31일 이내여야 이 감면을 받을 수 있습니다(조특법 §6①). 또 2025년 12월 31일 이전 창업과 2026년 1월 1일 이후 창업은 감면율 체계가 다릅니다 — 2026년부터는 수도권·인구감소지역을 더 세밀하게 나눠 감면율을 정합니다. 사업자등록일(개인) 또는 법인설립일(법인)을 넣으세요.',
-    subP: '아직 안 정하셨어도 괜찮아요. 2027년 12월 31일 이내에 창업하면 감면 대상입니다. 미정이면 건너뛰고 진행하세요 — 언제까지 창업해야 하는지 안내해 드릴게요.',
+    qP: '창업 예정일은 언제인가요?',
+    sub: '이 진단은 2026년 12월 31일까지 창업한 경우를 기준으로 합니다. 2027년 1월 1일 이후 창업은 2026년 12월 22일 공포된 법률에 따라 감면 지역 구분과 비율이 달라져, 이 진단 결과를 적용할 수 없습니다. 2025년 12월 31일 이전 창업과 2026년 1월 1일 이후 창업도 감면율 체계가 다릅니다 — 2026년에는 수도권·인구감소지역을 더 세밀하게 나눠 감면율을 정합니다. 사업자등록일(개인) 또는 법인설립일(법인)을 넣으세요.',
+    subP: '2026년 12월 31일까지 창업할 예정이면 날짜를 넣어 주세요. 2027년 1월 1일 이후에 창업하거나 날짜를 정하지 않았다면, 새 법을 반영할 때까지 이 진단은 결과를 보여 드리지 않습니다.',
     optionalP: true,
   },
   {
@@ -77,7 +77,7 @@ const YS_QS = [
     id: 'foundingRegion', tier: 'quick', section: '창업 지역', custom: 'region',
     q: '창업(사업장) 주소는 어디인가요?',
     qP: '어느 지역에서 창업할지 고민 중이신가요? (미정이면 건너뛰기)',
-    sub: '감면율은 지역에 따라 크게 달라집니다. 주소만 넣으면 수도권과밀억제권역·수도권·인구감소지역 여부를 자동으로 판정합니다. 2026년 이후 창업 기준으로 청년은 수도권 밖·수도권 인구감소지역 100%, 수도권 75%, 과밀억제권역 50%입니다. 인구감소지역인지 스스로 알기 어려운데, 우리는 주소로 자동 판별합니다.',
+    sub: '감면율은 지역에 따라 크게 달라집니다. 주소만 넣으면 수도권과밀억제권역·수도권·인구감소지역 여부를 자동으로 판정합니다. 2026년 창업 기준으로 청년은 수도권 밖·수도권 인구감소지역 100%, 수도권 75%, 과밀억제권역 50%입니다. 인구감소지역인지 스스로 알기 어려운데, 우리는 주소로 자동 판별합니다.',
     subP: '어디서 창업하느냐가 감면율을 좌우합니다. 후보 지역 주소를 넣으면 그 지역 감면율을 판정하고, 미정이면 건너뛰세요 — 지역별로 몇 %인지 비교표를 보여드릴게요.',
   },
   // ── 정밀(detail) ──
@@ -172,6 +172,9 @@ const YS_STATUS_META = {
   input_required: { label: '입력 필요', color: '#666', bg: '#f2f2f2' },
 };
 
+/* 2027-01-01 이후 창업은 새 법(2026-12-22 공포)의 지역 구분·감면율을 아직 반영하지 않았다. 반영하면 이 두 줄과 쓰는 곳을 지운다. */
+const YS_2027_MSG = '2027년 1월 1일 이후 창업은 2026년 12월 22일 공포된 법률에 따라 감면 지역 구분과 비율이 달라집니다. 이 진단은 새 법을 아직 반영하지 못해 결과를 보여 드리지 않습니다.';
+function ysAfter2026(a) { return a.foundingDate ? a.foundingDate >= '2027-01-01' : a.mode === 'prospective'; }
 function ysHistorical(a) { return !!a.foundingDate && a.foundingDate < '2025-01-01'; }
 
 function ysApplyAnswer(a, id, value) {
@@ -524,6 +527,7 @@ function JTReportYouthStartup({ setRoute, onBack }) {
   };
 
   const runAnalysis = async () => {
+    if (ysAfter2026(answers)) { setReport({ scopeMessage: YS_2027_MSG, scopeStep: 'foundingDate' }); return; }
     setLoading(true); setErr(null);
     try {
       const body = mapAnswersToYouth(answers, industryMatch, regionInfo, phase);
@@ -556,6 +560,10 @@ function JTReportYouthStartup({ setRoute, onBack }) {
   const goDetail = () => { setReport(null); setPhase('detail'); setStep(0); };
   const goNext = () => {
     if (!canNext()) return;
+    if (cur.id === 'foundingDate' && ysAfter2026(answers)) {
+      setReport({ scopeMessage: YS_2027_MSG, scopeStep: cur.id });
+      return;
+    }
     if (cur.id === 'entityType' && ['공동사업', '공동대표'].includes(answers.entityType)) {
       const message = answers.entityType === '공동사업'
         ? '개인 공동사업은 창업 당시의 동업계약서와 손익분배비율을 확인해야 합니다. 대표자 한 사람의 정보만으로는 청년창업 감면율을 계산하기 어렵습니다.'
@@ -707,7 +715,7 @@ function JTReportYouthStartup({ setRoute, onBack }) {
                   ))}
                 </tbody>
               </table>
-              <p style={{ fontSize: 12.5, opacity: 0.7, marginTop: 8 }}>※ 수도권 인구감소지역 = 인천 강화·옹진, 경기 가평·연천 (2026년 이후 창업 기준). 청년이 아니어도 연 수입 1억 4백만원 이하 소규모면 청년과 같은 율을 받습니다(2026년 이후 시작하는 과세연도 기준).</p>
+              <p style={{ fontSize: 12.5, opacity: 0.7, marginTop: 8 }}>※ 2026년에 창업한 경우의 비율입니다. 2027년 1월 1일 이후에 창업하면 지역 구분과 비율이 달라집니다. 수도권 인구감소지역 = 인천 강화·옹진, 경기 가평·연천 (2026년 창업 기준). 청년이 아니어도 연 수입 1억 4백만원 이하 소규모면 청년과 같은 율을 받습니다(2026년 이후 시작하는 과세연도 기준).</p>
             </section>
           )}
 
@@ -839,6 +847,8 @@ function JTReportYouthStartup({ setRoute, onBack }) {
                   {/^\d{4}-\d{2}-\d{2}$/.test(answers[cur.id]) ? '존재하지 않는 날짜예요. 연·월·일을 다시 확인해 주세요.' : '연·월·일 8자리를 모두 입력해 주세요 (예: 19960501 → 1996-05-01).'}
                 </div>
               )}
+              {cur.id === 'foundingDate' && ysValidDate(answers.foundingDate) && answers.foundingDate >= '2027-01-01' &&
+                <p role="alert">2027년 1월 1일 이후 창업은 새 법을 반영하는 중입니다. 이 진단의 감면율은 적용할 수 없으니 참고하지 마세요.</p>}
               {cur.id === 'birthDate' && ysValidDate(answers.birthDate) && answers.foundingDate && answers.birthDate > answers.foundingDate &&
                 <p role="alert">대표자 생년월일이 창업일보다 늦습니다. 두 날짜를 확인해 주세요.</p>}
             </div>

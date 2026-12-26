@@ -79,7 +79,10 @@ async function main() {
     if (!/<h1(?:\s[^>]*)?>[\s\S]*?<\/h1>/i.test(html)) fail(`${where}: missing H1`);
     if (/<meta\s+name=["']robots["'][^>]*\bnoindex\b/i.test(html)) fail(`${where}: has noindex`);
     if (!html.includes('href="/calculators/"')) fail(`${where}: lacks static link to calculator hub`);
-    if (!html.includes(`href="/#/report/${calc.sub}"`)) fail(`${where}: lacks its calculator execution link`);
+    /* 잠시 닫은 계산기(closedTo)는 대신 쓸 계산기로 연결되고, 닫은 화면으로는 연결되지 않아야 한다. */
+    if (!html.includes(`href="/#/report/${calc.closedTo || calc.sub}"`)) fail(`${where}: lacks its calculator execution link`);
+    if (calc.closedTo && (calc.closedTo === calc.sub || !CALCULATORS.some((c) => c.sub === calc.closedTo && !c.closedTo))) fail(`${where}: closedTo must name an open calculator`);
+    if (calc.closedTo && html.includes(`href="/#/report/${calc.sub}"`)) fail(`${where}: links to a closed calculator`);
     if (!app || app.url !== url) fail(`${where}: missing WebApplication JSON-LD with canonical URL`);
     if (!ld.some((item) => item['@type'] === 'BreadcrumbList')) fail(`${where}: missing BreadcrumbList JSON-LD`);
     if (!sitemap.includes(`<loc>${url}</loc>`)) fail(`${where}: omitted from sitemap.xml`);

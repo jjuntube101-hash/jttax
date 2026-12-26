@@ -544,12 +544,12 @@ function JTReportHub({ setRoute, setSubRoute }) {
     { sub: 'corporate', name: '개인사업자·법인 세금 비교', group: '비교·진단', text: '법인 전환을 고민할 때, 사업 이익과 대표 급여를 기준으로 개인·법인의 세금을 비교합니다.' },
     { sub: 'compare', name: '증여·매매·상속 세금 비교', group: '비교·진단', text: '같은 재산의 이전 방법에 따라 달라지는 세금을 비교합니다.' },
     { sub: 'burden', name: '부담부증여 계산기', group: '비교·진단', text: '채무를 함께 넘기는 증여에서 세금이 어떻게 달라지는지 살펴봅니다.' },
-    { sub: 'youthstartup', name: '청년창업 감면 진단', group: '비교·진단', text: '창업 시점·업종·지역 등 감면 검토에 필요한 조건을 확인합니다.' },
+    { sub: 'youthstartup', name: '청년창업 감면 진단', group: '비교·진단', text: '2026년 12월 31일까지 창업한 경우를 기준으로 감면 검토에 필요한 조건을 확인합니다.' },
     { sub: 'acq-check', name: '취득세 신고 점검', group: '비교·진단', text: '취득세 신고에서 다시 확인할 항목을 차례로 점검합니다.' },
     { sub: 'appeal', name: '경정청구 검토', group: '비교·진단', text: '이미 신고한 세금에서 검토할 쟁점과 자료를 정리합니다.' },
-    { sub: 'reform-cgt', name: '양도세 개편안 비교', group: '비교·진단', text: '개편안의 가정을 적용한 비교입니다. 확정 법령과 구분해 보세요.', note: '개편안 가정' },
-    { sub: 'reform-cre', name: '종부세 개편안 비교', group: '비교·진단', text: '개편안의 조건에 따른 차이를 살펴봅니다. 실제 신고용 계산과 구분됩니다.', note: '개편안 가정' },
-    { sub: 'crypto', name: '가상자산 세금 시뮬레이션', group: '비교·진단', text: '도구에 표시된 적용 시점과 가정을 확인하고 계산해 보세요.', note: '적용 시점 확인' },
+    { sub: 'reform-cgt', name: '양도세 개편안 비교', group: '비교·진단', text: '새 법을 반영하는 중이라 잠시 닫아 두었습니다.', note: '새 법 반영 중' },
+    { sub: 'reform-cre', name: '종부세 개편안 비교', group: '비교·진단', text: '2026년 9월 1일 수정 정부안 기준의 비교입니다. 공포된 법을 반영하는 중입니다.', note: '새 법 반영 중' },
+    { sub: 'crypto', name: '가상자산 세금 시뮬레이션', group: '비교·진단', text: '과세가 2029년 1월 1일부터로 바뀌어 잠시 닫아 두었습니다.', note: '새 법 반영 중' },
   ];
   const normalized = query.trim().toLowerCase();
   const matches = tools.filter(t => (group === '전체' || t.group === group) && (t.name + ' ' + t.text).toLowerCase().includes(normalized));
@@ -579,6 +579,38 @@ function JTReportHub({ setRoute, setSubRoute }) {
   );
 }
 window.JTReportHub = JTReportHub;
+
+// ============ 새 법을 반영할 때까지 잠시 닫은 계산기 ============
+/* 다시 열 때 함께 되돌릴 곳: 이 목록의 키, 아래 라우터의 한 줄, JTReportHub 의 설명,
+   calculators.data.mjs 의 paused·closedTo, calculator-guides.mjs, calculators/ 의 안내 화면(문구와 단추). */
+const JT_PAUSED_CALCS = {
+  'reform-cgt': {
+    title: '양도세 연도별 비교는 새 법을 반영하는 중입니다',
+    texts: [
+      '2026년 12월 22일 공포된 법률에 맞추어 계산을 고치고 있어 잠시 닫아 두었습니다. 이 화면에서 앞서 보신 금액은 참고하지 마세요.',
+      '보유기간 중 거주기간이 2년 미만인 1세대 1주택은 2026년에 파는 경우에도 세금이 실제보다 적게 나왔을 수 있습니다.',
+    ],
+    next: { sub: 'cgt', label: '2026년에 파는 집 계산하기 →' },
+  },
+  crypto: {
+    title: '가상자산 과세는 2029년 1월 1일부터 시작합니다',
+    texts: [
+      '2026년 12월 22일 공포된 소득세법에 따라 과세 시작일이 2027년 1월 1일에서 2029년 1월 1일로 바뀌었습니다.',
+      '계산기를 새 법에 맞추어 고치고 있어 잠시 닫아 두었습니다. 이 화면에서 앞서 보신 금액과 비교 결과는 바뀌기 전 규정으로 계산한 것이니 참고하지 마세요.',
+    ],
+  },
+};
+function JTReportPaused({ sub, onBack, setSubRoute }) {
+  const c = JT_PAUSED_CALCS[sub];
+  return (
+    <div className="jt-report-shell">
+      <button type="button" className="jt-btn jt-btn--ghost" onClick={onBack}>← 세금 계산기 목록</button>
+      <h1>{c.title}</h1>
+      {c.texts.map((t) => <p key={t}>{t}</p>)}
+      {c.next && <button type="button" className="jt-btn jt-btn--primary" onClick={() => setSubRoute(c.next.sub)}>{c.next.label}</button>}
+    </div>
+  );
+}
 
 // ============ 라우터 (허브 ↔ 각 진단) ============
 /* ★ 새 계산기를 추가하면 «반드시» 이 배열에도 키를 넣을 것.
@@ -639,16 +671,16 @@ function JTReportPage({ setRoute }) {
   }, [subRoute]);
 
   const back = () => setSubRoute('hub');
-  const routeLoading = useJTRouteLoader(subRoute !== 'income' && subRoute !== 'hub');
+  const routeLoading = useJTRouteLoader(subRoute !== 'income' && subRoute !== 'hub' && !JT_PAUSED_CALCS[subRoute]);
   if (routeLoading) return routeLoading;
 
   return (
     <>
       {subRoute === 'workspace' && <JTCaseWorkspace onBack={back} />}
       {subRoute === 'hub' && <JTReportHub setRoute={setRoute} setSubRoute={setSubRoute} />}
-      {subRoute === 'reform-cgt' && <JTReportReformCGT setRoute={setRoute} setSubRoute={setSubRoute} onBack={back} />}
+      {subRoute === 'reform-cgt' && <JTReportPaused sub="reform-cgt" onBack={back} setSubRoute={setSubRoute} />}
       {subRoute === 'reform-cre' && <JTReportReformCRE setRoute={setRoute} setSubRoute={setSubRoute} onBack={back} />}
-      {subRoute === 'crypto' && <JTReportCrypto setRoute={setRoute} setSubRoute={setSubRoute} onBack={back} />}
+      {subRoute === 'crypto' && <JTReportPaused sub="crypto" onBack={back} setSubRoute={setSubRoute} />}
       {subRoute === 'appeal' && <JTReportAppeal setRoute={setRoute} onBack={back} />}
       {subRoute === 'cgt' && <JTReportCGT setRoute={setRoute} onBack={back} />}
       {subRoute === 'income' && <JTReportIncome setRoute={setRoute} onBack={back} />}
