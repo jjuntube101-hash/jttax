@@ -295,6 +295,11 @@
     "mainPreserved": true
   },
   {
+    "path": "insights/commercial-rent-arrears-vat-supply-date.html",
+    "h1": 1,
+    "mainPreserved": true
+  },
+  {
     "path": "insights/commercial-sale-land-building-vat.html",
     "h1": 1,
     "mainPreserved": true
@@ -861,6 +866,11 @@
   },
   {
     "path": "insights/vat-basics.html",
+    "h1": 1,
+    "mainPreserved": true
+  },
+  {
+    "path": "insights/vat-corrected-invoice-year-end-return-date.html",
     "h1": 1,
     "mainPreserved": true
   },

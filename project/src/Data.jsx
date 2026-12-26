@@ -352,6 +352,8 @@ window.JT_DATA = {
 
   // 인사이트 칼럼 (자동 생성 — build-insights.mjs로 재생성됨. 직접 수정하지 마세요)
   insights: [
+    { slug: "commercial-rent-arrears-vat-supply-date", tag: "INSIGHT · VAT", date: "2026.12.26", title: "밀린 상가 월세의 부가가치세, 계약서 지급일과 실제 입금일 중 어느 날을 보나요?", excerpt: "과세 상가를 계속 임대하면서 월별 지급일을 정한 계약에서 차임이 늦게 들어온 경우입니다. 계약서·미수 내역·입금 내역을 대조해 공급시기와 신고 구간을 확인합니다." },
+    { slug: "vat-corrected-invoice-year-end-return-date", tag: "INSIGHT · VAT", date: "2026.12.26", title: "상반기 납품한 물건을 12월에 반품받으면 수정세금계산서는 어느 날짜인가요?", excerpt: "상반기에 발급한 전자세금계산서를 기준으로 12월의 실제 반품, 공급 없는 계약 해제, 공급가액 변경을 구분합니다. 환입일 증빙과 부가세 신고 구간을 함께 확인합니다." },
     { slug: "freelancer-withholding-tax-2-percent-2027", tag: "INSIGHT · BOOKKEEPING", date: "2026.12.23", title: "프리랜서 3.3% 원천징수, 2027년부터 2.2%로 바뀌나요? 지급일과 예외 정리", excerpt: "2027년 1월 1일 이후 지급하는 원천징수대상 사업소득의 소득세 원천징수세율이 3%에서 2%로 내려갑니다. 지방소득세를 합한 2.2%의 적용 기준일, 3%가 유지되는 소득, 지급하는 쪽과 받는 쪽이 확인할 일을 정리했습니다." },
     { slug: "tax-law-2027-effective-dates-checklist", tag: "INSIGHT · CONSULT", date: "2026.12.23", title: "2027년 달라지는 세법, 언제부터 적용되나요? 12월 22일 공포 법률의 시행일별 총정리", excerpt: "2026년 12월 22일 공포된 소득세법, 조세특례제한법, 종합부동산세법 등을 2027년 1월, 2027년 7월, 2028년, 2029년의 시행일별로 나누고 거래 날짜에 따라 적용 규정이 달라지는 항목을 정리했습니다." },
     { slug: "inheritance-tax-coheirs-payment-liability-records", tag: "INSIGHT · INHERITANCE TAX", date: "2026.12.22", title: "공동상속인의 상속세, 각자의 납부 몫과 연대납부 한도는 어떻게 다르나요?", excerpt: "공동상속인 각자의 납부 몫과 연대납부 한도를 구분하고 신고 명세와 납부 기록을 대조하는 방법입니다." },
